@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deviate Society home</title>
+<meta name="claude:search" content="A minimal one-screen homepage for a patron-funded handmade clothing collective. It announces that its first commission is fully subscribed, links to that collection, has a section below with four columns of patrons' messages moving slowly up and down in a fresh random order on each visit, and opens a short waitlist form. Rows of Kantha running stitch in red, indigo and ochre thread move slowly across the screen, and each card has a running-stitch edge.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;
+--top:light-dark(#ffffff,#121015);--low:light-dark(#f4d9d3,#2a1720);
+--ink:light-dark(#16131a,#f4eef2);--mute:light-dark(#5f5866,#bdb2ba);
+--k1:light-dark(#c2213f,#ff6b81);--k2:light-dark(#26357a,#9fb0ff);--k3:light-dark(#d9961a,#f2b84b);--accent:#c2213f;--field:light-dark(#fff,#1c1419);--rule:light-dark(#e3c3bc,#4a2c38)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;background:var(--low);
+ }
+.hero{display:grid;grid-template-rows:auto auto 1fr;min-height:100vh;min-height:100svh}
+a{color:inherit}
+.pad{padding-inline:max(6vw,20px)}
+.top{background:var(--top);display:flex;flex-direction:column;justify-content:space-between;min-height:0;padding-block:28px clamp(28px,5vh,56px)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.logo{font:400 26px/1 "Instrument Serif",Georgia,serif;letter-spacing:.01em}
+.bar a{font-size:14px;text-decoration:none;color:var(--mute)}.bar a:hover{color:var(--ink)}
+h1{font:400 clamp(44px,min(7vw,11vh),104px)/.95 "Instrument Serif",Georgia,serif;margin:clamp(32px,7vh,88px) 0 0;max-width:18ch;letter-spacing:-.01em}
+h1 em{font-style:italic}
+.seam{height:72px;position:relative;background:linear-gradient(var(--top) 50%,var(--low) 50%);overflow:hidden}
+.seam svg{position:absolute;top:0;left:0;height:72px;width:calc(100% + 240px);animation:stitch 40s linear infinite}
+@keyframes stitch{to{transform:translateX(-240px)}}
+.low{padding-block:clamp(28px,5vh,56px);display:flex;flex-direction:column;justify-content:space-between;gap:clamp(28px,5vh,48px)}
+.row{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:flex-end;justify-content:space-between}
+.row p{margin:0;max-width:34em;font-size:clamp(16px,1.3vw,18px);color:var(--mute)}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font:500 16px Inter,sans-serif;text-decoration:none;cursor:pointer;border:1.5px solid var(--ink);background:transparent;color:var(--ink);transition:background .2s,color .2s}
+.btn.solid{background:var(--ink);color:var(--top)}
+.btn:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn svg{width:16px;height:16px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+/* patron comments: moving columns down the right side */
+.wall{display:grid;gap:16px;overflow:hidden;height:min(92vh,1000px);padding-inline:max(6vw,20px);
+ -webkit-mask-image:linear-gradient(transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(transparent,#000 9%,#000 91%,transparent)}
+.wcol{animation:rise var(--d,300s) linear infinite}
+.wcol.down{animation-direction:reverse}
+.wall:hover .wcol,.wall:focus-within .wcol{animation-play-state:paused}
+@keyframes rise{to{transform:translateY(-50%)}}
+.v{outline:1.5px dashed light-dark(rgba(194,33,63,.45),rgba(255,107,129,.45));outline-offset:-9px;margin:0 0 16px;background:light-dark(#fff,#201a22);border-radius:20px;padding:22px 24px;box-shadow:0 1px 2px rgba(40,10,20,.06),0 12px 32px rgba(40,10,20,.08);display:flex;flex-direction:column;gap:14px}
+.v q{quotes:none;white-space:pre-line;font:400 clamp(19px,1.5vw,23px)/1.28 "Instrument Serif",Georgia,serif;color:var(--ink)}
+.v figcaption{display:flex;align-items:center;gap:12px}
+.av{flex:none;width:36px;height:36px;border-radius:50%;object-fit:cover;display:grid;place-items:center;font:600 13px Inter,sans-serif;color:#fff;background:var(--t,var(--k2))}
+span.av:empty{background:transparent;border:1.5px dashed var(--rule)}
+.who{flex:1;display:grid;font-size:13px;line-height:1.3;color:var(--mute)}
+.who b{font-weight:600;color:var(--ink)}
+.ch{flex:none;width:22px;height:22px;color:var(--mute)}.ch svg{width:100%;height:100%}
+.v img{width:100%;border-radius:10px}
+.v.ghost i{display:block;height:9px;border-radius:6px;background:light-dark(#f1e3df,#3a2a33)}
+.v.ghost i:last-child{width:40%;margin-top:6px}
+.wnote{margin:0;font-size:14px;color:var(--mute);max-width:34em}
+.wnote b{font-weight:600;color:var(--ink)}
+.draft{display:block;margin-top:6px;font-size:13px}
+.voices{padding-block:clamp(48px,8vh,96px) 0;border-top:1.5px dashed var(--rule)}
+.voices h2{font:400 clamp(34px,4.4vw,60px)/1 "Instrument Serif",Georgia,serif;margin:0 0 12px}
+.vtop{display:flex;flex-wrap:wrap;gap:12px 40px;align-items:flex-end;justify-content:space-between;margin-bottom:clamp(24px,4vh,40px)}
+.more{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--mute);text-decoration:none;margin-top:4px}
+.more:hover{color:var(--ink)}
+}
+@media(prefers-reduced-motion:reduce){.wcol{animation:none}.wall{overflow-y:auto}}
+footer{font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;padding-block:24px 28px;padding-inline:max(6vw,20px);background:var(--low)}
+
+/* waitlist */
+dialog{border:0;padding:0;border-radius:24px;background:var(--top);color:var(--ink);width:min(460px,calc(100% - 32px));box-shadow:0 30px 80px rgba(20,10,20,.3)}
+dialog::backdrop{background:rgba(22,19,26,.45)}
+form{padding:32px;display:grid;gap:14px}
+form h2{font:400 38px/1 "Instrument Serif",Georgia,serif;margin:0}
+form p{margin:0;color:var(--mute)}
+label{display:grid;gap:6px;font-size:14px;font-weight:500}
+input{font:16px Inter,sans-serif;min-height:48px;padding:0 14px;border-radius:12px;border:1.5px solid var(--rule);background:var(--field);color:inherit;width:100%}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;color:var(--mute)}
+.check input{width:20px;height:20px;min-height:0;flex:none;margin-top:2px;accent-color:var(--accent)}
+.err{color:var(--accent);font-size:14px;font-weight:600;min-height:1.2em}
+.x{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:transparent;color:var(--mute);font:24px/1 Inter,sans-serif;cursor:pointer}
+.done{display:none}form.sent .f{display:none}form.sent .done{display:block}
+@media(max-width:600px){.row{align-items:stretch}.acts,.btn{width:100%}.btn{justify-content:center}}
+@media(prefers-reduced-motion:reduce){.seam svg{animation:none}.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<div class="hero">
+<section class="top pad">
+  <div class="bar">
+    <span class="logo">Deviate Society</span>
+    <a href="https://shop.deviatesociety.com/account">Patron login</a>
+  </div>
+  <h1>Our first commission is <em>fully subscribed.</em></h1>
+</section>
+
+<div class="seam" aria-hidden="true">
+  <svg><rect width="100%" height="100%" fill="url(#ph)"/></svg>
+</div>
+
+<section class="low pad">
+  <div class="row">
+    <p>Deviate Society is ordinary people commissioning art together, the way royal patrons once did. We pay artisans upfront and give them the time and freedom to design. The artists decide what gets made, and nothing is made that nobody wants.</p>
+    <div class="acts">
+      <a class="btn" id="daraz" href="https://simeenkaleem.substack.com/p/what-can-we-commoners-do-for-the">Explore our first commission <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      <button class="btn solid" id="open" type="button">Join the waitlist</button>
+    </div>
+  </div>
+  <a class="more" href="#voices">Read what patrons wrote <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3v10M4 9l4 4 4-4"/></svg></a>
+</section>
+</div>
+
+<section class="voices" id="voices">
+  <div class="vtop pad">
+    <h2>In our patrons' words</h2>
+    <p class="wnote">Messages patrons sent Simeen when they joined. Every visit shows a different mix.<span class="draft" id="draftNote">Draft: more cards fill in as patrons' messages come in.</span></p>
+  </div>
+  <div class="wall" id="wall" tabindex="0" aria-label="Messages from patrons. Hover or focus to pause."></div>
+</section>
+
+<footer><span>Deviate Society, by H3i Technologies Private Limited</span><span>Art commissioned by commoners</span></footer>
+
+<dialog id="dlg" aria-labelledby="wl">
+  <button class="x" id="close" type="button" aria-label="Close">×</button>
+  <form id="wait" novalidate>
+    <h2 class="f" id="wl">Join the waitlist</h2>
+    <p class="f">Be the first to know when the next commission opens.</p>
+    <label class="f">Name<input id="nm" name="name" autocomplete="name"></label>
+    <label class="f">Email<input id="em" name="email" type="email" autocomplete="email"></label>
+    <label class="f">WhatsApp (optional)<input id="wa" name="whatsapp" type="tel" autocomplete="tel" placeholder="+91"></label>
+    <label class="f check"><input id="ok" name="consent" type="checkbox"> Email me (and WhatsApp me, if I gave a number) about new commissions.</label>
+    <div class="f err" id="err" role="alert"></div>
+    <button class="f btn solid" id="go" type="submit" style="justify-content:center">Join the waitlist</button>
+    <div class="done" role="status">
+      <h2>You're on the list.</h2>
+      <p id="doneMsg" style="margin-top:10px">We'll write to you when the next commission opens.</p>
+    </div>
+  </form>
+</dialog>
+
+<!-- Kantha: rows of hand running stitch in coloured thread -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <pattern id="ph" width="240" height="72" patternUnits="userSpaceOnUse">
+    <g fill="none" stroke-width="2.2" stroke-linecap="round">
+      <path d="M0 10q30 5 60 0t60 0t60 0t60 0" stroke="var(--k1)" stroke-dasharray="8 6" stroke-dashoffset="0"/>
+      <path d="M0 22q30 -5 60 0t60 0t60 0t60 0" stroke="var(--k2)" stroke-dasharray="8 6" stroke-dashoffset="4"/>
+      <path d="M0 36q30 5 60 0t60 0t60 0t60 0" stroke="var(--k3)" stroke-dasharray="8 6" stroke-dashoffset="8"/>
+      <path d="M0 50q30 -5 60 0t60 0t60 0t60 0" stroke="var(--k2)" stroke-dasharray="8 6" stroke-dashoffset="12"/>
+      <path d="M0 62q30 5 60 0t60 0t60 0t60 0" stroke="var(--k1)" stroke-dasharray="8 6" stroke-dashoffset="16"/>
+    </g>
+  </pattern>
+</defs></svg>
+
+<script>
+{
+/* Settings: where sign-ups go. Leave '' to preview without sending. */
+const C = { endpoint: '' };
+
+/* Patron messages. One entry each:
+   {t:'their words', n:'first name' (optional), c:'city' (optional), h:'instagram handle' (optional, shown instead of city),
+    via:'WhatsApp' | 'Instagram' | 'Email', p:'voices/face.jpg' (optional photo), img:'voices/file.jpg' (optional screenshot)}
+   Only add messages patrons have agreed to share. */
+const V = [
+  {"t": "Helllllooo. I've made the payment. What a fantastic initiative and I'm so proud of the work you do to promote local artisans. It is not an easy journey and as your peers, being a part of this initiative is the least we can do on this journey you've undertaken to bring artisans their credit and worth", "via": "Instagram"},
+  {"t": "I know you already have a great following on Instagram and hopefully you will get the 250 people from there. If case if it helps, I can make an Admin of the Textile Notebook WA group if you want to post it there also.", "via": "WhatsApp"},
+  {"t": "I do not know much about Daraz work, neither did I bother researching much. It's just my trust in you that you will always find something meaningful for both the artist and the patron and also the thought that it is empowering as an individual who wants to collect heirloom pieces to not bow down to what certain brands have to offer but to be able to choose something nice and different for ourselves and have a say in it!\n\nMore power to you. Here's to making this a quarterly event where we all start collecting heirloom pieces that we are a part of ✨", "via": "Instagram"},
+  {"t": "I really want to see if this works. 🤗💜", "via": "Instagram"},
+  {"t": "What a wonderful and well thought idea; I'm sold!", "via": "Instagram"},
+  {"t": "Count me in as a daraz patron. I will sign up officially too.\nBut I want to feel more excited about Daraz as an art form. I see you have put it in text as to what it is, but I'm going to watch a video now to really see ki aisa kya hai daraz mein. From what it looks like, it's like you cut one piece in the shape of fish or whatever, and you sewed it on another piece of cloth. So I gotta know more to see what's so exciting about it", "via": "WhatsApp"},
+  {"t": "Me too.. i am feeling like this is my mission also now 🧿❤️", "via": "WhatsApp"},
+  {"t": "Hi Simeen, I admire your work and felt very happy after reading about project Deviate Society. Growing up my mom stitched all of my dresses, even for my engagement she stitched a half saree by shopping all the fabric and laces. That peice is my most favorite, because it came from our idea(and ofcourse available fabric in the market).\nBut recently everything is curated around what is selling, what influencers are promoting and if there is some kind of custom made then that will cost a fortune. I hope your idea of preordering and working directly with artisans will be a huge success and commoners like me could enjoy beautiful art."},
+];
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const key = v => (v.n || '') + '|' + (v.t || v.img || '').slice(0, 60);
+const SEEN = 'ds-seen-v1';
+let seen;
+try { seen = new Set(JSON.parse(localStorage.getItem(SEEN) || '[]')); } catch (x) { seen = new Set(); }
+if (V.length && V.every(v => seen.has(key(v)))) seen.clear();
+// Each visit: comments this browser hasn't shown yet come first, all in a fresh random order.
+const order = [...shuffle(V.filter(v => !seen.has(key(v)))), ...shuffle(V.filter(v => seen.has(key(v))))];
+const ICON = {
+  WhatsApp: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4.5 19.5l1.2-3.6A8 8 0 1 1 8.6 18.6z"/><path d="M9.2 8.6c.3 2.6 2.9 5.4 5.9 6.1l1.1-1.3-1.8-1-1 .8c-1-.5-2-1.5-2.5-2.5l.8-1-1-1.8z" fill="currentColor" stroke="none"/></svg>',
+  Instagram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.8" cy="7.2" r="1" fill="currentColor" stroke="none"/></svg>',
+  Email: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3.5" y="6" width="17" height="12" rx="2"/><path d="M4 7l8 6 8-6"/></svg>'
+};
+const TONES = ['var(--k1)', 'var(--k2)', 'var(--k3)'];
+// Avatar: their photo if they shared one, else initials in a thread colour, else a plain stitched circle.
+const face = (v, i) => v.p ? `<img class="av" src="${esc(v.p)}" alt="">`
+  : `<span class="av" style="--t:${TONES[i % 3]}">${esc((v.n || '').trim().split(/\s+/).map(x => x[0]).join('').slice(0, 2).toUpperCase())}</span>`;
+const card = (v, i) => `<figure class="v">${v.img ? `<img src="${esc(v.img)}" alt="Screenshot of ${esc(v.n || 'a patron')}'s message" loading="lazy">` : ''}${v.t ? `<q>${esc(v.t)}</q>` : ''}<figcaption>${face(v, i)}<span class="who"><b>${esc(v.n || 'A patron')}</b>${esc(v.h ? '@' + v.h.replace(/^@/, '') : v.c || '')}</span>${ICON[v.via] ? `<i class="ch" title="Sent on ${esc(v.via)}">${ICON[v.via]}</i>` : ''}</figcaption></figure>`;
+const w = [96,88,100,72,92,64,84,100,78];
+const ghost = k => `<div class="v ghost" aria-hidden="true">${Array.from({length: 2 + k % 4}, (_, j) => `<i style="width:${w[(k + j) % w.length]}%"></i>`).join('')}<i></i></div>`;
+const wall = document.getElementById('wall');
+const draw = () => {
+  const n = innerWidth >= 1100 ? 4 : innerWidth >= 800 ? 3 : innerWidth >= 520 ? 2 : 1;
+  wall.style.gridTemplateColumns = `repeat(${n},minmax(0,1fr))`;
+  // Until there are enough real messages, empty placeholder cards follow them.
+  const items = order.map(card);
+  for (let k = 0; items.length < 24; k++) items.push(ghost(k));
+  wall.innerHTML = Array.from({length:n}, (_, c) => {
+    const mine = items.filter((_, k) => k % n === c);
+    return `<div class="wcol${c % 2 ? ' down' : ''}" style="--d:${Math.max(40, mine.length * 9)}s">${mine.join('')}${mine.join('')}</div>`;
+  }).join('');
+  if (V.length) {
+    order.slice(0, n * 3).forEach(v => seen.add(key(v)));
+    try { localStorage.setItem(SEEN, JSON.stringify([...seen])); } catch (x) {}
+  }
+};
+draw();
+let lastN = innerWidth >= 1100 ? 4 : innerWidth >= 800 ? 3 : innerWidth >= 520 ? 2 : 1;
+addEventListener('resize', () => { const n = innerWidth >= 1100 ? 4 : innerWidth >= 800 ? 3 : innerWidth >= 520 ? 2 : 1; if (n !== lastN) { lastN = n; draw(); } });
+if (V.length >= 24) document.getElementById('draftNote').remove();
+
+const dlg = document.getElementById('dlg'), f = document.getElementById('wait'), err = document.getElementById('err');
+document.getElementById('open').addEventListener('click', () => {
+  f.classList.remove('sent');
+  if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+  document.getElementById('nm').focus();
+});
+document.getElementById('close').addEventListener('click', () => dlg.close());
+dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+
+f.addEventListener('submit', async e => {
+  e.preventDefault();
+  const d = Object.fromEntries(new FormData(f));
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((d.email || '').trim())) return err.textContent = 'Please check your email address.';
+  if (!d.consent) return err.textContent = 'Please tick the box so we can write to you.';
+  err.textContent = '';
+  d.submitted = new Date().toString();
+  const btn = document.getElementById('go');
+  if (C.endpoint) {
+    btn.disabled = true; btn.textContent = 'Joining…';
+    try { await fetch(C.endpoint, {method:'POST', mode:'no-cors', body:new URLSearchParams(d)}); }
+    catch (x) { btn.disabled = false; btn.textContent = 'Join the waitlist'; return err.textContent = "That didn't go through. Please try again."; }
+    btn.disabled = false; btn.textContent = 'Join the waitlist';
+  } else {
+    document.getElementById('doneMsg').textContent = 'Preview only: this draft does not send sign-ups anywhere yet.';
+  }
+  f.reset();
+  f.classList.add('sent');
+});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
