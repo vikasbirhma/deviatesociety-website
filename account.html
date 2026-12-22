@@ -57,13 +57,21 @@ h2{font:400 clamp(28px,3vw,40px)/1.1 "Instrument Serif",Georgia,serif;margin:cla
 .pay dt{color:var(--mute);display:inline}.pay dd{display:inline;margin:0 0 0 6px;word-break:break-all}
 .help{margin-top:32px;font-size:14px;color:var(--mute);max-width:40em}
 footer{font-size:13px;color:var(--mute);padding-block:24px 28px}
+.um{position:relative}
+.um summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font:500 clamp(16px,1.3vw,18px) Inter,sans-serif;color:var(--ink)}
+.um summary::-webkit-details-marker{display:none}
+.um summary svg{width:14px;height:14px;transition:transform .2s}.um[open] summary svg{transform:rotate(180deg)}
+.um .av0{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--k2);color:#fff;font:600 12px Inter,sans-serif}
+.um ul{position:absolute;right:0;top:calc(100% + 10px);z-index:20;list-style:none;margin:0;padding:6px;min-width:180px;background:light-dark(#fff,#201a22);border-radius:14px;box-shadow:0 12px 32px rgba(40,10,20,.18);outline:1.5px dashed light-dark(rgba(194,33,63,.4),rgba(255,107,129,.4));outline-offset:-5px}
+.um li a,.um li button{display:block;width:100%;text-align:left;padding:10px 14px;border-radius:9px;font:500 15px Inter,sans-serif;color:var(--ink);background:none;border:0;cursor:pointer;text-decoration:none}
+.um li a:hover,.um li button:hover{background:light-dark(#f4d9d3,#2a1720);color:var(--ink)}
 </style>
 </head>
 <body>
 <header class="pad">
   <div class="bar">
     <a class="logo" href="./">Deviate Society</a>
-    <nav class="nav"><a class="lnk" id="home" href="./">Home</a><button id="out" hidden>Sign out</button></nav>
+    <nav class="nav"><a class="lnk" id="home" href="./">Home</a><details class="um" id="um" hidden><summary><span class="av0" id="umI"></span><span id="umN"></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6l4 4 4-4"/></svg></summary><ul><li><a href="#" id="umMe">My account</a></li><li><a href="./">Home</a></li><li><button id="out" type="button">Log out</button></li></ul></details></nav>
   </div>
 </header>
 <div class="seam" aria-hidden="true"><svg preserveAspectRatio="none" viewBox="0 0 240 36"><path d="M0 18 Q30 10 60 18 T120 18 T180 18 T240 18" fill="none" stroke="#c2213f" stroke-width="2" stroke-dasharray="9 7"/></svg></div>
@@ -126,7 +134,7 @@ const $ = id => document.getElementById(id);
 const inr = n => '₹' + Number(n).toLocaleString('en-IN', {maximumFractionDigits: 2});
 const when = d => new Date(d).toLocaleString('en-IN', {timeZone:'Asia/Kolkata', day:'numeric', month:'short', year:'numeric', hour:'numeric', minute:'2-digit'});
 const show = id => { for (const s of ['s-email','s-code','s-me','s-none']) $(s).hidden = s !== id;
-  const inside = id === 's-me' || id === 's-none'; $('out').hidden = !inside; };
+  const inside = id === 's-me' || id === 's-none'; $('um').hidden = !inside; $('home').hidden = inside; $('um').open = false; };
 const say = (el, text, err) => { $(el).textContent = text; $(el).classList.toggle('err', !!err); };
 const busy = (form, on) => form.querySelector('button').disabled = on;
 
@@ -152,13 +160,17 @@ $('f-code').addEventListener('submit', async e => {
 });
 
 $('back').addEventListener('click', () => { $('code').value = ''; show('s-email'); });
-$('out').addEventListener('click', async () => { await sb.auth.signOut(); show('s-email'); });
-$('tryAgain').addEventListener('click', async () => { await sb.auth.signOut(); show('s-email'); });
+async function logout() { await sb.auth.signOut(); localStorage.removeItem('ds-name'); show('s-email'); }
+$('out').addEventListener('click', logout);
+$('umMe').addEventListener('click', e => { e.preventDefault(); $('um').open = false; scrollTo({top: 0, behavior: 'smooth'}); });
+document.addEventListener('click', e => { if (!$('um').contains(e.target)) $('um').open = false; });
+$('tryAgain').addEventListener('click', logout);
 
 async function load() {
   const { data: { session } } = await sb.auth.getSession();
   if (!session) return show('s-email');
   const me = session.user.email;
+  $('umN').textContent = me.split('@')[0]; $('umI').textContent = me[0].toUpperCase();
   // Row-level security returns only this patron's own rows.
   const [{ data: pat, error: e1 }, { data: pays, error: e2 }] = await Promise.all([
     sb.from('patrons').select('full_name').maybeSingle(),
@@ -172,6 +184,8 @@ async function load() {
   if (!pat) { $('noneEmail').textContent = me; return show('s-none'); }
 
   $('hello').innerHTML = ''; $('hello').append('Hello, ', Object.assign(document.createElement('em'), {textContent: pat.full_name.split(' ')[0]}));
+  const first = pat.full_name.trim().split(/\s+/)[0];
+  localStorage.setItem('ds-name', first); $('umN').textContent = first; $('umI').textContent = first[0].toUpperCase();
   $('meEmail').textContent = me;
   const total = pays.reduce((s, p) => s + Number(p.amount_inr), 0);
   $('total').textContent = inr(total);
@@ -197,7 +211,8 @@ async function load() {
   show('s-me');
 }
 sb.auth.onAuthStateChange((ev) => { if (ev === 'SIGNED_IN') setTimeout(load, 0); });
-load();
+if (location.hash === '#logout') { history.replaceState(null, '', location.pathname); sb.auth.signOut().then(() => { localStorage.removeItem('ds-name'); location.href = './'; }); }
+else load();
 </script>
 </body>
 </html>

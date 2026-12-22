@@ -70,6 +70,14 @@ footer{font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:8px 24px
 
 @media(max-width:600px){.hero{grid-template-rows:auto auto 1fr}.row{align-items:stretch}.acts,.btn{width:100%}.btn{justify-content:center}}
 @media(prefers-reduced-motion:reduce){.seam svg{animation:none}.btn{transition:none}}
+.um{position:relative}
+.um summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font:500 clamp(16px,1.3vw,18px) Inter,sans-serif;color:var(--ink)}
+.um summary::-webkit-details-marker{display:none}
+.um summary svg{width:14px;height:14px;transition:transform .2s}.um[open] summary svg{transform:rotate(180deg)}
+.um .av0{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--k2);color:#fff;font:600 12px Inter,sans-serif}
+.um ul{position:absolute;right:0;top:calc(100% + 10px);z-index:20;list-style:none;margin:0;padding:6px;min-width:180px;background:light-dark(#fff,#201a22);border-radius:14px;box-shadow:0 12px 32px rgba(40,10,20,.18);outline:1.5px dashed light-dark(rgba(194,33,63,.4),rgba(255,107,129,.4));outline-offset:-5px}
+.um li a,.um li button{display:block;width:100%;text-align:left;padding:10px 14px;border-radius:9px;font:500 15px Inter,sans-serif;color:var(--ink);background:none;border:0;cursor:pointer;text-decoration:none}
+.um li a:hover,.um li button:hover{background:light-dark(#f4d9d3,#2a1720);color:var(--ink)}
 </style>
 </head>
 <body>
@@ -79,6 +87,7 @@ footer{font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:8px 24px
   <div class="bar">
     <span class="logo">Deviate Society</span>
     <a id="acct" href="./account.html">Patron login</a>
+    <details class="um" id="um" hidden><summary><span class="av0" id="umI"></span><span id="umN"></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6l4 4 4-4"/></svg></summary><ul><li><a href="./account.html">My account</a></li><li><a href="./account.html#logout">Log out</a></li></ul></details>
   </div>
   <h1>Our first commission is <em>fully subscribed.</em></h1>
 </section>
@@ -196,6 +205,9 @@ if (WAITLIST_COUNT_URL) {
 }
 }
 </script>
-<script>try{if(localStorage.getItem('sb-akekeyjspwqulnjrsopk-auth-token'))document.getElementById('acct').textContent='My account'}catch(e){}</script>
+<script>try{if(localStorage.getItem('sb-akekeyjspwqulnjrsopk-auth-token')){const n=localStorage.getItem('ds-name')||'My account';
+document.getElementById('acct').hidden=true;const u=document.getElementById('um');u.hidden=false;
+document.getElementById('umN').textContent=n;document.getElementById('umI').textContent=n.trim()[0]?.toUpperCase()||'';
+document.addEventListener('click',e=>{if(!u.contains(e.target))u.open=false})}}catch(e){}</script>
 </body>
 </html>
