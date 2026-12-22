@@ -83,7 +83,7 @@ footer{font-size:13px;color:var(--mute);padding-block:24px 28px}
   <!-- Step 2: code -->
   <section id="s-code" hidden>
     <h1>Check your <em>email</em></h1>
-    <p class="lead">We sent a code to <b id="sentTo"></b>. It may take a minute, and can land in spam.</p>
+    <p class="lead">We sent an email to <b id="sentTo"></b>. Enter the code from it below, or just click the login link in it. It may take a minute, and can land in spam.</p>
     <form id="f-code">
       <input id="code" class="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6,10}" maxlength="10" required placeholder="Code" aria-label="One-time code">
       <button class="btn" type="submit">Log in</button>
@@ -137,7 +137,7 @@ let email = '';
 $('f-email').addEventListener('submit', async e => {
   e.preventDefault(); busy(e.target, true); say('m-email', 'Sending…');
   email = $('email').value.trim().toLowerCase();
-  const { error } = await sb.auth.signInWithOtp({ email });
+  const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: location.origin + location.pathname } });
   busy(e.target, false);
   if (error) return say('m-email', error.message, true);
   say('m-email', ''); $('sentTo').textContent = email; show('s-code'); $('code').focus();
@@ -193,6 +193,7 @@ async function load() {
   }));
   show('s-me');
 }
+sb.auth.onAuthStateChange((ev) => { if (ev === 'SIGNED_IN') setTimeout(load, 0); });
 load();
 </script>
 </body>
