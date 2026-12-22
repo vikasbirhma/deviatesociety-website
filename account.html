@@ -71,7 +71,7 @@ footer{font-size:13px;color:var(--mute);padding-block:24px 28px}
 <header class="pad">
   <div class="bar">
     <a class="logo" href="./">Deviate Society</a>
-    <nav class="nav"><a class="lnk" id="home" href="./">Home</a><details class="um" id="um" hidden><summary><span class="av0" id="umI"></span><span id="umN"></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6l4 4 4-4"/></svg></summary><ul><li><a href="#" id="umMe">My account</a></li><li><a href="./">Home</a></li><li><button id="out" type="button">Log out</button></li></ul></details></nav>
+    <nav class="nav"><a class="lnk" id="home" href="./">Home</a><details class="um" id="um" hidden><summary><span class="av0" id="umI"></span><span id="umN"></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6l4 4 4-4"/></svg></summary><ul><li><a href="./">Home</a></li><li><button id="out" type="button">Log out</button></li></ul></details></nav>
   </div>
 </header>
 <div class="seam" aria-hidden="true"><svg preserveAspectRatio="none" viewBox="0 0 240 36"><path d="M0 18 Q30 10 60 18 T120 18 T180 18 T240 18" fill="none" stroke="#c2213f" stroke-width="2" stroke-dasharray="9 7"/></svg></div>
@@ -162,7 +162,6 @@ $('f-code').addEventListener('submit', async e => {
 $('back').addEventListener('click', () => { $('code').value = ''; show('s-email'); });
 async function logout() { await sb.auth.signOut(); localStorage.removeItem('ds-name'); show('s-email'); }
 $('out').addEventListener('click', logout);
-$('umMe').addEventListener('click', e => { e.preventDefault(); $('um').open = false; scrollTo({top: 0, behavior: 'smooth'}); });
 document.addEventListener('click', e => { if (!$('um').contains(e.target)) $('um').open = false; });
 $('tryAgain').addEventListener('click', logout);
 
