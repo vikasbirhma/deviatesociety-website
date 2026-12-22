@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Deviate Society home</title>
-<meta name="claude:search" content="A minimal one-screen homepage for a patron-funded handmade clothing collective. It announces that its first commission is fully subscribed, links to that collection, has a section below with four columns of patrons' messages moving slowly up and down in a fresh random order on each visit, and opens a short waitlist form. Rows of Kantha running stitch in red, indigo and ochre thread move slowly across the screen, and each card has a running-stitch edge.">
+<meta name="claude:search" content="A minimal one-screen homepage for a patron-funded handmade clothing collective. It announces that its first commission is fully subscribed, links to that collection, has a section below with four columns of patrons' messages moving slowly up and down in a fresh random order on each visit, and links to a waitlist form. Rows of Kantha running stitch in red, indigo and ochre thread move slowly across the screen, and each card has a running-stitch edge.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap">
 <style>
@@ -67,19 +67,6 @@ span.av:empty{background:transparent;border:1.5px dashed var(--rule)}
 @media(prefers-reduced-motion:reduce){.wcol{animation:none}.wall{overflow-y:auto}}
 footer{font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;padding-block:24px 28px;padding-inline:max(6vw,20px);background:var(--low)}
 
-/* waitlist */
-dialog{border:0;padding:0;border-radius:24px;background:var(--top);color:var(--ink);width:min(460px,calc(100% - 32px));box-shadow:0 30px 80px rgba(20,10,20,.3)}
-dialog::backdrop{background:rgba(22,19,26,.45)}
-form{padding:32px;display:grid;gap:14px}
-form h2{font:400 38px/1 "Instrument Serif",Georgia,serif;margin:0}
-form p{margin:0;color:var(--mute)}
-label{display:grid;gap:6px;font-size:14px;font-weight:500}
-input{font:16px Inter,sans-serif;min-height:48px;padding:0 14px;border-radius:12px;border:1.5px solid var(--rule);background:var(--field);color:inherit;width:100%}
-.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;color:var(--mute)}
-.check input{width:20px;height:20px;min-height:0;flex:none;margin-top:2px;accent-color:var(--accent)}
-.err{color:var(--accent);font-size:14px;font-weight:600;min-height:1.2em}
-.x{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:transparent;color:var(--mute);font:24px/1 Inter,sans-serif;cursor:pointer}
-.done{display:none}form.sent .f{display:none}form.sent .done{display:block}
 @media(max-width:600px){.row{align-items:stretch}.acts,.btn{width:100%}.btn{justify-content:center}}
 @media(prefers-reduced-motion:reduce){.seam svg{animation:none}.btn{transition:none}}
 </style>
@@ -103,8 +90,8 @@ input{font:16px Inter,sans-serif;min-height:48px;padding:0 14px;border-radius:12
   <div class="row">
     <p>Deviate Society is ordinary people commissioning art together, the way royal patrons once did. We pay artisans upfront and give them the time and freedom to design. The artists decide what gets made, and nothing is made that nobody wants.</p>
     <div class="acts">
-      <a class="btn" id="daraz" href="https://simeenkaleem.substack.com/p/what-can-we-commoners-do-for-the">Explore our first commission <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-      <button class="btn solid" id="open" type="button">Join the waitlist</button>
+      <a class="btn" id="daraz" href="https://simeenkaleem.substack.com/p/what-can-we-commoners-do-for-the" target="_blank" rel="noopener">Explore our first commission <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      <a class="btn solid" id="open" href="https://tally.so/r/yXypq4" target="_blank" rel="noopener">Join the waitlist</a>
     </div>
   </div>
   <a class="more" href="#voices">Read what patrons wrote <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3v10M4 9l4 4 4-4"/></svg></a>
@@ -121,23 +108,6 @@ input{font:16px Inter,sans-serif;min-height:48px;padding:0 14px;border-radius:12
 
 <footer><span>Deviate Society, by H3i Technologies Private Limited</span><span>Art commissioned by commoners</span></footer>
 
-<dialog id="dlg" aria-labelledby="wl">
-  <button class="x" id="close" type="button" aria-label="Close">×</button>
-  <form id="wait" novalidate>
-    <h2 class="f" id="wl">Join the waitlist</h2>
-    <p class="f">Be the first to know when the next commission opens.</p>
-    <label class="f">Name<input id="nm" name="name" autocomplete="name"></label>
-    <label class="f">Email<input id="em" name="email" type="email" autocomplete="email"></label>
-    <label class="f">WhatsApp (optional)<input id="wa" name="whatsapp" type="tel" autocomplete="tel" placeholder="+91"></label>
-    <label class="f check"><input id="ok" name="consent" type="checkbox"> Email me (and WhatsApp me, if I gave a number) about new commissions.</label>
-    <div class="f err" id="err" role="alert"></div>
-    <button class="f btn solid" id="go" type="submit" style="justify-content:center">Join the waitlist</button>
-    <div class="done" role="status">
-      <h2>You're on the list.</h2>
-      <p id="doneMsg" style="margin-top:10px">We'll write to you when the next commission opens.</p>
-    </div>
-  </form>
-</dialog>
 
 <!-- Kantha: rows of hand running stitch in coloured thread -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -154,9 +124,6 @@ input{font:16px Inter,sans-serif;min-height:48px;padding:0 14px;border-radius:12
 
 <script>
 {
-/* Settings: where sign-ups go. Leave '' to preview without sending. */
-const C = { endpoint: '' };
-
 /* Patron messages. One entry each:
    {t:'their words', n:'first name' (optional), c:'city' (optional), h:'instagram handle' (optional, shown instead of city),
     via:'WhatsApp' | 'Instagram' | 'Email', p:'voices/face.jpg' (optional photo), img:'voices/file.jpg' (optional screenshot)}
@@ -214,36 +181,7 @@ let lastN = innerWidth >= 1100 ? 4 : innerWidth >= 800 ? 3 : innerWidth >= 520 ?
 addEventListener('resize', () => { const n = innerWidth >= 1100 ? 4 : innerWidth >= 800 ? 3 : innerWidth >= 520 ? 2 : 1; if (n !== lastN) { lastN = n; draw(); } });
 if (V.length >= 24) document.getElementById('draftNote').remove();
 
-const dlg = document.getElementById('dlg'), f = document.getElementById('wait'), err = document.getElementById('err');
-document.getElementById('open').addEventListener('click', () => {
-  f.classList.remove('sent');
-  if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
-  document.getElementById('nm').focus();
-});
-document.getElementById('close').addEventListener('click', () => dlg.close());
-dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
-
-f.addEventListener('submit', async e => {
-  e.preventDefault();
-  const d = Object.fromEntries(new FormData(f));
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((d.email || '').trim())) return err.textContent = 'Please check your email address.';
-  if (!d.consent) return err.textContent = 'Please tick the box so we can write to you.';
-  err.textContent = '';
-  d.submitted = new Date().toString();
-  const btn = document.getElementById('go');
-  if (C.endpoint) {
-    btn.disabled = true; btn.textContent = 'Joining…';
-    try { await fetch(C.endpoint, {method:'POST', mode:'no-cors', body:new URLSearchParams(d)}); }
-    catch (x) { btn.disabled = false; btn.textContent = 'Join the waitlist'; return err.textContent = "That didn't go through. Please try again."; }
-    btn.disabled = false; btn.textContent = 'Join the waitlist';
-  } else {
-    document.getElementById('doneMsg').textContent = 'Preview only: this draft does not send sign-ups anywhere yet.';
-  }
-  f.reset();
-  f.classList.add('sent');
-});
 }
 </script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
