@@ -18,8 +18,14 @@ create table if not exists public.commission_payments (
   commission_name  text not null,                -- e.g. 'Daraz'
   payment_id       text not null unique,         -- Razorpay payment ID
   amount_inr       numeric(10,2) not null check (amount_inr >= 0),
-  payment_date     timestamptz not null          -- date + time, stored with time zone
+  payment_date     timestamptz not null,         -- date + time, stored with time zone
+  payer_name       text,                         -- name exactly as entered on this payment
+  payer_phone      text                          -- phone exactly as entered on this payment
 );
+
+-- Existing tables from an earlier run get the new columns too
+alter table public.commission_payments add column if not exists payer_name text;
+alter table public.commission_payments add column if not exists payer_phone text;
 
 create index if not exists commission_payments_patron_idx on public.commission_payments (patron_id);
 
