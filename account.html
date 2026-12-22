@@ -160,13 +160,16 @@ async function load() {
   if (!session) return show('s-email');
   const me = session.user.email;
   // Row-level security returns only this patron's own rows.
-  const [{ data: pat }, { data: pays, error }] = await Promise.all([
+  const [{ data: pat, error: e1 }, { data: pays, error: e2 }] = await Promise.all([
     sb.from('patrons').select('full_name').maybeSingle(),
     sb.from('commission_payments')
       .select('commission_name,payment_id,amount_inr,payment_date,payer_name,payer_phone')
       .order('payment_date')
   ]);
-  if (error || !pat) { $('noneEmail').textContent = me; return show('s-none'); }
+  const error = e1 || e2;
+  if (error) { console.error(error); $('noneEmail').textContent = me;
+    $('s-none').querySelector('.lead').textContent = `Something went wrong loading your credit (${error.message}). Please try again later.`; return show('s-none'); }
+  if (!pat) { $('noneEmail').textContent = me; return show('s-none'); }
 
   $('hello').innerHTML = ''; $('hello').append('Hello, ', Object.assign(document.createElement('em'), {textContent: pat.full_name.split(' ')[0]}));
   $('meEmail').textContent = me;
