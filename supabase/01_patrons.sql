@@ -6,7 +6,7 @@ create extension if not exists citext;
 
 create table if not exists public.patrons (
   id               uuid primary key default gen_random_uuid(),
-  payment_date     date not null,
+  payment_date     timestamptz not null,   -- date and time of payment, stored with time zone (IST = +05:30)
   commission_name  text not null,
   amount_inr       numeric(10,2) not null check (amount_inr >= 0),
   payment_id       text not null unique,   -- Razorpay payment ID, e.g. pay_XXXXXXXX
