@@ -78,7 +78,7 @@ footer{font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:8px 24px
 <section class="top pad">
   <div class="bar">
     <span class="logo">Deviate Society</span>
-    <a href="./account.html">Patron login</a>
+    <a id="acct" href="./account.html">Patron login</a>
   </div>
   <h1>Our first commission is <em>fully subscribed.</em></h1>
 </section>
@@ -196,5 +196,6 @@ if (WAITLIST_COUNT_URL) {
 }
 }
 </script>
+<script>try{if(localStorage.getItem('sb-akekeyjspwqulnjrsopk-auth-token'))document.getElementById('acct').textContent='My account'}catch(e){}</script>
 </body>
 </html>
