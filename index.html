@@ -65,6 +65,7 @@ span.av:empty{background:transparent;border:1.5px dashed var(--rule)}
 .more:hover{color:var(--ink)}
 }
 @media(prefers-reduced-motion:reduce){.wcol{animation:none}.wall{overflow-y:auto}}
+.count{margin:0;font-size:15px;color:var(--mute)}.count b{font-weight:600;color:var(--ink)}
 footer{font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;padding-block:24px 28px;padding-inline:max(6vw,20px);background:var(--low)}
 
 @media(max-width:600px){.hero{grid-template-rows:auto auto 1fr}.row{align-items:stretch}.acts,.btn{width:100%}.btn{justify-content:center}}
@@ -93,6 +94,7 @@ footer{font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:8px 24px
       <a class="btn" id="daraz" href="https://simeenkaleem.substack.com/p/what-can-we-commoners-do-for-the" target="_blank" rel="noopener">Explore our first commission <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
       <a class="btn solid" id="open" href="https://tally.so/r/yXypq4" target="_blank" rel="noopener">Join the waitlist</a>
     </div>
+    <p class="count" id="count" hidden><b id="countN"></b> people are on the waitlist for the next commission</p>
   </div>
   <a class="more" href="#voices">Read what patrons wrote <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3v10M4 9l4 4 4-4"/></svg></a>
 </section>
@@ -180,6 +182,18 @@ draw();
 let lastN = innerWidth >= 1100 ? 4 : innerWidth >= 800 ? 3 : innerWidth >= 520 ? 2 : 1;
 addEventListener('resize', () => { const n = innerWidth >= 1100 ? 4 : innerWidth >= 800 ? 3 : innerWidth >= 520 ? 2 : 1; if (n !== lastN) { lastN = n; draw(); } });
 
+
+/* Live waitlist counter. Paste the Google Apps Script web app URL here (ends in /exec). Leave '' to hide the line. */
+const WAITLIST_COUNT_URL = '';
+if (WAITLIST_COUNT_URL) {
+  fetch(WAITLIST_COUNT_URL).then(r => r.json()).then(d => {
+    const n = Number(d && d.count);
+    if (n > 0) {
+      document.getElementById('countN').textContent = n.toLocaleString('en-IN');
+      document.getElementById('count').hidden = false;
+    }
+  }).catch(() => {});
+}
 }
 </script>
 </body>
