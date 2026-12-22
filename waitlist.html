@@ -32,6 +32,13 @@ h1 em{font-style:italic}
 @keyframes stitch{to{transform:translateX(-240px)}}
 @media(prefers-reduced-motion:reduce){.seam svg{animation:none}}
 
+.hero{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:28px clamp(32px,6vw,96px)}
+.big-count{display:grid;gap:6px;padding-left:clamp(20px,2.4vw,32px);border-left:2.5px dashed var(--k1);margin-bottom:6px}
+.big-count .n{font:400 clamp(64px,min(8vw,13vh),128px)/.9 "Instrument Serif",Georgia,serif;color:var(--k1);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.big-count .w{font-size:clamp(16px,1.4vw,20px);color:var(--ink);max-width:14em;line-height:1.35}
+.phone{display:flex;gap:8px;margin-top:-9px}
+.phone select{flex:none;width:112px;min-height:52px;padding:0 10px;border-radius:14px;border:1.5px solid var(--rule);background:var(--field);color:var(--ink);font:16px Inter,sans-serif}
+.phone select:focus{outline:none;border-color:var(--ink)}
 /* body: letter on the left, form on the right */
 .low{padding-block:clamp(36px,6vh,72px) clamp(48px,8vh,96px);display:grid;gap:clamp(32px,5vw,72px);grid-template-columns:1fr;align-items:start}
 @media(min-width:900px){.low{grid-template-columns:minmax(0,1.1fr) minmax(360px,.9fr)}}
@@ -90,8 +97,16 @@ footer{font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:8px 24px
     <a class="logo" href="./">Deviate Society</a>
     <a class="lnk" href="./">Home</a>
   </div>
-  <p class="eyebrow">Deviate Society Waitlist</p>
-  <h1>Be first in line for our <em>next commission.</em></h1>
+  <div class="hero">
+    <div>
+      <p class="eyebrow">Deviate Society Waitlist</p>
+      <h1>Be first in line for our <em>next commission.</em></h1>
+    </div>
+    <div class="big-count" id="count" hidden>
+      <span class="n" id="countN"></span>
+      <span class="w"><span id="countW">people have</span> already joined the waitlist</span>
+    </div>
+  </div>
 </section>
 <div class="seam" aria-hidden="true"><svg><rect width="100%" height="100%" fill="url(#ph)"/></svg></div>
 
@@ -110,10 +125,6 @@ footer{font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:8px 24px
   </article>
 
   <aside class="side">
-    <div class="counter" id="count" hidden>
-      <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-      <p><b id="countN"></b> <span id="countW">people have</span> already joined</p>
-    </div>
     <div class="card">
       <div id="wlForm">
         <h2>Join the <em>waitlist</em></h2>
@@ -121,7 +132,8 @@ footer{font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:8px 24px
         <form id="wlF" novalidate>
           <label><span>Name <b>*</b></span><input name="fullname" required maxlength="120" autocomplete="name"></label>
           <label><span>Email <b>*</b></span><input name="email" type="email" required maxlength="200" autocomplete="email"></label>
-          <label><span>Phone number <b>*</b></span><input name="phone" type="tel" required maxlength="30" autocomplete="tel" placeholder="+91"></label>
+          <label for="ph"><span>Phone number <b>*</b></span></label>
+          <div class="phone"><select name="cc" aria-label="Country code"><option value="+91" aria-label="India +91">🇮🇳 +91</option><option value="+1" aria-label="USA / Canada +1">🇺🇸 +1</option><option value="+44" aria-label="UK +44">🇬🇧 +44</option><option value="+971" aria-label="UAE +971">🇦🇪 +971</option><option value="+966" aria-label="Saudi Arabia +966">🇸🇦 +966</option><option value="+974" aria-label="Qatar +974">🇶🇦 +974</option><option value="+965" aria-label="Kuwait +965">🇰🇼 +965</option><option value="+968" aria-label="Oman +968">🇴🇲 +968</option><option value="+973" aria-label="Bahrain +973">🇧🇭 +973</option><option value="+65" aria-label="Singapore +65">🇸🇬 +65</option><option value="+60" aria-label="Malaysia +60">🇲🇾 +60</option><option value="+852" aria-label="Hong Kong +852">🇭🇰 +852</option><option value="+61" aria-label="Australia +61">🇦🇺 +61</option><option value="+64" aria-label="New Zealand +64">🇳🇿 +64</option><option value="+49" aria-label="Germany +49">🇩🇪 +49</option><option value="+33" aria-label="France +33">🇫🇷 +33</option><option value="+31" aria-label="Netherlands +31">🇳🇱 +31</option><option value="+353" aria-label="Ireland +353">🇮🇪 +353</option><option value="+977" aria-label="Nepal +977">🇳🇵 +977</option><option value="+880" aria-label="Bangladesh +880">🇧🇩 +880</option><option value="+94" aria-label="Sri Lanka +94">🇱🇰 +94</option><option value="+81" aria-label="Japan +81">🇯🇵 +81</option></select><input id="ph" name="phone" type="tel" inputmode="numeric" required maxlength="20" autocomplete="tel-national" placeholder="98765 43210"></div>
           <input name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
           <button class="btn" type="submit">Submit</button>
           <p class="msg" id="wlM" role="status"></p>
@@ -156,10 +168,10 @@ showCount();
 const f = document.getElementById('wlF'), m = document.getElementById('wlM');
 f.addEventListener('submit', async e => {
   e.preventDefault();
-  const name = f.fullname.value.trim(), email = f.email.value.trim(), phone = f.phone.value.trim();
+  const name = f.fullname.value.trim(), email = f.email.value.trim(), local = f.phone.value.replace(/\D/g, '').replace(/^0+/, ''), phone = f.cc.value + ' ' + local;
   if (!name) { m.textContent = 'Please enter your name.'; return f.fullname.focus(); }
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { m.textContent = 'Please enter a valid email.'; return f.email.focus(); }
-  if (phone.replace(/\D/g, '').length < 10) { m.textContent = 'Please enter your phone number.'; return f.phone.focus(); }
+  if (local.length < (f.cc.value === '+91' ? 10 : 6) || local.length > 14) { m.textContent = 'Please enter your phone number.'; return f.phone.focus(); }
   const btn = f.querySelector('[type=submit]'); btn.disabled = true; m.textContent = '';
   try {
     if (!f.website.value) { // empty unless a spam bot filled the hidden field
