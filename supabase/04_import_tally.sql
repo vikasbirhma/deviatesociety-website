@@ -18,7 +18,7 @@ select distinct on (lower(trim(email)))
        coalesce(nullif(trim(submitted_at), '')::timestamptz, now()),
        coalesce(nullif(trim(full_name), ''), '(no name)'),
        lower(trim(email)),
-       nullif(trim(phone), ''),
+       coalesce(nullif(trim(phone), ''), ''),
        'tally'
 from public.tally_import
 where nullif(trim(email), '') is not null

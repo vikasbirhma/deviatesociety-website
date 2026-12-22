@@ -3,12 +3,15 @@
 
 create extension if not exists citext;
 
+-- If you already ran the earlier version, make phone required:
+-- alter table public.waitlist alter column phone set not null;
+
 create table if not exists public.waitlist (
   id          bigint generated always as identity primary key,
   joined_at   timestamptz not null default now(),
   full_name   text not null,
   email       citext not null unique,
-  phone       text,
+  phone       text not null,
   source      text not null default 'website'   -- 'website' or 'tally' (imported)
 );
 
@@ -18,15 +21,16 @@ revoke all on public.waitlist from anon, authenticated;
 
 -- The website joins through this function only. It never says whether an
 -- email was already on the list, so nobody can use it to look people up.
-create or replace function public.join_waitlist(p_name text, p_email text, p_phone text default null)
+drop function if exists public.join_waitlist(text, text, text);
+create function public.join_waitlist(p_name text, p_email text, p_phone text)
 returns void
 language plpgsql security definer set search_path = public as $$
 begin
   if coalesce(trim(p_name), '') = '' or length(p_name) > 120 then raise exception 'Please enter your name'; end if;
   if trim(p_email) !~* '^[^@\s]+@[^@\s]+\.[^@\s]+$' or length(p_email) > 200 then raise exception 'Please enter a valid email'; end if;
-  if length(coalesce(p_phone, '')) > 30 then raise exception 'Phone number is too long'; end if;
+  if length(regexp_replace(coalesce(p_phone, ''), '\D', '', 'g')) < 10 or length(p_phone) > 30 then raise exception 'Please enter your phone number'; end if;
   insert into public.waitlist (full_name, email, phone)
-  values (trim(p_name), lower(trim(p_email)), nullif(trim(p_phone), ''))
+  values (trim(p_name), lower(trim(p_email)), trim(p_phone))
   on conflict (email) do nothing;
 end $$;
 

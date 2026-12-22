@@ -78,22 +78,6 @@ footer{font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:8px 24px
 .um ul{position:absolute;right:0;top:calc(100% + 10px);z-index:20;list-style:none;margin:0;padding:6px;min-width:180px;background:light-dark(#fff,#201a22);border-radius:14px;box-shadow:0 12px 32px rgba(40,10,20,.18);outline:1.5px dashed light-dark(rgba(194,33,63,.4),rgba(255,107,129,.4));outline-offset:-5px}
 .um li a,.um li button{display:block;width:100%;text-align:left;padding:10px 14px;border-radius:9px;font:500 15px Inter,sans-serif;color:var(--ink);background:none;border:0;cursor:pointer;text-decoration:none}
 .um li a:hover,.um li button:hover{background:light-dark(#f4d9d3,#2a1720);color:var(--ink)}
-dialog#wl{border:0;padding:0;border-radius:24px;width:min(480px,calc(100vw - 32px));background:light-dark(#fff,#201a22);color:var(--ink);box-shadow:0 24px 64px rgba(40,10,20,.3)}
-#wl [hidden]{display:none}
-dialog#wl::backdrop{background:rgba(22,19,26,.55)}
-#wlF,#wlDone{position:relative;display:grid;gap:14px;padding:clamp(24px,5vw,36px);outline:1.5px dashed light-dark(rgba(194,33,63,.45),rgba(255,107,129,.45));outline-offset:-10px;border-radius:24px}
-#wl h2{font:400 clamp(32px,5vw,42px)/1 "Instrument Serif",Georgia,serif;margin:0}
-#wl h2 em{font-style:italic}
-#wl .wsub{margin:0 0 6px;color:var(--mute)}
-#wl label{display:grid;gap:6px;font-size:14px;font-weight:500}
-#wl label span{font-weight:400;color:var(--mute)}
-#wl input{min-height:48px;padding:0 16px;border-radius:12px;border:1.5px solid var(--rule);background:var(--field);color:var(--ink);font:16px Inter,sans-serif}
-#wl input:focus{outline:none;border-color:var(--ink)}
-#wl .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
-#wl .btn{justify-content:center;margin-top:6px}
-#wl .btn[disabled]{opacity:.5;cursor:wait}
-#wl .wmsg{margin:0;font-size:14px;color:var(--k1);min-height:1.2em}
-#wl .x{position:absolute;top:14px;right:16px;background:none;border:0;font:300 30px/1 Inter,sans-serif;color:var(--mute);cursor:pointer;padding:4px 8px}
 </style>
 </head>
 <body>
@@ -117,7 +101,7 @@ dialog#wl::backdrop{background:rgba(22,19,26,.55)}
     <p>Deviate Society is an experiment orchestrated by Simeen Kaleem, where ordinary people come together to patronage an art. Patrons commit money upfront without knowing what the final designs in the collection would be. The artists get the time and resources to decide what gets made, and each patron, in return, gets an exquisite commissioned piece of art to wear. For our first commission, 250 patrons have put in ₹4,000 each to bring Daraz to life.</p>
     <div class="acts">
       <a class="btn" id="daraz" href="https://simeenkaleem.substack.com/p/what-can-we-commoners-do-for-the" target="_blank" rel="noopener">Explore our first commission <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-      <button class="btn solid" id="open" type="button">Join the waitlist</button>
+      <a class="btn solid" id="open" href="./waitlist.html">Join the waitlist</a>
     </div>
     <p class="count" id="count" hidden><b id="countN"></b> people are on the waitlist for the next commission</p>
   </div>
@@ -133,24 +117,6 @@ dialog#wl::backdrop{background:rgba(22,19,26,.55)}
   <div class="wall" id="wall" tabindex="0" aria-label="Messages from patrons. Hover or focus to pause."></div>
 </section>
 
-<dialog id="wl" aria-labelledby="wlT">
-  <form id="wlF" novalidate>
-    <button class="x" type="button" id="wlX" aria-label="Close">×</button>
-    <h2 id="wlT">Join the <em>waitlist</em></h2>
-    <p class="wsub">We'll write to you when the next commission opens for patrons.</p>
-    <label>Your name<input name="name" required maxlength="120" autocomplete="name"></label>
-    <label>Email<input name="email" type="email" required maxlength="200" autocomplete="email"></label>
-    <label>Phone <span>(optional, for WhatsApp updates)</span><input name="phone" type="tel" maxlength="30" autocomplete="tel"></label>
-    <input name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
-    <button class="btn solid" type="submit">Join the waitlist</button>
-    <p class="wmsg" id="wlM" role="status"></p>
-  </form>
-  <div id="wlDone" hidden>
-    <h2>You're on <em>the list.</em></h2>
-    <p class="wsub">Thank you. We'll be in touch when the next commission opens.</p>
-    <button class="btn" type="button" id="wlOk">Close</button>
-  </div>
-</dialog>
 <footer><span>Deviate Society, by H3i Technologies Private Limited</span><span>Art commissioned by commoners</span></footer>
 
 
@@ -227,8 +193,8 @@ addEventListener('resize', () => { const n = innerWidth >= 1100 ? 4 : innerWidth
 
 
 /* Live waitlist counter. Paste the Google Apps Script web app URL here (ends in /exec). Leave '' to hide the line. */
-// Waitlist lives in Supabase. The publishable key is public by design: the
-// database only lets it join the list and read the total, nothing else.
+// Waitlist counter from Supabase. The publishable key is public by design:
+// the database only lets it join the list and read the total, nothing else.
 const SB_URL = 'https://akekeyjspwqulnjrsopk.supabase.co';
 const SB_KEY = 'sb_publishable_LeecjNweyDPqPlkSId6QmA_VBAv1zOe';
 const rpc = (fn, body) => fetch(`${SB_URL}/rest/v1/rpc/${fn}`, {method: 'POST',
@@ -243,27 +209,7 @@ function showCount() {
   }).catch(() => {});
 }
 showCount();
-const wl = document.getElementById('wl'), wlF = document.getElementById('wlF'), wlM = document.getElementById('wlM');
-document.getElementById('open').addEventListener('click', () => { wl.showModal(); wlF.elements.name.focus(); });
-document.getElementById('wlX').addEventListener('click', () => wl.close());
-document.getElementById('wlOk').addEventListener('click', () => wl.close());
-wl.addEventListener('click', e => { if (e.target === wl) wl.close(); });
-wl.addEventListener('close', () => { if (!document.getElementById('wlDone').hidden) { wlF.reset(); wlF.hidden = false; document.getElementById('wlDone').hidden = true; } });
-wlF.addEventListener('submit', async e => {
-  e.preventDefault();
-  const f = wlF.elements, name = f.name.value.trim(), email = f.email.value.trim(), phone = f.phone.value.trim();
-  if (!name) { wlM.textContent = 'Please enter your name.'; return f.name.focus(); }
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { wlM.textContent = 'Please enter a valid email.'; return f.email.focus(); }
-  const btn = wlF.querySelector('[type=submit]'); btn.disabled = true; wlM.textContent = '';
-  try {
-    if (!f.website.value) { // empty unless a spam bot filled the hidden field
-      const r = await rpc('join_waitlist', {p_name: name, p_email: email, p_phone: phone || null});
-      if (!r.ok) { const d = await r.json().catch(() => ({})); throw new Error(d.message || 'Something went wrong. Please try again.'); }
-    }
-    wlF.hidden = true; document.getElementById('wlDone').hidden = false; showCount();
-  } catch (err) { wlM.textContent = err.message; }
-  finally { btn.disabled = false; }
-});
+
 }
 </script>
 <script>try{if(localStorage.getItem('sb-akekeyjspwqulnjrsopk-auth-token')){const n=localStorage.getItem('ds-name')||'My account';
