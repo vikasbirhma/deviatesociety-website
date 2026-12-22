@@ -101,7 +101,7 @@ footer{font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:8px 24px
 <section class="voices" id="voices">
   <div class="vtop pad">
     <h2>In our patrons' words</h2>
-    <p class="wnote">Messages patrons sent Simeen on different social media platforms.<span class="draft" id="draftNote">Draft: more cards fill in as patrons' messages come in.</span></p>
+    <p class="wnote">Messages patrons sent Simeen on different social media platforms.</p>
   </div>
   <div class="wall" id="wall" tabindex="0" aria-label="Messages from patrons. Hover or focus to pause."></div>
 </section>
@@ -179,7 +179,6 @@ const draw = () => {
 draw();
 let lastN = innerWidth >= 1100 ? 4 : innerWidth >= 800 ? 3 : innerWidth >= 520 ? 2 : 1;
 addEventListener('resize', () => { const n = innerWidth >= 1100 ? 4 : innerWidth >= 800 ? 3 : innerWidth >= 520 ? 2 : 1; if (n !== lastN) { lastN = n; draw(); } });
-if (V.length >= 24) document.getElementById('draftNote').remove();
 
 }
 </script>
