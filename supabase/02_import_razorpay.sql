@@ -28,15 +28,23 @@ group by lower(trim(email))
 having count(distinct nullif(trim(phone), '')) > 1
     or count(distinct lower(trim(full_name))) > 1;
 
--- 1. Patrons: go through payments oldest first and add each email;
---    skip it if that email is already there. Earliest payer = id 1,
---    and name/phone come from their FIRST payment.
+-- 1. Patrons: one row per email, from their FIRST payment.
+--    Earliest payer = id 1. Name/phone come from that first payment.
+--    (Repeat emails are dropped *before* inserting, so ids have no gaps.)
 insert into public.patrons (full_name, phone, email)
-select trim(full_name), nullif(trim(phone), ''), lower(trim(email))
-from public.razorpay_import
-where nullif(trim(email), '') is not null
-order by to_timestamp(payment_date, 'DD/MM/YYYY HH24:MI:SS')
-on conflict (email) do nothing;
+select full_name, phone, email
+from (
+  select distinct on (lower(trim(email)))          -- keep one row per email...
+         trim(full_name) as full_name,
+         nullif(trim(phone), '') as phone,
+         lower(trim(email)) as email,
+         to_timestamp(payment_date, 'DD/MM/YYYY HH24:MI:SS') as paid
+  from public.razorpay_import
+  where nullif(trim(email), '') is not null
+  order by lower(trim(email)), to_timestamp(payment_date, 'DD/MM/YYYY HH24:MI:SS')  -- ...its earliest
+) first_payments
+order by paid                                       -- add oldest payer first
+on conflict (email) do nothing;                    -- skip emails already in patrons
 
 -- 2. Payments: one per Razorpay payment, linked to its patron, oldest first.
 --    The name and phone typed on EACH payment are kept, so nothing is lost.
