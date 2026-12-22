@@ -22,6 +22,7 @@ header{background:var(--top);padding-block:28px}
 .logo{font:400 clamp(30px,3vw,40px)/1 "Instrument Serif",Georgia,serif;letter-spacing:.01em;text-decoration:none}
 .bar button,.bar a.lnk{font:500 clamp(15px,1.2vw,17px) Inter,sans-serif;color:var(--mute);background:none;border:0;padding:0;cursor:pointer;text-decoration:none}
 .bar button:hover,.bar a.lnk:hover{color:var(--ink)}
+.nav{display:flex;gap:clamp(20px,3vw,36px);align-items:center}
 .seam{height:36px;background:linear-gradient(var(--top) 50%,var(--low) 50%);overflow:hidden}
 .seam svg{display:block;width:100%;height:36px}
 main{flex:1;padding-block:clamp(36px,7vh,80px)}
@@ -62,8 +63,7 @@ footer{font-size:13px;color:var(--mute);padding-block:24px 28px}
 <header class="pad">
   <div class="bar">
     <a class="logo" href="./">Deviate Society</a>
-    <button id="out" hidden>Sign out</button>
-    <a class="lnk" id="home" href="./">← Home</a>
+    <nav class="nav"><a class="lnk" id="home" href="./">Home</a><button id="out" hidden>Sign out</button></nav>
   </div>
 </header>
 <div class="seam" aria-hidden="true"><svg preserveAspectRatio="none" viewBox="0 0 240 36"><path d="M0 18 Q30 10 60 18 T120 18 T180 18 T240 18" fill="none" stroke="#c2213f" stroke-width="2" stroke-dasharray="9 7"/></svg></div>
@@ -126,7 +126,7 @@ const $ = id => document.getElementById(id);
 const inr = n => '₹' + Number(n).toLocaleString('en-IN', {maximumFractionDigits: 2});
 const when = d => new Date(d).toLocaleString('en-IN', {timeZone:'Asia/Kolkata', day:'numeric', month:'short', year:'numeric', hour:'numeric', minute:'2-digit'});
 const show = id => { for (const s of ['s-email','s-code','s-me','s-none']) $(s).hidden = s !== id;
-  const inside = id === 's-me' || id === 's-none'; $('out').hidden = !inside; $('home').hidden = inside; };
+  const inside = id === 's-me' || id === 's-none'; $('out').hidden = !inside; };
 const say = (el, text, err) => { $(el).textContent = text; $(el).classList.toggle('err', !!err); };
 const busy = (form, on) => form.querySelector('button').disabled = on;
 
