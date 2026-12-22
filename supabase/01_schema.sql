@@ -44,3 +44,7 @@ for select to authenticated
 using (patron_id in (select id from public.patrons where email = (auth.jwt() ->> 'email')));
 
 -- No insert/update/delete policies: changes only via the Supabase dashboard.
+
+-- Let signed-in patrons read (row-level security above limits them to their own rows).
+-- Newer Supabase projects don't grant this automatically.
+grant select on public.patrons, public.commission_payments to authenticated;
