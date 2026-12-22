@@ -28,27 +28,14 @@ group by lower(trim(email))
 having count(distinct nullif(trim(phone), '')) > 1
     or count(distinct lower(trim(full_name))) > 1;
 
--- 1. Patrons: one per email, numbered by FIRST payment (earliest = 1).
---    Their name and phone are taken from their MOST RECENT payment (most likely current).
+-- 1. Patrons: go through payments oldest first and add each email;
+--    skip it if that email is already there. Earliest payer = id 1,
+--    and name/phone come from their FIRST payment.
 insert into public.patrons (full_name, phone, email)
-select l.full_name, l.phone, f.email
-from (
-  select lower(trim(email)) as email,
-         min(to_timestamp(payment_date, 'DD/MM/YYYY HH24:MI:SS')) as first_paid
-  from public.razorpay_import
-  where email is not null and trim(email) <> ''
-  group by lower(trim(email))
-) f
-join (
-  select distinct on (lower(trim(email)))
-         lower(trim(email)) as email,
-         trim(full_name) as full_name,
-         nullif(trim(phone), '') as phone
-  from public.razorpay_import
-  where email is not null and trim(email) <> ''
-  order by lower(trim(email)), to_timestamp(payment_date, 'DD/MM/YYYY HH24:MI:SS') desc
-) l on l.email = f.email
-order by f.first_paid
+select trim(full_name), nullif(trim(phone), ''), lower(trim(email))
+from public.razorpay_import
+where nullif(trim(email), '') is not null
+order by to_timestamp(payment_date, 'DD/MM/YYYY HH24:MI:SS')
 on conflict (email) do nothing;
 
 -- 2. Payments: one per Razorpay payment, linked to its patron, oldest first.
