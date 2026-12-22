@@ -16,7 +16,7 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;background:var(--low);
  }
-.hero{display:grid;grid-template-rows:auto auto 1fr;min-height:100vh;min-height:100svh}
+.hero{display:grid;grid-template-rows:1fr auto 1fr;min-height:100vh;min-height:100svh}
 a{color:inherit}
 .pad{padding-inline:max(6vw,20px)}
 .top{background:var(--top);display:flex;flex-direction:column;justify-content:space-between;min-height:0;padding-block:28px clamp(28px,5vh,56px)}
@@ -29,8 +29,8 @@ h1 em{font-style:italic}
 .seam svg{position:absolute;top:0;left:0;height:72px;width:calc(100% + 240px);animation:stitch 40s linear infinite}
 @keyframes stitch{to{transform:translateX(-240px)}}
 .low{padding-block:clamp(28px,5vh,56px);display:flex;flex-direction:column;justify-content:space-between;gap:clamp(28px,5vh,48px)}
-.row{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:flex-end;justify-content:space-between}
-.row p{margin:0;max-width:34em;font-size:clamp(16px,1.3vw,18px);color:var(--mute)}
+.row{display:flex;flex-direction:column;gap:clamp(24px,4vh,36px);align-items:flex-start}
+.row p{margin:0;max-width:none;font-size:clamp(17px,1.6vw,22px);line-height:1.5;color:var(--mute)}
 .acts{display:flex;flex-wrap:wrap;gap:12px}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font:500 16px Inter,sans-serif;text-decoration:none;cursor:pointer;border:1.5px solid var(--ink);background:transparent;color:var(--ink);transition:background .2s,color .2s}
 .btn.solid{background:var(--ink);color:var(--top)}
@@ -67,7 +67,7 @@ span.av:empty{background:transparent;border:1.5px dashed var(--rule)}
 @media(prefers-reduced-motion:reduce){.wcol{animation:none}.wall{overflow-y:auto}}
 footer{font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;padding-block:24px 28px;padding-inline:max(6vw,20px);background:var(--low)}
 
-@media(max-width:600px){.row{align-items:stretch}.acts,.btn{width:100%}.btn{justify-content:center}}
+@media(max-width:600px){.hero{grid-template-rows:auto auto 1fr}.row{align-items:stretch}.acts,.btn{width:100%}.btn{justify-content:center}}
 @media(prefers-reduced-motion:reduce){.seam svg{animation:none}.btn{transition:none}}
 </style>
 </head>
