@@ -8,14 +8,13 @@ drop table if exists public.patrons;
 
 create table public.patrons (
   id               uuid primary key default gen_random_uuid(),
-  payment_date     timestamptz not null,
+  payment_date     date not null,
   commission_name  text not null default 'Daraz',
   amount_inr       numeric(10,2) not null check (amount_inr >= 0),
   payment_id       text not null unique,   -- Razorpay payment ID, e.g. pay_XXXXXXXX
   full_name        text not null,
   phone            text,
-  email            citext not null,        -- used for login; case-insensitive
-  created_at       timestamptz not null default now()
+  email            citext not null         -- used for login; case-insensitive
 );
 
 create index if not exists patrons_email_idx on public.patrons (email);
