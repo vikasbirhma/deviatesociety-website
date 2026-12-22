@@ -4,9 +4,7 @@
 
 create extension if not exists citext;
 
-drop table if exists public.patrons;
-
-create table public.patrons (
+create table if not exists public.patrons (
   id               uuid primary key default gen_random_uuid(),
   payment_date     date not null,
   commission_name  text not null default 'Daraz',
@@ -23,6 +21,7 @@ create index if not exists patrons_email_idx on public.patrons (email);
 -- except a signed-in patron reading their OWN rows (matched by login email).
 alter table public.patrons enable row level security;
 
+drop policy if exists "patron reads own rows" on public.patrons;
 create policy "patron reads own rows" on public.patrons
 for select to authenticated
 using (email = (auth.jwt() ->> 'email'));
