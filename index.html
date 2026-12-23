@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Deviate Society home</title>
-<meta name="claude:search" content="A minimal one-screen homepage for a patron-funded handmade clothing collective. Its headline types itself from royal patronage of art to commoner patronage of wearable art. It says its first commission is fully subscribed, links to that collection, has a section below with four columns of patrons' messages moving slowly up and down in a fresh random order on each visit, and links to a waitlist form. Rows of Kantha running stitch in red, indigo and ochre thread move slowly across the screen, and each card has a running-stitch edge.">
+<meta name="claude:search" content="A minimal one-screen homepage for a patron-funded handmade clothing collective. Its headline types itself from art commissioned by royals to wearable art designed by artists and commissioned by commoners. It says its first commission is fully subscribed, links to that collection, has a section below with four columns of patrons' messages moving slowly up and down in a fresh random order on each visit, and links to a waitlist form. Rows of Kantha running stitch in red, indigo and ochre thread move slowly across the screen, and each card has a running-stitch edge.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap">
 <style>
@@ -23,10 +23,10 @@ a{color:inherit}
 .bar{display:flex;justify-content:space-between;align-items:center;gap:16px}
 .logo{font:400 clamp(30px,3vw,40px)/1 "Instrument Serif",Georgia,serif;letter-spacing:.01em}
 .bar a{font-size:clamp(16px,1.3vw,18px);font-weight:500;text-decoration:none;color:var(--mute)}.bar a:hover{color:var(--ink)}
-h1{font:400 clamp(32px,min(11.4vw,11vh),104px)/.95 "Instrument Serif",Georgia,serif;margin:clamp(32px,7vh,88px) 0 0;letter-spacing:-.01em}
+h1{font:400 clamp(23px,min(8.4vw,8.6vh),96px)/1 "Instrument Serif",Georgia,serif;margin:clamp(24px,4.5vh,72px) 0 0;letter-spacing:-.01em}
 h1 em{font-style:italic}
-/* Typewriter headline: two fixed lines, so nothing below moves while words change */
-.tw{display:block}.tw>span{display:block;white-space:pre}
+/* Typewriter headline: three fixed lines, so nothing below moves while words change */
+.tw{display:block}.tw>span{display:block;white-space:pre;min-height:1em}
 .tw .on::after{content:"";display:inline-block;width:.05em;height:.78em;margin:0 -.09em 0 .04em;vertical-align:-.08em;background:var(--k1)}
 .tw .on.idle::after{animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
@@ -94,28 +94,52 @@ footer{font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:8px 24px
     <a id="acct" href="./account.html">Patron login</a>
     <details class="um" id="um" hidden><summary><span class="av0" id="umI"></span><span id="umN"></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6l4 4 4-4"/></svg></summary><ul><li><a href="./account.html">My account</a></li><li><a href="./account.html#logout">Log out</a></li></ul></details>
   </div>
-  <h1><span class="sr">Commoner patronage of wearable art</span><span class="tw" aria-hidden="true"><span><em id="tw1">Commoner</em> patronage</span><span>of <em id="tw2">wearable</em><span id="tw3"> </span>art</span></span></h1>
+  <h1><span class="sr">Wearable art designed by artists, commissioned by commoners</span><span class="tw" id="tw" aria-hidden="true"><span><em>Wearable</em> art</span><span>designed by <em>artists</em></span><span>commissioned by <em>commoners</em></span></span></h1>
   <script>
-  /* Royal patronage of art > Commoner patronage of art > Commoner patronage of wearable art.
-     Plays once per page load and stays on the last line. Times are in milliseconds. */
+  /* Typewriter headline. Each step is three lines; *stars* mark italics. Only the words that differ
+     from the step before are deleted and retyped. Plays once per page load and stays on the last step,
+     which should match the text in the <h1> above. Times are in milliseconds. */
   if (!matchMedia('(prefers-reduced-motion:reduce)').matches) (async () => {
-    const who = document.getElementById('tw1'), what = document.getElementById('tw2'), gap = document.getElementById('tw3');
+    const STEPS = [
+      ['Art', 'commissioned by *royals*', ''],
+      ['*Wearable* art', 'commissioned by *royals*', ''],
+      ['*Wearable* art', 'designed by *designers*', 'commissioned by *billionaires*'],
+      ['*Wearable* art', 'designed by *artists*', 'commissioned by *commoners*']
+    ];
+    const HOLD = 1300, ERASE = 38, TYPE = 60;
+    const lines = [...document.getElementById('tw').children];
     const wait = ms => new Promise(done => setTimeout(done, ms));
-    const rest = async (el, ms) => { el.classList.add('on', 'idle'); await wait(ms); el.classList.remove('idle'); };
-    const erase = async el => { while (el.textContent) { el.textContent = el.textContent.slice(0, -1); await wait(75); } };
-    const type = async (el, word) => { for (const ch of word) { el.textContent += ch; await wait(95 + Math.random() * 70); } };
-    who.textContent = 'Royal'; what.textContent = gap.textContent = '';
-    await rest(who, 1800);
-    await erase(who);
-    await wait(350);
-    await type(who, 'Commoner');
-    await rest(who, 1600);
-    who.classList.remove('on');
-    await rest(what, 500);
-    gap.textContent = ' '; // keeps the new word apart from "art" while it is typed
-    await type(what, 'wearable');
-    await rest(what, 3000);
-    what.classList.remove('on');
+    // '*Wearable* art' becomes a list of letters, each marked italic or not
+    const letters = text => { let it = false; return [...text].flatMap(ch => ch === '*' ? (it = !it, []) : [{ch, it}]); };
+    const show = (line, list) => {
+      line.replaceChildren();
+      for (const {ch, it} of list) {
+        let run = line.lastChild;
+        if (!run || (run.nodeName === 'EM') !== it) run = line.appendChild(document.createElement(it ? 'em' : 'span'));
+        run.textContent += ch;
+      }
+    };
+    const caret = line => lines.forEach(l => l.classList.toggle('on', l === line));
+    const now = STEPS[0].map(letters);
+    now.forEach((list, i) => show(lines[i], list));
+    caret(lines[1]); lines[1].classList.add('idle');
+    for (const step of STEPS.slice(1)) {
+      await wait(HOLD);
+      for (const [i, text] of step.entries()) {
+        const line = lines[i], next = letters(text);
+        let same = 0;
+        while (same < next.length && now[i][same]?.ch === next[same].ch && now[i][same].it === next[same].it) same++;
+        if (same === next.length && same === now[i].length) continue;
+        lines.forEach(l => l.classList.remove('idle'));
+        caret(line);
+        while (now[i].length > same) { now[i].pop(); show(line, now[i]); await wait(ERASE); }
+        await wait(150);
+        while (now[i].length < next.length) { now[i].push(next[now[i].length]); show(line, now[i]); await wait(TYPE + Math.random() * 40); }
+        line.classList.add('idle');
+      }
+    }
+    await wait(3000);
+    caret(null);
   })();
   </script>
 </section>
