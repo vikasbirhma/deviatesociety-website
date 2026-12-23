@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Deviate Society home</title>
-<meta name="claude:search" content="A minimal one-screen homepage for a patron-funded handmade clothing collective. It announces that its first commission is fully subscribed, links to that collection, has a section below with four columns of patrons' messages moving slowly up and down in a fresh random order on each visit, and links to a waitlist form. Rows of Kantha running stitch in red, indigo and ochre thread move slowly across the screen, and each card has a running-stitch edge.">
+<meta name="claude:search" content="A minimal one-screen homepage for a patron-funded handmade clothing collective. Its headline types itself from royal patronage of art to commoner patronage of wearable art. It says its first commission is fully subscribed, links to that collection, has a section below with four columns of patrons' messages moving slowly up and down in a fresh random order on each visit, and links to a waitlist form. Rows of Kantha running stitch in red, indigo and ochre thread move slowly across the screen, and each card has a running-stitch edge.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap">
 <style>
@@ -23,8 +23,14 @@ a{color:inherit}
 .bar{display:flex;justify-content:space-between;align-items:center;gap:16px}
 .logo{font:400 clamp(30px,3vw,40px)/1 "Instrument Serif",Georgia,serif;letter-spacing:.01em}
 .bar a{font-size:clamp(16px,1.3vw,18px);font-weight:500;text-decoration:none;color:var(--mute)}.bar a:hover{color:var(--ink)}
-h1{font:400 clamp(44px,min(7vw,11vh),104px)/.95 "Instrument Serif",Georgia,serif;margin:clamp(32px,7vh,88px) 0 0;max-width:18ch;letter-spacing:-.01em}
+h1{font:400 clamp(32px,min(11.4vw,11vh),104px)/.95 "Instrument Serif",Georgia,serif;margin:clamp(32px,7vh,88px) 0 0;letter-spacing:-.01em}
 h1 em{font-style:italic}
+/* Typewriter headline: two fixed lines, so nothing below moves while words change */
+.tw{display:block}.tw>span{display:block;white-space:pre}
+.tw .on::after{content:"";display:inline-block;width:.05em;height:.78em;margin:0 -.09em 0 .04em;vertical-align:-.08em;background:var(--k1)}
+.tw .on.idle::after{animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .seam{height:72px;position:relative;background:linear-gradient(var(--top) 50%,var(--low) 50%);overflow:hidden}
 .seam svg{position:absolute;top:0;left:0;height:72px;width:calc(100% + 240px);animation:stitch 40s linear infinite}
 @keyframes stitch{to{transform:translateX(-240px)}}
@@ -63,7 +69,6 @@ span.av:empty{background:transparent;border:1.5px dashed var(--rule)}
 .vtop{display:flex;flex-wrap:wrap;gap:12px 40px;align-items:flex-end;justify-content:space-between;margin-bottom:clamp(24px,4vh,40px)}
 .more{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--mute);text-decoration:none;margin-top:4px}
 .more:hover{color:var(--ink)}
-}
 @media(prefers-reduced-motion:reduce){.wcol{animation:none}.wall{overflow-y:auto}}
 .count{margin:0;font-size:15px;color:var(--mute)}.count b{font-weight:600;color:var(--ink)}
 footer{font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;padding-block:24px 28px;padding-inline:max(6vw,20px);background:var(--low)}
@@ -89,7 +94,30 @@ footer{font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:8px 24px
     <a id="acct" href="./account.html">Patron login</a>
     <details class="um" id="um" hidden><summary><span class="av0" id="umI"></span><span id="umN"></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6l4 4 4-4"/></svg></summary><ul><li><a href="./account.html">My account</a></li><li><a href="./account.html#logout">Log out</a></li></ul></details>
   </div>
-  <h1>Our first commission is <em>fully subscribed.</em></h1>
+  <h1><span class="sr">Commoner patronage of wearable art</span><span class="tw" aria-hidden="true"><span><em id="tw1">Commoner</em> patronage</span><span>of <em id="tw2">wearable</em><span id="tw3"> </span>art</span></span></h1>
+  <script>
+  /* Royal patronage of art > Commoner patronage of art > Commoner patronage of wearable art.
+     Plays once per page load and stays on the last line. Times are in milliseconds. */
+  if (!matchMedia('(prefers-reduced-motion:reduce)').matches) (async () => {
+    const who = document.getElementById('tw1'), what = document.getElementById('tw2'), gap = document.getElementById('tw3');
+    const wait = ms => new Promise(done => setTimeout(done, ms));
+    const rest = async (el, ms) => { el.classList.add('on', 'idle'); await wait(ms); el.classList.remove('idle'); };
+    const erase = async el => { while (el.textContent) { el.textContent = el.textContent.slice(0, -1); await wait(75); } };
+    const type = async (el, word) => { for (const ch of word) { el.textContent += ch; await wait(95 + Math.random() * 70); } };
+    who.textContent = 'Royal'; what.textContent = gap.textContent = '';
+    await rest(who, 1800);
+    await erase(who);
+    await wait(350);
+    await type(who, 'Commoner');
+    await rest(who, 1600);
+    who.classList.remove('on');
+    await rest(what, 500);
+    gap.textContent = ' '; // keeps the new word apart from "art" while it is typed
+    await type(what, 'wearable');
+    await rest(what, 3000);
+    what.classList.remove('on');
+  })();
+  </script>
 </section>
 
 <div class="seam" aria-hidden="true">
@@ -103,7 +131,7 @@ footer{font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:8px 24px
       <a class="btn" id="daraz" href="https://simeenkaleem.substack.com/p/what-can-we-commoners-do-for-the" target="_blank" rel="noopener">Explore our first commission <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
       <a class="btn solid" id="open" href="./waitlist.html">Join the waitlist</a>
     </div>
-    <p class="count" id="count" hidden><b id="countN"></b> people are on the waitlist for the next commission</p>
+    <p class="count"><b>Our first commission is fully subscribed.</b> <span id="count" hidden><b id="countN"></b> people are on the waitlist for the next one.</span></p>
   </div>
   <a class="more" href="#voices">Read what patrons wrote <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3v10M4 9l4 4 4-4"/></svg></a>
 </section>
