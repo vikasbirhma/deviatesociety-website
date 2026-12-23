@@ -77,7 +77,7 @@ create table if not exists public.email_settings (
 );
 insert into public.email_settings default values on conflict do nothing;
 
-alter table public.patrons add column if not exists thought_emails boolean not null default true;       -- false = unsubscribed
+alter table public.patrons add column if not exists emails_off_at timestamptz;                          -- when they opted out; empty = gets emails
 alter table public.patrons add column if not exists email_key uuid not null default gen_random_uuid();  -- the secret in their unsubscribe link
 alter table public.thoughts add column if not exists patrons_emailed_at timestamptz;                    -- so patrons get each thought once
 
@@ -100,7 +100,7 @@ revoke all on public.email_settings, public.thought_emails from anon, authentica
 create or replace function public.email_readers(p_not bigint) returns setof bigint
 language sql stable security definer set search_path = public as $$
   select p.id from patrons p, email_settings s
-  where p.thought_emails and case s.send_to when 'patrons' then p.id <> p_not else p.is_admin or p.email = any (s.testers) end
+  where p.emails_off_at is null and case s.send_to when 'patrons' then p.id <> p_not else p.is_admin or p.email = any (s.testers) end
 $$;
 
 -- For the tick box: { test, people }
@@ -131,7 +131,7 @@ create or replace function public.waiting_emails() returns setof public.thought_
 language sql stable security definer set search_path = public as $$
   select e.* from thought_emails e join thoughts t on t.id = e.thought_id join patrons p on p.id = e.patron_id
   where e.sent_at is null and e.tries < 3 and e.queued_at > now() - interval '7 days'
-    and t.removed_at is null and p.thought_emails
+    and t.removed_at is null and p.emails_off_at is null
   order by e.queued_at, e.patron_id
   limit greatest(0, (select daily_max from email_settings) - (select count(*) from thought_emails where sent_at > now() - interval '24 hours'))
 $$;
@@ -158,11 +158,11 @@ language sql security definer set search_path = public as $$
   update thought_emails set sent_at = null where thought_id = p_thought and patron_id = p_patron
 $$;
 
--- The unsubscribe page. The key in the link is the only thing needed, so people don't have to log in.
+-- The unsubscribe page and My account. The key in the link is the only thing needed, so people don't have to log in.
 create or replace function public.set_thought_emails(p_key uuid, p_on boolean) returns boolean
 language plpgsql security definer set search_path = public as $$
 begin
-  update patrons set thought_emails = coalesce(p_on, false) where email_key = p_key;
+  update patrons set emails_off_at = case when p_on then null else coalesce(emails_off_at, now()) end where email_key = p_key;
   return found;
 end $$;
 

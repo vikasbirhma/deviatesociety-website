@@ -84,6 +84,7 @@ h2{font:400 clamp(28px,3vw,40px)/1.1 "Instrument Serif",Georgia,serif;margin:cla
 .pay .d{font-size:14px;color:var(--mute)}
 .pay dl{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 28px;margin:10px 0 0;padding-top:10px;border-top:1.5px dashed var(--rule);font-size:14px}
 .pay dt{color:var(--mute);display:inline}.pay dd{display:inline;margin:0 0 0 6px;word-break:break-all}
+.mails{display:flex;gap:12px;align-items:flex-start;margin:28px 0 0;font-size:17px;font-weight:500;cursor:pointer}.mails[hidden]{display:none}.mails input[type=checkbox]{flex:none;width:22px;height:22px;min-height:0;margin:2px 0 0;padding:0;accent-color:#c2213f}.mails small{margin-left:6px;font-size:15px;font-weight:400;color:var(--mute)}
 .help{margin:24px 0 0;color:var(--mute);max-width:40em}.help b{color:var(--ink);font-weight:600}.help a{color:var(--ink);text-underline-offset:4px;overflow-wrap:anywhere}
 footer{background:var(--top);font-size:16px;color:var(--ink);padding:clamp(40px,5vw,60px) max(6vw,20px) 26px}
 .fcols{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:32px 48px}
@@ -186,6 +187,7 @@ footer{background:var(--top);font-size:16px;color:var(--ink);padding:clamp(40px,
   <div class="me-low pad">
     <h2>Your contributions</h2>
     <ul class="pay" id="pays"></ul>
+    <label class="mails" id="mails" hidden><input type="checkbox" id="mailsOn"><span>Email me when Simeen adds a thought <small id="mailsMsg" role="status"></small></span></label>
     <p class="help"><b>Something not right?</b> Write to Simeen on <a href="https://wa.me/919899272513" target="_blank" rel="noopener">WhatsApp</a> or at <a href="mailto:simeenkaleem@gmail.com">simeenkaleem@gmail.com</a> and we'll fix it.</p>
   </div>
 </main>
@@ -391,6 +393,19 @@ async function loadAccount() {
   $('use').textContent = pays.length > 1
     ? 'This is yours to spend on your Daraz pieces when pre-orders open. If they cost more, you pay only the difference. If they cost less, the balance stays here.'
     : 'This is yours to spend on your Daraz piece when pre-orders open. If it costs more, you pay only the difference. If it costs less, the balance stays here.';
+
+  // Emails about new thoughts. Hidden until they are set up in the database.
+  sb.from('patrons').select('email_key,emails_off_at').maybeSingle().then(({ data: m }) => {
+    if (!m) return;
+    const box = $('mailsOn'); box.checked = !m.emails_off_at; $('mails').hidden = false;
+    box.onchange = async () => {
+      box.disabled = true;
+      const { data: ok, error } = await sb.rpc('set_thought_emails', { p_key: m.email_key, p_on: box.checked });
+      box.disabled = false;
+      if (error || !ok) { box.checked = !box.checked; $('mailsMsg').textContent = 'That didn\'t save. Please try again.'; }
+      else $('mailsMsg').textContent = 'Saved.';
+    };
+  });
 
   $('pays').replaceChildren(...pays.map(p => {
     const li = document.createElement('li');
