@@ -33,7 +33,7 @@
     <details class="um" id="um" hidden><summary><span class="av0" id="umI"></span><span id="umN"></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6l4 4 4-4"/></svg></summary><ul><li><a href="./account.html">My account</a></li><li><a href="./account.html#logout">Log out</a></li></ul></details></nav>
   </div>
   <div class="col thought"><h1 id="h">Stop these emails?</h1>
-    <p id="p" role="status" style="margin:16px 0 24px;font-size:19px;line-height:1.6">You will no longer get an email when Simeen adds a thought. Your login codes will still arrive.</p>
+    <p id="p" role="status" style="margin:16px 0 24px;font-size:19px;line-height:1.6">You will no longer get the weekly email with Simeen's thoughts. Your login codes will still arrive.</p>
     <div class="acts"><button class="btn" id="b">Stop these emails</button><a class="lk" href="./thinking-aloud.html">Read all thoughts</a></div></div>
 </section>
 
@@ -57,10 +57,10 @@ const say = (h, p) => { $('h').textContent = h; $('p').textContent = p; };
 if (!/^[0-9a-f-]{36}$/i.test(key || '')) { say('This link is incomplete', 'Please open the link in the email again, or write to simeenkaleem@gmail.com and we\'ll stop the emails for you.'); $('b').hidden = true; }
 $('b').addEventListener('click', async () => {
   $('b').disabled = true;
-  const { data, error } = await sb.rpc('set_thought_emails', { p_key: key, p_on: on });
+  const { data, error } = await sb.rpc('set_weekly_email', { p_key: key, p_on: on });
   $('b').disabled = false;
   if (error || !data) return say('That didn\'t work', 'Please try again, or write to simeenkaleem@gmail.com and we\'ll do it for you.');
-  if (on) say('You\'re back on the list', 'You will get an email when Simeen adds a thought.');
+  if (on) say('You\'re back on the list', 'You will get the weekly email with Simeen\'s thoughts, on Saturdays.');
   else say('You won\'t get these emails any more', 'Your login codes will still arrive. To change your mind, use the button below.');
   on = !on; $('b').textContent = on ? 'Send them again' : 'Stop these emails';
 });

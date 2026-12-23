@@ -112,4 +112,3 @@ textarea:focus,input:focus{outline:2px solid var(--ink);outline-offset:1px}
 .write textarea{min-height:46vh;font-size:19px}.write #title{font:400 clamp(26px,3vw,38px)/1.2 var(--s)}
 .photo img{display:block;max-width:100%;max-height:360px;border-radius:12px;margin-bottom:10px}
 @media(max-width:600px){.list .row{grid-template-columns:1fr}}
-.tick{display:flex;gap:12px;align-items:flex-start;font-size:17px;cursor:pointer}.tick[hidden]{display:none}.tick input{flex:none;width:22px;height:22px;margin:2px 0 0;accent-color:var(--accent)}.tick small{display:block;margin-top:2px;font-weight:400;font-size:15px;color:var(--mute)}

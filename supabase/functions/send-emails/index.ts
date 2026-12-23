@@ -1,6 +1,6 @@
 // Sends Deviate Society's emails through Brevo:
 //   - to Simeen, about a new comment or patron conversation
-//   - to patrons, about a new thought
+//   - to patrons, once a week, with Simeen's thoughts from that week
 // Deploy in Supabase: Edge Functions > name it "send-emails" > paste this > turn OFF "Verify JWT".
 // Secrets to add: BREVO_API_KEY, SENDER_EMAIL (an address verified in Brevo). Optional: SITE_URL.
 //
@@ -51,32 +51,39 @@ async function syncOptOuts(db: any) {
   } catch (x) { console.error(x); return "Could not read Brevo's list"; }
 }
 
-// The email patrons get about a new thought. Change the words here.
-const OPENING = "I've been thinking aloud again."; // in the writer's voice, on every email
+// The weekly email. Change the words here; they are in Simeen's voice.
+const SUBJECT = "What I was thinking about this week";
+const OPENING = "Here is what I was thinking aloud about this week.";
 
 // deno-lint-ignore no-explicit-any
-function thoughtMail(e: any) {
-  const link = `${site}/thought.html?id=${e.thought_id}`, stop = `${site}/unsubscribe.html?key=${e.key}`;
-  const body = e.body.trim() + (e.more ? "…" : "");
+function weeklyMail(e: any) {
+  const stop = `${site}/unsubscribe.html?key=${e.key}`, all = `${site}/thinking-aloud.html`;
   const why = "You're getting this because you're a patron of Deviate Society.";
   const serif = "'Instrument Serif',Georgia,'Times New Roman',serif", thread = (c: string) => `<div style="border-top:2px dashed ${c};margin:0 0 5px;font-size:0;line-height:0">&nbsp;</div>`;
-  const photo = e.photo && `${env("SUPABASE_URL")}/storage/v1/object/public/thoughts/${encodeURIComponent(e.photo)}`;
+  // deno-lint-ignore no-explicit-any
+  const items = e.thoughts.map((t: any) => {
+    const n = t.comments, by = t.author === e.from ? "" : t.author;
+    return { by, title: t.title || line(t.body, 80), brief: t.title || t.body.length > 80 ? line(t.body, 240) : "",
+      link: `${site}/thought.html?id=${t.id}`, go: n ? `Read and reply (${n} ${n === 1 ? "comment" : "comments"} so far)` : "Read and reply" };
+  });
+  type Item = { by: string; title: string; brief: string; link: string; go: string };
   return {
-    sender: { name: `${e.author}, Deviate Society`, email: env("SENDER_EMAIL") },
+    sender: { name: `${e.from}, Deviate Society`, email: env("SENDER_EMAIL") },
     to: [{ email: e.to }],
     replyTo: { email: e.reply_to },
-    subject: e.title || line(e.body, 70),
-    textContent: `Hello ${e.name},\n\n${OPENING}\n\n${e.title ? e.title + "\n\n" : ""}${body}\n\nRead and reply: ${link}\n\n${e.author}\n\n${why}\nUnsubscribe: ${stop}`,
+    subject: (e.test ? "[Test] " : "") + SUBJECT,
+    textContent: `Hello ${e.name},\n\n${OPENING}\n\n${items.map((t: Item) => `${t.title}${t.by ? `\nFrom ${t.by}` : ""}${t.brief ? `\n${t.brief}` : ""}\n${t.go}: ${t.link}`).join("\n\n")}\n\nRead all thoughts: ${all}\n\n${e.from}\n\n${why}\nUnsubscribe: ${stop}`,
     htmlContent: `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"></head>
 <body style="margin:0;background:#ffffff"><div style="max-width:560px;margin:0 auto;padding:28px 20px;font:17px/1.6 Helvetica,Arial,sans-serif;color:#17131a">
 <p style="margin:0 0 32px;font:28px/1 ${serif}">Deviate Society</p>
 <p style="margin:0 0 16px">Hello ${esc(e.name)},</p>
-<p style="margin:0 0 28px">${esc(OPENING)}</p>
-${e.title ? `<h1 style="margin:0 0 14px;font:400 34px/1.12 ${serif}">${esc(e.title)}</h1>` : ""}
-${photo ? `<img src="${photo}" alt="${esc(e.photo_alt || "")}" width="520" style="display:block;width:100%;max-width:520px;height:auto;margin:0 0 18px;border-radius:10px">` : ""}
-<p style="margin:0 0 26px">${esc(body).replace(/\n/g, "<br>")}</p>
-<p style="margin:0 0 30px"><a href="${link}" style="display:inline-block;padding:14px 26px;border-radius:999px;background:#17131a;color:#ffffff;font-weight:bold;font-size:16px;line-height:1.3;text-decoration:none">Read and reply</a></p>
-<p style="margin:0 0 36px">${esc(e.author)}</p>
+<p style="margin:0 0 30px">${esc(OPENING)}</p>
+${items.map((t: Item) => `<div style="border-top:1px dashed #c2213f;padding:22px 0 24px">
+<h2 style="margin:0 0 8px;font:400 27px/1.18 ${serif}"><a href="${t.link}" style="color:#17131a;text-decoration:none">${esc(t.title)}</a></h2>
+${t.by ? `<p style="margin:0 0 8px;color:#6b6470;font-size:15px">${esc(t.by)}</p>` : ""}${t.brief ? `<p style="margin:0 0 10px">${esc(t.brief)}</p>` : ""}
+<p style="margin:0"><a href="${t.link}" style="color:#b01c38;font-weight:bold;font-size:16px">${t.go}</a></p></div>`).join("\n")}
+<p style="margin:6px 0 30px"><a href="${all}" style="display:inline-block;padding:14px 26px;border-radius:999px;background:#17131a;color:#ffffff;font-weight:bold;font-size:16px;line-height:1.3;text-decoration:none">Read all thoughts</a></p>
+<p style="margin:0 0 36px">${esc(e.from)}</p>
 ${thread("#c2213f")}${thread("#26357a")}${thread("#d9961a")}
 <p style="margin:14px 0 0;color:#6b6470;font-size:13px">${why} <a href="${stop}" style="color:#6b6470">Unsubscribe</a></p>
 </div></body></html>`,
@@ -86,24 +93,24 @@ ${thread("#c2213f")}${thread("#26357a")}${thread("#d9961a")}
 Deno.serve(async (req) => {
   if (req.method !== "POST") return new Response("POST only", { status: 405 });
   const { kind, id } = await req.json().catch(() => ({}));
-  if (!["thoughts", "sync"].includes(kind) && (!["comment", "conversation"].includes(kind) || !Number.isSafeInteger(id))) return new Response("Bad request", { status: 400 });
+  if (!["weekly", "sync"].includes(kind) && (!["comment", "conversation"].includes(kind) || !Number.isSafeInteger(id))) return new Response("Bad request", { status: 400 });
   if (!env("BREVO_API_KEY") || !env("SENDER_EMAIL")) return new Response("Email is not set up", { status: 500 });
   const db = createClient(env("SUPABASE_URL"), secret, { auth: { persistSession: false } });
 
   if (kind === "sync") return new Response(await syncOptOuts(db));
-  if (kind === "thoughts") {
+  if (kind === "weekly") {
     await syncOptOuts(db);
     let sent = 0, refused = 0;
     while (!refused) { // after a refusal, stop and let the next run try again
-      const { data, error } = await db.rpc("claim_thought_emails", { p_max: 25 });
+      const { data, error } = await db.rpc("claim_weekly_emails", { p_max: 25 });
       if (error) { console.error(error); return new Response("Database error", { status: 500 }); }
       if (!data.length) break;
       // deno-lint-ignore no-explicit-any
       await Promise.all(data.map(async (e: any) => {
-        const res = await send(thoughtMail(e)).catch((x) => new Response(String(x), { status: 599 }));
+        const res = await send(weeklyMail(e)).catch((x) => new Response(String(x), { status: 599 }));
         if (res.ok) return void sent++;
         refused++; console.error(res.status, await res.text());
-        await db.rpc("release_thought_email", { p_thought: e.thought_id, p_patron: e.patron_id });
+        await db.rpc("release_weekly_email", { p_weekly: e.weekly_id, p_patron: e.patron_id });
       }));
     }
     return new Response(`Sent ${sent}, refused ${refused}`);
