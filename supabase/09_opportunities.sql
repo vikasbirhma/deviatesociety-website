@@ -3,7 +3,7 @@
 -- Needs 06_thinking_aloud.sql.
 --
 -- Each row is one patron interested in one opportunity. Patrons see only their own. Admins see everyone's, with contact details.
--- The opportunities themselves are written in opportunities.html. "topic" is the short name used there, such as 'content'.
+-- The opportunities themselves are written in opportunities.html. "topic" is the short name used there, such as 'zine'.
 
 create table if not exists public.interests (
   id          bigint generated always as identity primary key,
