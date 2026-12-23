@@ -27,11 +27,8 @@ a{color:inherit}
 .bar{display:flex;justify-content:space-between;align-items:center;gap:16px}
 .logo{white-space:nowrap;font:400 clamp(30px,3vw,40px)/1 var(--s);letter-spacing:.01em;text-decoration:none}
 .bar a.lnk{white-space:nowrap;font-size:clamp(16px,1.3vw,18px);font-weight:500;text-decoration:none;color:var(--mute)}.bar a.lnk:hover{color:var(--ink)}
-h1{margin:clamp(36px,6vh,96px) 0 0;text-align:center;font:400 clamp(28px,min(5vw,8.2vh),94px)/1.08 "Instrument Serif",Georgia,serif;letter-spacing:-.01em}
-.ln{display:block}
-.ln em{color:var(--k1);font-style:italic}
-.rule{display:block;width:4.6em;height:.3em;margin:.46em auto .36em;overflow:visible;filter:url(#pencil)}
-.rule path{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;vector-effect:non-scaling-stroke}
+h1{margin:clamp(28px,6vh,72px) 0 0;font:400 clamp(60px,min(10.6vw,20vh),168px)/.98 "Instrument Serif",Georgia,serif;letter-spacing:-.01em}
+h1 em{color:var(--k1);font-style:italic}
 h1 em{color:var(--k1);font-style:italic}
 .x{position:relative;display:inline-block;white-space:nowrap;color:var(--mute);margin-inline:.05em}.x~em{margin-left:.05em}
 .x svg{position:absolute;left:-4%;top:calc(50% - .17em);width:108%;height:.5em;overflow:visible;filter:url(#pencil)}
@@ -42,7 +39,7 @@ h1 em{color:var(--k1);font-style:italic}
 @keyframes stitch{to{transform:translateX(-240px)}}
 @media(prefers-reduced-motion:reduce){.seam svg{animation:none}}
 
-.lede{margin:clamp(18px,3vh,36px) auto 0;max-width:44em;text-align:center;text-wrap:balance;font-size:clamp(16px,1.36vw,21px);line-height:1.5;color:var(--mute)}
+.lede{margin:clamp(18px,3vh,28px) 0 0;max-width:24em;font:400 clamp(25px,2.65vw,40px)/1.28 "Instrument Serif",Georgia,serif;color:var(--ink)}
 .low{padding-block:clamp(16px,3vh,32px) clamp(48px,8vh,88px)}
 /* list of thoughts: date, thought, and later a note and reply count */
 .list{list-style:none;margin:0;padding:0;border-bottom:1.5px dashed var(--k1)}
@@ -73,7 +70,7 @@ footer{background:var(--top);font-size:16px;color:var(--ink);padding:clamp(40px,
 .um ul{position:absolute;right:0;top:calc(100% + 10px);z-index:20;list-style:none;margin:0;padding:6px;min-width:180px;background:light-dark(#fff,#201a22);border-radius:14px;box-shadow:0 12px 32px rgba(40,10,20,.18);outline:1.5px dashed light-dark(rgba(194,33,63,.4),rgba(255,107,129,.4));outline-offset:-5px}
 .um li a,.um li button{display:block;width:100%;text-align:left;padding:10px 14px;border-radius:9px;font:500 15px Inter,sans-serif;color:var(--ink);background:none;border:0;cursor:pointer;text-decoration:none}
 .um li a:hover,.um li button:hover{background:light-dark(#f4d9d3,#2a1720);color:var(--ink)}
-@media(max-width:600px){h1{font-size:8vw;margin-top:28px}.x path,.rule path{stroke-width:1.4}.top{padding-block:14px 14px}.wide{display:none}.slim{display:inline}.menu .um summary>span:not(.av0){display:none}.list li{grid-template-columns:1fr}}
+@media(max-width:600px){h1{font-size:18.4vw}.top{padding-block:14px 22px}.wide{display:none}.slim{display:inline}.menu .um summary>span:not(.av0){display:none}.list li{grid-template-columns:1fr}}
 @media(max-width:374px){.bar{gap:10px}.bar .logo{font-size:23px}.menu{gap:12px}.menu>a{font-size:14px}}
 </style>
 </head>
@@ -98,12 +95,7 @@ footer{background:var(--top);font-size:16px;color:var(--ink);padding:clamp(40px,
     <a id="acct" href="./account.html"><span class="wide">Patron login</span><span class="slim">Login</span></a>
     <details class="um" id="um" hidden><summary><span class="av0" id="umI"></span><span id="umN"></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6l4 4 4-4"/></svg></summary><ul><li><a href="./account.html">My account</a></li><li><a href="./account.html#logout">Log out</a></li></ul></details></nav>
   </div>
-  <h1><span class="sr">Thinking aloud. Open conversations. Built by patrons.</span><span aria-hidden="true">
-    <span class="ln">Thinking <span class="x">alone<svg viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M1 10C18 5 37 12 55 8S84 5 99 8C80 9 40 11 8 16C38 13 70 15 96 14"/></svg></span> <em>aloud</em></span>
-    <span class="ln"><span class="x">closed 1:1<svg viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M2 14C20 7 33 13 52 8S80 10 98 4M3 10C34 17 68 10 99 14"/></svg></span> <em>open</em> conversations</span>
-    <span class="ln">built by <span class="x">Simeen<svg viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M1 8C22 13 41 6 66 11S90 11 99 6"/></svg></span> <em>patrons</em></span>
-    <svg class="rule" viewBox="0 0 100 8" preserveAspectRatio="none"><path d="M1 5C16 2 30 6 47 4S80 2 99 4"/></svg>
-  </span></h1>
+  <h1><span class="sr">Thinking aloud</span><span aria-hidden="true">Thinking <span class="x">alone<svg viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M1 10C18 5 37 12 55 8S84 5 99 8C80 9 40 11 8 16C38 13 70 15 96 14"/></svg></span> <em>aloud</em></span></h1>
   <p class="lede">Deviate Society is being built in public. Simeen will write here about what is still undecided, and patrons will help work it out.</p>
 </section>
 <div class="seam" aria-hidden="true"><svg><rect width="100%" height="100%" fill="url(#kantha)"/></svg></div>
@@ -111,8 +103,8 @@ footer{background:var(--top);font-size:16px;color:var(--ink);padding:clamp(40px,
 <main class="low pad">
   <!-- Placeholder rows. Replace "Soon" with a date and link the title once a thought is written. -->
   <ul class="list">
-    <li><span>Soon</span><b>Why Simeen is thinking aloud</b></li>
-    <li><span>Soon</span><b>Should we raise money, or stay funded by patrons?</b></li>
+    <li><span>Soon</span><b>Why am I telling you all this?</b></li>
+    <li><span>Soon</span><b>Should we raise money from investors, or stay funded by patrons?</b></li>
     <li><span>Soon</span><b>How do we make patrons feel like patrons?</b></li>
     <li><span>Soon</span><b>Daraz, as it is being made</b></li>
   </ul>
