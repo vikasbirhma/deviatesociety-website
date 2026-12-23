@@ -90,7 +90,7 @@ function drawThought() {
   if (t.mine || me.role === 'admin') acts.push(removeButton(async () => { const r = await sb.rpc('remove_thought', { p_id: id }); if (!r.error) location.href = './thinking-aloud.html'; return r; }));
   $('thought').replaceChildren(...[back(),
     t.title ? el('h1', {}, t.title) : short ? el('h1', { className: 'short' }, linked(t.body)) : '',
-    el('p', { className: 'meta' }, [t.by_admin ? t.author : `${t.author}, a patron`, t.published_at ? day(t.published_at) : 'Draft', t.edited && 'edited'].filter(Boolean).join(' · ')),
+    el('p', { className: 'meta' }, [t.author, t.published_at ? day(t.published_at) : 'Draft', t.edited && 'edited'].filter(Boolean).join(' · ')),
     t.photo_path && el('img', { src: photoUrl(t.photo_path), alt: t.photo_alt || '' }),
     !short && el('div', { className: 'words' }, words(t.body)),
     el('div', { className: 'acts' }, acts)].filter(Boolean));
