@@ -26,7 +26,7 @@ const brevo = (path: string, method = "GET", body?: unknown) =>
 const send = (mail: Record<string, unknown>) => brevo("email", "POST", mail);
 
 // Copies opt-outs from Brevo's own list to the database, and unblocks people there who switched
-// the emails back on in My account. If this fails, Brevo still won't deliver to anyone on its list.
+// the emails back on from their unsubscribe page. If this fails, Brevo still won't deliver to anyone on its list.
 // deno-lint-ignore no-explicit-any
 async function syncOptOuts(db: any) {
   try {

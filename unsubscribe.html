@@ -61,7 +61,7 @@ $('b').addEventListener('click', async () => {
   $('b').disabled = false;
   if (error || !data) return say('That didn\'t work', 'Please try again, or write to simeenkaleem@gmail.com and we\'ll do it for you.');
   if (on) say('You\'re back on the list', 'You will get an email when Simeen adds a thought.');
-  else say('You won\'t get these emails any more', 'Your login codes will still arrive. To change your mind, use the button below or go to My account.');
+  else say('You won\'t get these emails any more', 'Your login codes will still arrive. To change your mind, use the button below.');
   on = !on; $('b').textContent = on ? 'Send them again' : 'Stop these emails';
 });
 </script>

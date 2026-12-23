@@ -159,7 +159,7 @@ language sql security definer set search_path = public as $$
   update thought_emails set sent_at = null where thought_id = p_thought and patron_id = p_patron
 $$;
 
--- The unsubscribe page and My account. The key in the link is the only thing needed, so people don't have to log in.
+-- The unsubscribe page. The key in the link is the only thing needed, so people don't have to log in.
 create or replace function public.set_thought_emails(p_key uuid, p_on boolean) returns boolean
 language plpgsql security definer set search_path = public as $$
 begin
