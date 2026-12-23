@@ -1,15 +1,21 @@
 -- Deviate Society: "Thinking aloud" (thoughts, conversations and comments)
 -- Run once in Supabase: SQL Editor > New query > paste > Run. Safe to re-run.
--- Needs 01_schema.sql.
+-- Needs 01_schema.sql, and Simeen's own row in patrons.
 --
 -- Everyone can read. Patrons can comment, reply and start conversations.
 -- Only Simeen can write as Simeen, keep drafts, add photos, pin, and remove what others wrote.
 
 create extension if not exists citext;
 
--- Who is Simeen? The one email that signs in as Simeen.
-create table if not exists public.writers (email citext primary key);
-insert into public.writers (email) values ('simeenkaleem@gmail.com') on conflict do nothing;
+-- Who is Simeen? The one patron marked as admin. Everyone else stays "false".
+alter table public.patrons add column if not exists is_admin boolean not null default false;
+do $$ begin
+  update public.patrons set is_admin = true where email = 'simeenkaleem@gmail.com';
+  if not found then raise exception 'No patron has the email simeenkaleem@gmail.com, so nobody was marked as admin'; end if;
+end $$;
+
+-- Patrons can read their own row but never change it, so nobody can make themselves admin.
+revoke insert, update, delete, truncate on public.patrons from anon, authenticated;
 
 -- The first name a patron chose to show. Empty until they confirm it.
 alter table public.patrons add column if not exists public_name text;
@@ -43,15 +49,14 @@ create index if not exists thought_comments_patron_idx on public.thought_comment
 
 -- Nobody touches the tables directly. The website uses only the functions below,
 -- so emails, full names and drafts can never leak out.
-alter table public.writers enable row level security;
 alter table public.thoughts enable row level security;
 alter table public.thought_comments enable row level security;
-revoke all on public.writers, public.thoughts, public.thought_comments from anon, authenticated;
+revoke all on public.thoughts, public.thought_comments from anon, authenticated;
 
 -- ---------- Who is signed in ----------
 create or replace function public.is_simeen() returns boolean
 language sql stable security definer set search_path = public as $$
-  select exists (select 1 from writers where email = (auth.jwt() ->> 'email')::citext)
+  select exists (select 1 from patrons where email = (auth.jwt() ->> 'email')::citext and is_admin)
 $$;
 
 create or replace function public.my_patron_id() returns bigint

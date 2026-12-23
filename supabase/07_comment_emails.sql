@@ -35,7 +35,7 @@ begin
       'about', coalesce(t.title, left(t.body, 80)), 'reply', false) into v from t;
   end if;
   if v is null then return null; end if;
-  return v || jsonb_build_object('to', (select email from writers limit 1));
+  return v || jsonb_build_object('to', (select email from patrons where is_admin order by id limit 1));
 end $$;
 revoke all on function public.claim_comment_email(text, bigint) from public, anon, authenticated;
 grant execute on function public.claim_comment_email(text, bigint) to service_role;
