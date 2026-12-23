@@ -4,35 +4,51 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Deviate Society home</title>
-<meta name="claude:search" content="A minimal one-screen homepage for a patron-funded handmade clothing collective. It announces that its first commission is fully subscribed, links to that collection, has a section below with four columns of patrons' messages moving slowly up and down in a fresh random order on each visit, and links to a waitlist form. Rows of Kantha running stitch in red, indigo and ochre thread move slowly across the screen, and each card has a running-stitch edge.">
+<meta name="claude:search" content="Homepage of a patron-funded wearable art collective. The headline looks handwritten in grey pencil, with words crossed out and corrected in red pencil like a marked school notebook, and says the first commission is fully subscribed. Below are two buttons, a waitlist count and a wall of patron messages.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nothing+You+Could+Do&family=Nanum+Pen+Script&family=Kalam:wght@400;700&display=swap">
 <style>
-:root{color-scheme:light dark;
+/* Kalam: an Indian handwriting face, legible in paragraphs, with the same slant as the pencil headline */
+:root{color-scheme:light dark;--f:Kalam,"Comic Sans MS",cursive;
 --top:light-dark(#ffffff,#121015);--low:light-dark(#f4d9d3,#2a1720);
 --ink:light-dark(#16131a,#f4eef2);--mute:light-dark(#5f5866,#bdb2ba);
 --k1:light-dark(#c2213f,#ff6b81);--k2:light-dark(#26357a,#9fb0ff);--k3:light-dark(#d9961a,#f2b84b);--accent:#c2213f;--field:light-dark(#fff,#1c1419);--rule:light-dark(#e3c3bc,#4a2c38)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;background:var(--low);
+body{margin:0;color:var(--ink);font:17px/1.55 var(--f);overflow-x:clip;background:var(--low);
  }
-.hero{display:grid;grid-template-rows:1fr auto 1fr;min-height:100vh;min-height:100svh}
+.hero{display:grid;grid-template-rows:1fr auto auto;min-height:100vh;min-height:100svh}
 a{color:inherit}
 .pad{padding-inline:max(6vw,20px)}
 .top{background:var(--top);display:flex;flex-direction:column;justify-content:space-between;min-height:0;padding-block:28px clamp(28px,5vh,56px)}
 .bar{display:flex;justify-content:space-between;align-items:center;gap:16px}
-.logo{font:400 clamp(30px,3vw,40px)/1 "Instrument Serif",Georgia,serif;letter-spacing:.01em}
-.bar a{font-size:clamp(16px,1.3vw,18px);font-weight:500;text-decoration:none;color:var(--mute)}.bar a:hover{color:var(--ink)}
-h1{font:400 clamp(44px,min(7vw,11vh),104px)/.95 "Instrument Serif",Georgia,serif;margin:clamp(32px,7vh,88px) 0 0;max-width:18ch;letter-spacing:-.01em}
-h1 em{font-style:italic}
+.logo{font:700 clamp(27px,2.7vw,37px)/1 var(--f);letter-spacing:.01em}
+.bar a{font-size:clamp(17px,1.5vw,21px);font-weight:400;text-decoration:none;color:var(--mute)}.bar a:hover{color:var(--ink)}
+/* Pencil headline: grey pencil, corrected in red pencil. No animation.
+   Each letter is nudged a little, and #pencil roughens the edges and adds paper grain. */
+h1{margin:clamp(44px,8.4vh,120px) 0 clamp(4px,1.2vh,30px);text-align:center;font:400 clamp(22px,min(4vw,7.2vh),78px)/1.29 "Nothing You Could Do","Comic Sans MS",cursive;color:light-dark(#38363d,#dcd6df);-webkit-text-stroke:.012em currentColor}
+.pen{display:block;filter:url(#pencil);padding-inline:.2em}
+.ln{display:block}
+.ln i{font-style:normal;position:relative;display:inline-block;white-space:nowrap}
+.ln s{text-decoration:none;display:inline-block}
+.ln b{font:400 1.32em/.8 "Nanum Pen Script",cursive;color:var(--k1);-webkit-text-stroke:0;position:relative;top:.09em}
+.ln:nth-child(1){transform:rotate(-.7deg)}.ln:nth-child(2){transform:rotate(.35deg)}.ln:nth-child(3){transform:rotate(-.45deg)}.sub b{white-space:nowrap}
+.rule{display:block;width:4.6em;height:.3em;margin:.46em auto .36em;overflow:visible}.rule path{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.sub{font-size:.66em}
+.x svg{position:absolute;left:-4%;top:calc(50% - .24em);width:108%;height:.5em;overflow:visible}
+.x path{fill:none;stroke:var(--k1);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+@media(max-width:600px){h1{font-size:max(6.3vw,19px)}.sub{font-size:.78em}.pen{filter:url(#pencil-s);padding:0}.x path{stroke-width:1.4}.hero .low{padding-top:18px}.hero .top{padding-block:20px 22px}h1{margin-top:44px}.rule path{stroke-width:1.4}.hero .row{gap:18px}}
+.logo,.bar>a{white-space:nowrap}
+@media(max-width:360px){.logo{font-size:23px}.bar>a{font-size:16px}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .seam{height:72px;position:relative;background:linear-gradient(var(--top) 50%,var(--low) 50%);overflow:hidden}
 .seam svg{position:absolute;top:0;left:0;height:72px;width:calc(100% + 240px);animation:stitch 40s linear infinite}
 @keyframes stitch{to{transform:translateX(-240px)}}
-.low{padding-block:clamp(28px,5vh,56px);display:flex;flex-direction:column;justify-content:space-between;gap:clamp(28px,5vh,48px)}
-.row{display:flex;flex-direction:column;gap:clamp(24px,4vh,36px);align-items:flex-start}
-.row p{margin:0;max-width:none;font-size:clamp(17px,1.6vw,22px);line-height:1.5;color:var(--mute)}
+.low{padding-block:clamp(22px,3.8vh,56px);display:flex;flex-direction:column;justify-content:space-between;gap:clamp(28px,5vh,48px)}
+.row{display:flex;flex-direction:column;gap:clamp(18px,3vh,36px);align-items:flex-start}
+.row p{margin:0;max-width:none;font-size:clamp(17px,1.42vw,23px);line-height:1.44;color:var(--mute)}
 .acts{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font:500 16px Inter,sans-serif;text-decoration:none;cursor:pointer;border:1.5px solid var(--ink);background:transparent;color:var(--ink);transition:background .2s,color .2s}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:3px 26px 0;border-radius:999px;font:400 18px/1 var(--f);text-decoration:none;cursor:pointer;border:1.5px solid var(--ink);background:transparent;color:var(--ink);transition:background .2s,color .2s}
 .btn.solid{background:var(--ink);color:var(--top)}
 .btn:hover{background:var(--accent);border-color:var(--accent);color:#fff}
 .btn svg{width:16px;height:16px}
@@ -45,38 +61,37 @@ h1 em{font-style:italic}
 .wall:hover .wcol,.wall:focus-within .wcol{animation-play-state:paused}
 @keyframes rise{to{transform:translateY(-50%)}}
 .v{outline:1.5px dashed light-dark(rgba(194,33,63,.45),rgba(255,107,129,.45));outline-offset:-9px;margin:0 0 16px;background:light-dark(#fff,#201a22);border-radius:20px;padding:22px 24px;box-shadow:0 1px 2px rgba(40,10,20,.06),0 12px 32px rgba(40,10,20,.08);display:flex;flex-direction:column;gap:14px}
-.v q{quotes:none;white-space:pre-line;font:400 clamp(19px,1.5vw,23px)/1.28 "Instrument Serif",Georgia,serif;color:var(--ink)}
+.v q{quotes:none;white-space:pre-line;font:400 clamp(17px,1.35vw,20px)/1.42 var(--f);color:var(--ink)}
 .v figcaption{display:flex;align-items:center;gap:12px}
-.av{flex:none;width:36px;height:36px;border-radius:50%;object-fit:cover;display:grid;place-items:center;font:600 13px Inter,sans-serif;color:#fff;background:var(--t,var(--k2))}
+.av{flex:none;width:36px;height:36px;border-radius:50%;object-fit:cover;display:grid;place-items:center;font:700 13px var(--f);color:#fff;background:var(--t,var(--k2))}
 span.av:empty{background:transparent;border:1.5px dashed var(--rule)}
-.who{flex:1;display:grid;font-size:13px;line-height:1.3;color:var(--mute)}
-.who b{font-weight:600;color:var(--ink)}
+.who{flex:1;display:grid;font-size:15px;line-height:1.3;color:var(--mute)}
+.who b{font-weight:700;color:var(--ink)}
 .ch{flex:none;width:22px;height:22px;color:var(--mute)}.ch svg{width:100%;height:100%}
 .v img{width:100%;border-radius:10px}
 .v.ghost i{display:block;height:9px;border-radius:6px;background:light-dark(#f1e3df,#3a2a33)}
 .v.ghost i:last-child{width:40%;margin-top:6px}
-.wnote{margin:0;font-size:14px;color:var(--mute);max-width:34em}
-.wnote b{font-weight:600;color:var(--ink)}
+.wnote{margin:0;font-size:17px;color:var(--mute);max-width:34em}
+.wnote b{font-weight:700;color:var(--ink)}
 .draft{display:block;margin-top:6px;font-size:13px}
 .voices{padding-block:clamp(48px,8vh,96px) 0;border-top:1.5px dashed var(--rule)}
-.voices h2{font:400 clamp(34px,4.4vw,60px)/1 "Instrument Serif",Georgia,serif;margin:0 0 12px}
+.voices h2{font:400 clamp(32px,4vw,56px)/1.1 var(--f);margin:0 0 12px}
 .vtop{display:flex;flex-wrap:wrap;gap:12px 40px;align-items:flex-end;justify-content:space-between;margin-bottom:clamp(24px,4vh,40px)}
-.more{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--mute);text-decoration:none;margin-top:4px}
+.more{display:inline-flex;align-items:center;gap:8px;font-size:17px;color:var(--mute);text-decoration:none;margin-top:4px}
 .more:hover{color:var(--ink)}
-}
 @media(prefers-reduced-motion:reduce){.wcol{animation:none}.wall{overflow-y:auto}}
-.count{margin:0;font-size:15px;color:var(--mute)}.count b{font-weight:600;color:var(--ink)}
-footer{font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;padding-block:24px 28px;padding-inline:max(6vw,20px);background:var(--low)}
+.count{margin:0;font-size:15px;color:var(--mute)}.count b{font-weight:700;color:var(--ink)}
+footer{font-size:15px;color:var(--mute);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;padding-block:24px 28px;padding-inline:max(6vw,20px);background:var(--low)}
 
 @media(max-width:600px){.hero{grid-template-rows:auto auto 1fr}.row{align-items:stretch}.acts,.btn{width:100%}.btn{justify-content:center}}
 @media(prefers-reduced-motion:reduce){.seam svg{animation:none}.btn{transition:none}}
 .um{position:relative}
-.um summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font:500 clamp(16px,1.3vw,18px) Inter,sans-serif;color:var(--ink)}
+.um summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font:400 clamp(17px,1.5vw,21px) var(--f);color:var(--ink)}
 .um summary::-webkit-details-marker{display:none}
 .um summary svg{width:14px;height:14px;transition:transform .2s}.um[open] summary svg{transform:rotate(180deg)}
-.um .av0{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--k2);color:#fff;font:600 12px Inter,sans-serif}
+.um .av0{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--k2);color:#fff;font:700 12px var(--f)}
 .um ul{position:absolute;right:0;top:calc(100% + 10px);z-index:20;list-style:none;margin:0;padding:6px;min-width:180px;background:light-dark(#fff,#201a22);border-radius:14px;box-shadow:0 12px 32px rgba(40,10,20,.18);outline:1.5px dashed light-dark(rgba(194,33,63,.4),rgba(255,107,129,.4));outline-offset:-5px}
-.um li a,.um li button{display:block;width:100%;text-align:left;padding:10px 14px;border-radius:9px;font:500 15px Inter,sans-serif;color:var(--ink);background:none;border:0;cursor:pointer;text-decoration:none}
+.um li a,.um li button{display:block;width:100%;text-align:left;padding:10px 14px;border-radius:9px;font:400 17px var(--f);color:var(--ink);background:none;border:0;cursor:pointer;text-decoration:none}
 .um li a:hover,.um li button:hover{background:light-dark(#f4d9d3,#2a1720);color:var(--ink)}
 </style>
 </head>
@@ -89,7 +104,7 @@ footer{font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:8px 24px
     <a id="acct" href="./account.html">Patron login</a>
     <details class="um" id="um" hidden><summary><span class="av0" id="umI"></span><span id="umN"></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6l4 4 4-4"/></svg></summary><ul><li><a href="./account.html">My account</a></li><li><a href="./account.html#logout">Log out</a></li></ul></details>
   </div>
-  <h1>Our first commission is <em>fully subscribed.</em></h1>
+  <h1><span class="sr">Wearable art designed by artists, commissioned by commoners. Our first commission is fully subscribed.</span><span class="pen" aria-hidden="true"><span class="ln"><b><i><s style="transform:translateY(-0.004em) rotate(0.5deg) scale(1.05)">W</s><s style="transform:translateY(-0.003em) rotate(0.1deg) scale(1.01)">e</s><s style="transform:translateY(-0.025em) rotate(0.1deg) scale(1.02)">a</s><s style="transform:translateY(0.023em) rotate(-3.2deg) scale(0.98)">r</s><s style="transform:translateY(-0.033em) rotate(2.5deg) scale(1.02)">a</s><s style="transform:translateY(-0.037em) rotate(3.9deg) scale(1.06)">b</s><s style="transform:translateY(0.012em) rotate(0.9deg) scale(0.96)">l</s><s style="transform:translateY(-0.039em) rotate(0.2deg) scale(0.95)">e</s></i></b> <i><s style="transform:translateY(-0.025em) rotate(-2.1deg) scale(0.94)">a</s><s style="transform:translateY(-0.003em) rotate(-0.5deg) scale(1.04)">r</s><s style="transform:translateY(0.002em) rotate(1.1deg) scale(1.00)">t</s></i></span><span class="ln"><i><s style="transform:translateY(0.013em) rotate(-0.3deg) scale(0.97)">d</s><s style="transform:translateY(0.040em) rotate(4.0deg) scale(1.04)">e</s><s style="transform:translateY(0.017em) rotate(-1.5deg) scale(0.97)">s</s><s style="transform:translateY(-0.017em) rotate(-3.4deg) scale(1.03)">i</s><s style="transform:translateY(-0.008em) rotate(2.8deg) scale(0.99)">g</s><s style="transform:translateY(0.037em) rotate(2.8deg) scale(0.94)">n</s><s style="transform:translateY(-0.023em) rotate(3.3deg) scale(1.00)">e</s><s style="transform:translateY(0.038em) rotate(-0.8deg) scale(0.95)">d</s></i> <i><s style="transform:translateY(0.010em) rotate(2.2deg) scale(0.97)">b</s><s style="transform:translateY(-0.033em) rotate(-1.3deg) scale(1.06)">y</s></i> <i class="x"><s style="transform:translateY(0.021em) rotate(-3.1deg) scale(0.97)">d</s><s style="transform:translateY(-0.032em) rotate(-3.5deg) scale(1.04)">e</s><s style="transform:translateY(-0.026em) rotate(0.5deg) scale(0.99)">s</s><s style="transform:translateY(-0.025em) rotate(1.9deg) scale(0.96)">i</s><s style="transform:translateY(0.011em) rotate(-3.1deg) scale(0.99)">g</s><s style="transform:translateY(-0.023em) rotate(-1.8deg) scale(1.06)">n</s><s style="transform:translateY(0.024em) rotate(-1.6deg) scale(1.05)">e</s><s style="transform:translateY(-0.023em) rotate(-0.8deg) scale(1.04)">r</s><s style="transform:translateY(0.011em) rotate(-3.2deg) scale(1.06)">s</s><svg viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M1 10C18 5 37 12 55 8S84 5 99 8C80 9 40 11 8 16C38 13 70 15 96 14"/></svg></i> <b><i><s style="transform:translateY(-0.023em) rotate(-1.9deg) scale(1.03)">a</s><s style="transform:translateY(-0.014em) rotate(-1.6deg) scale(0.95)">r</s><s style="transform:translateY(-0.033em) rotate(0.7deg) scale(0.97)">t</s><s style="transform:translateY(0.008em) rotate(-1.0deg) scale(0.99)">i</s><s style="transform:translateY(0.037em) rotate(-0.1deg) scale(1.01)">s</s><s style="transform:translateY(0.029em) rotate(-2.5deg) scale(0.96)">t</s><s style="transform:translateY(0.033em) rotate(2.5deg) scale(0.97)">s</s></i></b></span><span class="ln"><i><s style="transform:translateY(-0.025em) rotate(1.9deg) scale(1.05)">c</s><s style="transform:translateY(-0.024em) rotate(3.6deg) scale(1.05)">o</s><s style="transform:translateY(0.008em) rotate(-0.6deg) scale(0.95)">m</s><s style="transform:translateY(-0.037em) rotate(3.7deg) scale(0.97)">m</s><s style="transform:translateY(0.016em) rotate(-1.9deg) scale(1.04)">i</s><s style="transform:translateY(0.008em) rotate(-1.7deg) scale(0.96)">s</s><s style="transform:translateY(0.018em) rotate(-3.4deg) scale(0.97)">s</s><s style="transform:translateY(0.005em) rotate(2.8deg) scale(1.01)">i</s><s style="transform:translateY(-0.018em) rotate(3.3deg) scale(0.96)">o</s><s style="transform:translateY(-0.039em) rotate(-1.8deg) scale(0.99)">n</s><s style="transform:translateY(-0.035em) rotate(-2.6deg) scale(0.98)">e</s><s style="transform:translateY(0.006em) rotate(-2.9deg) scale(0.98)">d</s></i> <i><s style="transform:translateY(0.031em) rotate(3.8deg) scale(1.02)">b</s><s style="transform:translateY(0.015em) rotate(0.7deg) scale(0.96)">y</s></i> <i class="x"><s style="transform:translateY(-0.037em) rotate(-3.9deg) scale(1.05)">r</s><s style="transform:translateY(0.016em) rotate(3.7deg) scale(0.94)">o</s><s style="transform:translateY(0.011em) rotate(-0.1deg) scale(1.03)">y</s><s style="transform:translateY(-0.014em) rotate(4.0deg) scale(0.95)">a</s><s style="transform:translateY(0.004em) rotate(1.9deg) scale(1.05)">l</s><s style="transform:translateY(0.019em) rotate(1.6deg) scale(1.04)">s</s><svg viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M1 8C22 13 41 6 66 11S90 11 99 6"/></svg></i> <i class="x"><s style="transform:translateY(0.033em) rotate(-1.2deg) scale(1.02)">b</s><s style="transform:translateY(0.032em) rotate(3.0deg) scale(0.99)">i</s><s style="transform:translateY(0.023em) rotate(2.9deg) scale(1.01)">l</s><s style="transform:translateY(0.010em) rotate(-0.9deg) scale(1.01)">l</s><s style="transform:translateY(0.009em) rotate(-3.4deg) scale(1.02)">i</s><s style="transform:translateY(0.039em) rotate(3.0deg) scale(1.03)">o</s><s style="transform:translateY(-0.009em) rotate(1.9deg) scale(1.01)">n</s><s style="transform:translateY(-0.005em) rotate(2.7deg) scale(0.95)">a</s><s style="transform:translateY(0.020em) rotate(-3.8deg) scale(1.01)">i</s><s style="transform:translateY(-0.002em) rotate(-2.2deg) scale(1.02)">r</s><s style="transform:translateY(-0.000em) rotate(0.9deg) scale(1.05)">e</s><s style="transform:translateY(-0.020em) rotate(-3.9deg) scale(0.98)">s</s><svg viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M2 14C20 7 33 13 52 8S80 10 98 4M3 10C34 17 68 10 99 14"/></svg></i> <b><i><s style="transform:translateY(0.014em) rotate(-2.4deg) scale(0.96)">c</s><s style="transform:translateY(0.032em) rotate(1.3deg) scale(0.99)">o</s><s style="transform:translateY(0.031em) rotate(-1.4deg) scale(1.02)">m</s><s style="transform:translateY(-0.024em) rotate(-0.6deg) scale(1.04)">m</s><s style="transform:translateY(0.033em) rotate(3.0deg) scale(0.99)">o</s><s style="transform:translateY(0.007em) rotate(-1.5deg) scale(0.96)">n</s><s style="transform:translateY(-0.000em) rotate(2.7deg) scale(1.04)">e</s><s style="transform:translateY(0.017em) rotate(3.6deg) scale(0.97)">r</s><s style="transform:translateY(-0.026em) rotate(-0.4deg) scale(0.97)">s</s></i></b></span><svg class="rule" viewBox="0 0 100 8" preserveAspectRatio="none"><path d="M1 5C16 2 30 6 47 4S80 2 99 4"/></svg><span class="ln sub"><i><s style="transform:translateY(-0.023em) rotate(-0.7deg) scale(1.02)">O</s><s style="transform:translateY(-0.000em) rotate(-1.5deg) scale(1.04)">u</s><s style="transform:translateY(0.039em) rotate(-0.4deg) scale(0.95)">r</s></i> <i><s style="transform:translateY(-0.037em) rotate(3.0deg) scale(0.94)">f</s><s style="transform:translateY(0.017em) rotate(0.6deg) scale(0.98)">i</s><s style="transform:translateY(0.023em) rotate(-3.8deg) scale(0.96)">r</s><s style="transform:translateY(-0.004em) rotate(-3.8deg) scale(1.04)">s</s><s style="transform:translateY(-0.021em) rotate(-2.9deg) scale(0.95)">t</s></i> <i><s style="transform:translateY(0.010em) rotate(-0.4deg) scale(1.02)">c</s><s style="transform:translateY(0.012em) rotate(2.5deg) scale(1.06)">o</s><s style="transform:translateY(0.015em) rotate(-2.4deg) scale(1.00)">m</s><s style="transform:translateY(-0.026em) rotate(-3.9deg) scale(1.00)">m</s><s style="transform:translateY(0.017em) rotate(-2.6deg) scale(0.97)">i</s><s style="transform:translateY(-0.012em) rotate(1.6deg) scale(1.00)">s</s><s style="transform:translateY(0.009em) rotate(2.0deg) scale(0.99)">s</s><s style="transform:translateY(0.023em) rotate(3.2deg) scale(0.95)">i</s><s style="transform:translateY(0.035em) rotate(1.8deg) scale(0.96)">o</s><s style="transform:translateY(-0.004em) rotate(1.0deg) scale(1.05)">n</s></i> <i><s style="transform:translateY(-0.010em) rotate(0.6deg) scale(1.05)">i</s><s style="transform:translateY(0.024em) rotate(3.6deg) scale(1.00)">s</s></i> <i class="x"><s style="transform:translateY(0.012em) rotate(-2.4deg) scale(1.03)">o</s><s style="transform:translateY(0.025em) rotate(1.1deg) scale(1.03)">p</s><s style="transform:translateY(-0.023em) rotate(3.2deg) scale(1.06)">e</s><s style="transform:translateY(0.038em) rotate(0.3deg) scale(1.03)">n</s><svg viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M0 13C30 6 62 12 100 5M6 6C36 11 68 9 97 14"/></svg></i> <b><i><s style="transform:translateY(-0.014em) rotate(3.3deg) scale(1.04)">f</s><s style="transform:translateY(-0.012em) rotate(-3.3deg) scale(0.99)">u</s><s style="transform:translateY(0.004em) rotate(2.1deg) scale(1.00)">l</s><s style="transform:translateY(-0.038em) rotate(2.5deg) scale(0.95)">l</s><s style="transform:translateY(0.024em) rotate(-2.6deg) scale(0.98)">y</s></i> <i><s style="transform:translateY(0.023em) rotate(-2.9deg) scale(0.96)">s</s><s style="transform:translateY(0.001em) rotate(1.8deg) scale(1.04)">u</s><s style="transform:translateY(0.015em) rotate(3.6deg) scale(1.00)">b</s><s style="transform:translateY(0.036em) rotate(-3.3deg) scale(0.97)">s</s><s style="transform:translateY(0.002em) rotate(-1.7deg) scale(1.03)">c</s><s style="transform:translateY(0.011em) rotate(0.2deg) scale(1.04)">r</s><s style="transform:translateY(0.005em) rotate(-1.5deg) scale(0.99)">i</s><s style="transform:translateY(0.028em) rotate(3.2deg) scale(0.96)">b</s><s style="transform:translateY(0.028em) rotate(3.7deg) scale(1.00)">e</s><s style="transform:translateY(0.006em) rotate(-2.4deg) scale(1.00)">d</s><s style="transform:translateY(0.000em) rotate(0.8deg) scale(0.94)">!</s></i></b></span></span></h1>
 </section>
 
 <div class="seam" aria-hidden="true">
@@ -103,7 +118,7 @@ footer{font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:8px 24px
       <a class="btn" id="daraz" href="https://simeenkaleem.substack.com/p/what-can-we-commoners-do-for-the" target="_blank" rel="noopener">Explore our first commission <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
       <a class="btn solid" id="open" href="./waitlist.html">Join the waitlist</a>
     </div>
-    <p class="count" id="count" hidden><b id="countN"></b> people are on the waitlist for the next commission</p>
+    <p class="count"><span id="count" hidden><b id="countN"></b> people are on the waitlist for the next commission</span></p>
   </div>
   <a class="more" href="#voices">Read what patrons wrote <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3v10M4 9l4 4 4-4"/></svg></a>
 </section>
@@ -131,6 +146,8 @@ footer{font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:8px 24px
       <path d="M0 62q30 5 60 0t60 0t60 0t60 0" stroke="var(--k1)" stroke-dasharray="8 6" stroke-dashoffset="16"/>
     </g>
   </pattern>
+  <filter id="pencil" x="-3%" y="-8%" width="106%" height="116%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="3" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="6" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="3" seed="8"/><feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -4.2 3.3" result="m"/><feComposite in="d" in2="m" operator="in"/></filter>
+  <filter id="pencil-s" x="-3%" y="-8%" width="106%" height="116%"><feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="2" seed="3" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="2.6" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="3" seed="8"/><feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -4.2 3.5" result="m"/><feComposite in="d" in2="m" operator="in"/></filter>
 </defs></svg>
 
 <script>
