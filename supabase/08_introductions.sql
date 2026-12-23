@@ -30,10 +30,11 @@ $$;
 
 -- ---------- Reading (patrons only; everyone else gets nothing) ----------
 -- Admins come first, then the newest.
+drop function if exists public.list_introductions(int, int); -- it now also returns the date
 create or replace function public.list_introductions(p_limit int default 20, p_offset int default 0)
-returns table (id bigint, name text, by_admin boolean, city text, work text, why text, photo_path text, mine boolean)
+returns table (id bigint, name text, by_admin boolean, city text, work text, why text, photo_path text, created_at timestamptz, mine boolean)
 language sql stable security definer set search_path = public as $$
-  select i.id, shown_name(i.patron_id), p.is_admin, i.city, i.work, i.why, i.photo_path, i.patron_id = my_patron_id()
+  select i.id, shown_name(i.patron_id), p.is_admin, i.city, i.work, i.why, i.photo_path, i.created_at, i.patron_id = my_patron_id()
   from introductions i join patrons p on p.id = i.patron_id
   where is_patron()
   order by p.is_admin desc, i.created_at desc, i.id desc
