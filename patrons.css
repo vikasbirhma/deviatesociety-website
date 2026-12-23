@@ -34,8 +34,6 @@ h2{margin:0;font:400 clamp(30px,3vw,38px)/1.12 var(--s)}
 .pic>span{flex:none}.pic p{margin:0;font-size:15px;color:var(--mute)}
 .pic input{position:absolute;width:1px;height:1px;opacity:0}.pic input:focus-visible+label{outline:3px solid var(--accent);outline-offset:3px}
 .pic label{display:inline-flex}
-.ok{display:flex;gap:12px;align-items:flex-start;font-weight:400;font-size:16px;padding-top:20px;border-top:1.5px dashed var(--rule)}
-.ok input{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:var(--accent)}
 .write #why{min-height:150px;font-size:17px}
 /* credits */
 .two{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,5vw,72px);align-items:center;margin-top:clamp(24px,4vh,36px)}

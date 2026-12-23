@@ -11,10 +11,13 @@ create table if not exists public.introductions (
   work          text not null,                       -- what they do
   why           text not null,                       -- why they joined
   photo_path    text,                                -- file name in the private "patrons" storage bucket
-  public_ok     boolean not null default false,      -- they agree to it being shown on the public website
   created_at    timestamptz not null default now(),
   edited_at     timestamptz
 );
+
+-- An earlier version of this script also stored whether an introduction could be shown publicly. Introductions are for patrons only.
+alter table public.introductions drop column if exists public_ok;
+drop function if exists public.save_introduction(text, text, text, text, boolean);
 
 -- Nobody touches the table directly. The website uses only the functions below.
 alter table public.introductions enable row level security;
@@ -40,7 +43,7 @@ $$;
 -- Your own introduction, or nothing if you haven't written one.
 create or replace function public.my_introduction() returns jsonb
 language sql stable security definer set search_path = public as $$
-  select jsonb_build_object('id', id, 'city', city, 'work', work, 'why', why, 'photo_path', photo_path, 'public_ok', public_ok)
+  select jsonb_build_object('id', id, 'city', city, 'work', work, 'why', why, 'photo_path', photo_path)
   from introductions where patron_id = my_patron_id()
 $$;
 
@@ -60,7 +63,7 @@ $$;
 
 -- ---------- Writing ----------
 create or replace function public.save_introduction(p_city text, p_work text, p_why text,
-  p_photo_path text default null, p_public_ok boolean default false) returns void
+  p_photo_path text default null) returns void
 language plpgsql security definer set search_path = public as $$
 declare
   v_patron bigint := my_patron_id();
@@ -79,10 +82,10 @@ begin
   -- A photo has to be one this person uploaded.
   if v_photo is not null and split_part(v_photo, '/', 1) is distinct from auth.uid()::text
     then raise exception 'Please add the photo again'; end if;
-  insert into introductions (patron_id, city, work, why, photo_path, public_ok)
-  values (v_patron, v_city, v_work, v_why, v_photo, coalesce(p_public_ok, false))
+  insert into introductions (patron_id, city, work, why, photo_path)
+  values (v_patron, v_city, v_work, v_why, v_photo)
   on conflict (patron_id) do update set city = excluded.city, work = excluded.work, why = excluded.why,
-    photo_path = excluded.photo_path, public_ok = excluded.public_ok, edited_at = now();
+    photo_path = excluded.photo_path, edited_at = now();
 end $$;
 
 -- Patrons can remove their own. Admins can remove anyone's.
@@ -95,9 +98,9 @@ end $$;
 
 -- ---------- Who may call what ----------
 revoke all on function public.is_patron(), public.list_introductions(int, int), public.my_introduction(), public.my_latest_reply(),
-  public.save_introduction(text, text, text, text, boolean), public.remove_introduction(bigint) from public, anon, authenticated;
+  public.save_introduction(text, text, text, text), public.remove_introduction(bigint) from public, anon, authenticated;
 grant execute on function public.is_patron(), public.list_introductions(int, int), public.my_introduction(), public.my_latest_reply(),
-  public.save_introduction(text, text, text, text, boolean), public.remove_introduction(bigint) to authenticated;
+  public.save_introduction(text, text, text, text), public.remove_introduction(bigint) to authenticated;
 
 -- ---------- Photos ----------
 -- A private bucket: only signed-in patrons can open the photos. Each person's photos sit in a folder named after their login.

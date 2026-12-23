@@ -21,7 +21,6 @@
     <label>What do you do?<input type="text" id="work" maxlength="120" placeholder="I teach history" required></label>
     <label>Why did you join Deviate Society?<textarea id="why" maxlength="5000" placeholder="A line or a page, as you like" required></textarea></label>
     <div class="pic"><span id="face"></span><div><input type="file" id="file" accept="image/*"><label class="lk" for="file" id="add">Add a photo</label> <button class="lk q" type="button" id="drop" style="margin-left:16px" hidden>Take it out</button><p>Optional. Without one, we show your initial.</p></div></div>
-    <label class="ok"><input type="checkbox" id="ok"><span>Deviate Society may also show this on the public website. Leave it unticked to keep it among patrons.</span></label>
     <p class="msg" id="m" role="alert"></p>
     <div class="acts"><button class="btn" id="save">Share with patrons</button><a class="lk q" href="./patrons.html">Cancel</a><button class="lk q" type="button" id="remove" hidden>Remove my introduction</button></div>
     <p class="meta" id="as" style="margin:0"></p>
@@ -68,7 +67,7 @@ $('f').addEventListener('submit', async e => {
       const { error } = await photos.upload(path, fresh, { contentType: 'image/jpeg' });
       if (error) { uploaded = null; throw Object.assign(new Error("The photo didn't upload. Please try again, or leave it out."), { code: 'P0001' }); }
     }
-    const { error } = await sb.rpc('save_introduction', { p_city: $('city').value, p_work: $('work').value, p_why: $('why').value, p_photo_path: path, p_public_ok: $('ok').checked });
+    const { error } = await sb.rpc('save_introduction', { p_city: $('city').value, p_work: $('work').value, p_why: $('why').value, p_photo_path: path });
     if (error) throw error;
     if (old?.photo_path && old.photo_path !== path) await photos.remove([old.photo_path]);
     location.href = './patrons.html';
@@ -90,7 +89,7 @@ if (error) fail();
 else {
   old = data;
   if (old) {
-    $('city').value = old.city; $('work').value = old.work; $('why').value = old.why; $('ok').checked = old.public_ok;
+    $('city').value = old.city; $('work').value = old.work; $('why').value = old.why;
     keepOld = !!old.photo_path; $('save').textContent = 'Save changes'; $('remove').hidden = false;
   }
   showFace(old?.photo_path && (await photoLinks([old.photo_path]))[old.photo_path]);
