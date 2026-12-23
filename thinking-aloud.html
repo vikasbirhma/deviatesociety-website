@@ -43,8 +43,9 @@ h1 em{color:var(--k1);font-style:italic}
 .low{padding-block:clamp(16px,3vh,32px) clamp(48px,8vh,88px)}
 /* list of thoughts: date, thought, and later a note and reply count */
 .list{list-style:none;margin:0;padding:0;border-bottom:1.5px dashed var(--k1)}
-.list li{display:grid;grid-template-columns:clamp(80px,9vw,130px) 1fr;gap:4px 24px;align-items:baseline;padding:clamp(18px,2.8vh,26px) 0;border-top:1.5px dashed var(--k1)}
+.list li{display:grid;grid-template-columns:clamp(80px,9vw,130px) 1fr auto;gap:4px 24px;align-items:baseline;padding:clamp(18px,2.8vh,26px) 0;border-top:1.5px dashed var(--k1)}
 .list span{font-size:clamp(15px,1.2vw,18px);color:var(--mute)}
+.list .n{white-space:nowrap}
 .list b{font-weight:500;font-size:clamp(18px,1.5vw,22px);line-height:1.4}
 .foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 48px;margin-top:clamp(28px,5vh,48px)}
 .foot p{margin:0;font-size:clamp(16px,1.36vw,20px);color:var(--mute);max-width:36em}
@@ -101,12 +102,12 @@ footer{background:var(--top);font-size:16px;color:var(--ink);padding:clamp(40px,
 <div class="seam" aria-hidden="true"><svg><rect width="100%" height="100%" fill="url(#kantha)"/></svg></div>
 
 <main class="low pad">
-  <!-- Placeholder rows. Replace "Soon" with a date and link the title once a thought is written. -->
+  <!-- Placeholder rows: set the real date and comment count, and link the title, once a thought is written. -->
   <ul class="list">
-    <li><span>Soon</span><b>Why am I telling you all this?</b></li>
-    <li><span>Soon</span><b>Should we raise money from investors, or stay funded by patrons?</b></li>
-    <li><span>Soon</span><b>How do we make patrons feel like patrons?</b></li>
-    <li><span>Soon</span><b>Daraz, as it is being made</b></li>
+    <li><span>00 Dec</span><b>Why am I telling you all this?</b><span class="n">0 comments</span></li>
+    <li><span>00 Dec</span><b>Should we raise money from investors, or stay funded by patrons?</b><span class="n">0 comments</span></li>
+    <li><span>00 Dec</span><b>How do we make patrons feel like patrons?</b><span class="n">0 comments</span></li>
+    <li><span>00 Dec</span><b>Daraz, as it is being made</b><span class="n">0 comments</span></li>
   </ul>
   <div class="foot">
     <p>Anyone will be able to read. Patrons will be able to reply, and start conversations of their own.</p>
