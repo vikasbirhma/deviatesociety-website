@@ -6,65 +6,66 @@
 <title>Patron login · Deviate Society</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&display=swap">
 <style>
-:root{color-scheme:light dark;
+:root{color-scheme:light dark;--f:Kalam,"Comic Sans MS",cursive;
 --top:light-dark(#ffffff,#121015);--low:light-dark(#f4d9d3,#2a1720);
 --ink:light-dark(#16131a,#f4eef2);--mute:light-dark(#5f5866,#bdb2ba);
 --k1:light-dark(#c2213f,#ff6b81);--k2:light-dark(#26357a,#9fb0ff);--k3:light-dark(#d9961a,#f2b84b);
 --accent:#c2213f;--field:light-dark(#fff,#1c1419);--rule:light-dark(#e3c3bc,#4a2c38);--card:light-dark(#fff,#201a22)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;background:var(--low);min-height:100vh;display:flex;flex-direction:column}
+body{margin:0;color:var(--ink);font:17px/1.55 var(--f);background:var(--low);min-height:100vh;display:flex;flex-direction:column}
 a{color:inherit}
 .pad{padding-inline:max(6vw,20px)}
 header{background:var(--top);padding-block:28px}
 .bar{display:flex;justify-content:space-between;align-items:center;gap:16px}
-.logo{font:400 clamp(30px,3vw,40px)/1 "Instrument Serif",Georgia,serif;letter-spacing:.01em;text-decoration:none}
-.bar button,.bar a.lnk{font:500 clamp(15px,1.2vw,17px) Inter,sans-serif;color:var(--mute);background:none;border:0;padding:0;cursor:pointer;text-decoration:none}
+.logo{white-space:nowrap;font:700 clamp(27px,2.7vw,37px)/1 var(--f);letter-spacing:.01em;text-decoration:none}
+.bar button,.bar a.lnk{white-space:nowrap;font:400 clamp(15px,1.2vw,17px) var(--f);color:var(--mute);background:none;border:0;padding:0;cursor:pointer;text-decoration:none}
 .bar button:hover,.bar a.lnk:hover{color:var(--ink)}
 .nav{display:flex;gap:clamp(20px,3vw,36px);align-items:center}
 .seam{height:36px;background:linear-gradient(var(--top) 50%,var(--low) 50%);overflow:hidden}
 .seam svg{display:block;width:100%;height:36px}
 main{flex:1;padding-block:clamp(36px,7vh,80px)}
-h1{font:400 clamp(40px,5.5vw,72px)/1 "Instrument Serif",Georgia,serif;margin:0 0 14px;letter-spacing:-.01em}
-h1 em{font-style:italic}
+h1{font:400 clamp(36px,4.8vw,64px)/1.1 var(--f);margin:0 0 14px;letter-spacing:-.01em}
+h1 em{font-style:normal}
 .lead{margin:0 0 28px;font-size:clamp(16px,1.4vw,19px);color:var(--mute);max-width:36em}
 form{display:flex;flex-wrap:wrap;gap:12px;max-width:560px}
-input{flex:1 1 260px;min-height:52px;padding:0 20px;border-radius:999px;border:1.5px solid var(--rule);background:var(--field);color:var(--ink);font:16px Inter,sans-serif}
+input{flex:1 1 260px;min-height:52px;padding:0 20px;border-radius:999px;border:1.5px solid var(--rule);background:var(--field);color:var(--ink);font:17px var(--f)}
 input:focus{outline:none;border-color:var(--ink)}
 input.code{letter-spacing:.3em;font-variant-numeric:tabular-nums}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font:500 16px Inter,sans-serif;cursor:pointer;border:1.5px solid var(--ink);background:var(--ink);color:var(--top);text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font:400 17px var(--f);cursor:pointer;border:1.5px solid var(--ink);background:var(--ink);color:var(--top);text-decoration:none}
 .btn:hover{background:var(--accent);border-color:var(--accent);color:#fff}
 .btn[disabled]{opacity:.5;cursor:wait}
-.msg{margin:14px 0 0;font-size:14px;color:var(--mute);min-height:1.4em}
+.msg{margin:14px 0 0;font-size:16px;color:var(--mute);min-height:1.4em}
 .msg.err{color:var(--k1)}
-.small{background:none;border:0;padding:0;margin-top:18px;font:14px Inter,sans-serif;color:var(--mute);text-decoration:underline;cursor:pointer}
+.small{background:none;border:0;padding:0;margin-top:18px;font:16px var(--f);color:var(--mute);text-decoration:underline;cursor:pointer}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 [hidden]{display:none!important}
 /* credit */
 .credit{background:var(--card);border-radius:24px;padding:clamp(24px,4vw,40px);outline:1.5px dashed light-dark(rgba(194,33,63,.45),rgba(255,107,129,.45));outline-offset:-10px;box-shadow:0 1px 2px rgba(40,10,20,.06),0 12px 32px rgba(40,10,20,.08);max-width:760px}
-.credit .lbl{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0}
-.credit .amt{font:400 clamp(56px,9vw,112px)/1 "Instrument Serif",Georgia,serif;margin:8px 0 10px;font-variant-numeric:tabular-nums}
+.credit .lbl{font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0}
+.credit .amt{font:400 clamp(56px,9vw,112px)/1 var(--f);margin:8px 0 10px;font-variant-numeric:tabular-nums}
 .credit .sub{margin:0;color:var(--mute)}
-.credit .sub b{color:var(--ink);font-weight:600}
-h2{font:400 clamp(28px,3vw,40px)/1.1 "Instrument Serif",Georgia,serif;margin:clamp(40px,7vh,64px) 0 16px}
+.credit .sub b{color:var(--ink);font-weight:700}
+h2{font:400 clamp(28px,3vw,40px)/1.1 var(--f);margin:clamp(40px,7vh,64px) 0 16px}
 .pay{list-style:none;margin:0;padding:0;max-width:760px;display:grid;gap:12px}
 .pay li{background:var(--card);border-radius:18px;padding:18px 22px;display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:baseline}
-.pay .t{font-weight:600}
-.pay .a{font:400 26px/1 "Instrument Serif",Georgia,serif;font-variant-numeric:tabular-nums;grid-row:span 2;align-self:center}
-.pay .d{font-size:14px;color:var(--mute)}
-.pay dl{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 28px;margin:10px 0 0;padding-top:10px;border-top:1.5px dashed var(--rule);font-size:14px}
+.pay .t{font-weight:700}
+.pay .a{font:400 26px/1 var(--f);font-variant-numeric:tabular-nums;grid-row:span 2;align-self:center}
+.pay .d{font-size:16px;color:var(--mute)}
+.pay dl{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 28px;margin:10px 0 0;padding-top:10px;border-top:1.5px dashed var(--rule);font-size:16px}
 .pay dt{color:var(--mute);display:inline}.pay dd{display:inline;margin:0 0 0 6px;word-break:break-all}
-.help{margin-top:32px;font-size:14px;color:var(--mute);max-width:40em}
-footer{font-size:13px;color:var(--mute);padding-block:24px 28px}
+.help{margin-top:32px;font-size:16px;color:var(--mute);max-width:40em}
+footer{font-size:15px;color:var(--mute);padding-block:24px 28px}
 .um{position:relative}
-.um summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font:500 clamp(16px,1.3vw,18px) Inter,sans-serif;color:var(--ink)}
+.um summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font:400 clamp(16px,1.3vw,18px) var(--f);color:var(--ink)}
 .um summary::-webkit-details-marker{display:none}
 .um summary svg{width:14px;height:14px;transition:transform .2s}.um[open] summary svg{transform:rotate(180deg)}
-.um .av0{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--k2);color:#fff;font:600 12px Inter,sans-serif}
+.um .av0{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--k2);color:#fff;font:700 13px var(--f)}
 .um ul{position:absolute;right:0;top:calc(100% + 10px);z-index:20;list-style:none;margin:0;padding:6px;min-width:180px;background:light-dark(#fff,#201a22);border-radius:14px;box-shadow:0 12px 32px rgba(40,10,20,.18);outline:1.5px dashed light-dark(rgba(194,33,63,.4),rgba(255,107,129,.4));outline-offset:-5px}
-.um li a,.um li button{display:block;width:100%;text-align:left;padding:10px 14px;border-radius:9px;font:500 15px Inter,sans-serif;color:var(--ink);background:none;border:0;cursor:pointer;text-decoration:none}
+.um li a,.um li button{display:block;width:100%;text-align:left;padding:10px 14px;border-radius:9px;font:400 17px var(--f);color:var(--ink);background:none;border:0;cursor:pointer;text-decoration:none}
 .um li a:hover,.um li button:hover{background:light-dark(#f4d9d3,#2a1720);color:var(--ink)}
+@media(max-width:360px){.logo{font-size:23px}.bar a.lnk,.bar button{font-size:16px}}
 </style>
 </head>
 <body>
