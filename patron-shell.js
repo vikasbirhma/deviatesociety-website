@@ -1,12 +1,11 @@
-// The top and bottom of every page in the patrons' area, so tabs are added in one place.
-// <script src="./patron-shell.js" data-tab="Home"></script> at the top of <body>, and again with data-end at the bottom.
+// The top and bottom of every page in the patrons' area. The menu itself is in menu.js, which has to be loaded first.
+// <script src="./patron-shell.js"></script> at the top of <body>, and again with data-end at the bottom.
 {
   const me = document.currentScript, put = html => me.insertAdjacentHTML('beforebegin', html);
-  const TABS = [['Home', 'patron-home.html'], ['Patrons', 'patrons.html'], ['Opportunities', 'opportunities.html'], ['Credits', 'credits.html']];
   if ('end' in me.dataset) put(`<footer>
   <div class="fcols">
     <div><a class="logo" href="./">Deviate Society</a><p class="ftag">Art commissioned by commoners.</p></div>
-    <nav aria-labelledby="fExplore"><p id="fExplore">Explore</p><a href="./">Home</a><a href="./daraz.html">Daraz</a><a href="./thinking-aloud.html">Thinking aloud</a><a href="./patron-home.html">My account</a></nav>
+    <nav aria-labelledby="fExplore"><p id="fExplore">Explore</p><a href="./">Home</a><a href="./daraz.html">Daraz</a><a href="./thinking-aloud.html">Thinking aloud</a><a href="./credits.html">Credits</a></nav>
     <nav aria-labelledby="fHello"><p id="fHello">Say hello</p><a href="mailto:simeenkaleem@gmail.com">Email Simeen</a><a href="https://simeenkaleem.substack.com/" target="_blank" rel="noopener">Simeen's Substack</a><a href="https://www.instagram.com/simeenkaleem/" target="_blank" rel="noopener">Simeen's Instagram</a></nav>
   </div>
   <p class="flegal">© 2026 H3i Technologies Private Limited</p>
@@ -20,15 +19,9 @@
 <header class="head pad">
   <div class="bar">
     <a class="logo" href="./">Deviate Society</a>
-    <nav class="menu" aria-label="Main"><a class="wide" href="./thinking-aloud.html">Thinking aloud</a>
-    <details class="um" id="um"><summary><span class="av0" id="umI"></span><span id="umN">Menu</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></summary><ul><li><a href="./patron-home.html">My account</a></li><li><a href="./thinking-aloud.html">Thinking aloud</a></li><li><a href="./account.html#logout">Log out</a></li></ul></details></nav>
+    <nav></nav>
   </div>
-  <nav class="area" id="area" aria-label="Patrons' area">${TABS.map(([t, u]) => `<a href="./${u}"${t === me.dataset.tab ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>
 </header>`);
-    const $ = id => document.getElementById(id), here = document.querySelector('#area [aria-current]');
-    if (here) $('area').scrollLeft = here.offsetLeft - $('area').offsetLeft - 80;
-    document.addEventListener('click', e => { if (!$('um').contains(e.target)) $('um').open = false; });
-    window.shownName = n => { $('umN').textContent = n; $('umI').textContent = n[0]?.toUpperCase() || ''; };
-    try { const n = localStorage.getItem('ds-name'); if (n) window.shownName(n); } catch {}
+    window.patronMenu();
   }
 }

@@ -55,15 +55,7 @@ footer{background:var(--top);font-size:16px;color:var(--ink);padding:clamp(40px,
 .menu{display:flex;align-items:center;gap:clamp(16px,2.4vw,32px)}.menu a{white-space:nowrap}
 .menu>a{display:inline-flex;align-items:center;min-height:44px;font-size:clamp(16px,1.3vw,18px);font-weight:500;text-decoration:none;color:var(--mute)}.menu>a:hover,.menu>a[aria-current]{color:var(--ink)}.menu>a[hidden]{display:none}
 .slim{display:none}
-.um{position:relative}
-.um summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font:500 clamp(16px,1.3vw,18px) Inter,sans-serif;color:var(--ink)}
-.um summary::-webkit-details-marker{display:none}
-.um summary svg{width:14px;height:14px;transition:transform .2s}.um[open] summary svg{transform:rotate(180deg)}
-.um .av0{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--k2);color:#fff;font:600 12px Inter,sans-serif}
-.um ul{position:absolute;right:0;top:calc(100% + 10px);z-index:20;list-style:none;margin:0;padding:6px;min-width:180px;background:light-dark(#fff,#201a22);border-radius:14px;box-shadow:0 12px 32px rgba(40,10,20,.18);outline:1.5px dashed light-dark(rgba(194,33,63,.4),rgba(255,107,129,.4));outline-offset:-5px}
-.um li a,.um li button{display:block;width:100%;text-align:left;padding:10px 14px;border-radius:9px;font:500 15px Inter,sans-serif;color:var(--ink);background:none;border:0;cursor:pointer;text-decoration:none}
-.um li a:hover,.um li button:hover{background:light-dark(#f4d9d3,#2a1720);color:var(--ink)}
-@media(max-width:600px){.top h1{font-size:8vw;margin-top:28px}.x path,.rule path{stroke-width:1.4}.top{padding-block:14px 14px}.wide{display:none}.slim{display:inline}.menu .um summary>span:not(.av0){display:none}.list li{grid-template-columns:1fr}}
+@media(max-width:600px){.top h1{font-size:8vw;margin-top:28px}.x path,.rule path{stroke-width:1.4}.top{padding-block:14px 14px}.wide{display:none}.slim{display:inline}.list li{grid-template-columns:1fr}}
 @media(max-width:374px){.bar{gap:10px}.bar .logo{font-size:23px}.menu{gap:12px}.menu>a{font-size:14px}}
 
 /* ---- Shared by thinking-aloud, thought and write ---- */

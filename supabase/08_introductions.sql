@@ -19,6 +19,10 @@ create table if not exists public.introductions (
 alter table public.introductions drop column if exists public_ok;
 drop function if exists public.save_introduction(text, text, text, text, boolean);
 
+-- Removing an introduction keeps the row, without its photo. "removed_at" says when, and "active" follows from it: true, or false once removed.
+alter table public.introductions add column if not exists removed_at timestamptz;
+alter table public.introductions add column if not exists active boolean generated always as (removed_at is null) stored;
+
 -- Nobody touches the table directly. The website uses only the functions below.
 alter table public.introductions enable row level security;
 revoke all on public.introductions from anon, authenticated;
@@ -36,7 +40,7 @@ returns table (id bigint, name text, by_admin boolean, city text, work text, why
 language sql stable security definer set search_path = public as $$
   select i.id, shown_name(i.patron_id), p.is_admin, i.city, i.work, i.why, i.photo_path, i.created_at, i.patron_id = my_patron_id()
   from introductions i join patrons p on p.id = i.patron_id
-  where is_patron()
+  where is_patron() and i.active
   order by p.is_admin desc, i.created_at desc, i.id desc
   limit least(greatest(coalesce(p_limit, 20), 1), 100) offset greatest(coalesce(p_offset, 0), 0)
 $$;
@@ -45,7 +49,7 @@ $$;
 create or replace function public.my_introduction() returns jsonb
 language sql stable security definer set search_path = public as $$
   select jsonb_build_object('id', id, 'city', city, 'work', work, 'why', why, 'photo_path', photo_path)
-  from introductions where patron_id = my_patron_id()
+  from introductions where patron_id = my_patron_id() and active
 $$;
 
 -- The latest comment someone else left on your thought, or under your comment, in the last 30 days.
@@ -86,14 +90,17 @@ begin
   insert into introductions (patron_id, city, work, why, photo_path)
   values (v_patron, v_city, v_work, v_why, v_photo)
   on conflict (patron_id) do update set city = excluded.city, work = excluded.work, why = excluded.why,
-    photo_path = excluded.photo_path, edited_at = now();
+    photo_path = excluded.photo_path, removed_at = null,
+    -- Coming back after removing it counts as a new introduction, with a new date.
+    created_at = case when introductions.active then introductions.created_at else now() end,
+    edited_at = case when introductions.active then now() end;
 end $$;
 
--- Patrons can remove their own. Admins can remove anyone's.
+-- Patrons can remove their own. Admins can remove anyone's. The website deletes the photo itself.
 create or replace function public.remove_introduction(p_id bigint) returns void
 language plpgsql security definer set search_path = public as $$
 begin
-  delete from introductions where id = p_id and (is_admin() or patron_id = my_patron_id());
+  update introductions set removed_at = now(), photo_path = null where id = p_id and active and (is_admin() or patron_id = my_patron_id());
   if not found then raise exception 'You can only remove what you wrote'; end if;
 end $$;
 

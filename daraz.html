@@ -39,6 +39,7 @@
 .facts{grid-template-columns:1fr 1fr;row-gap:28px}.facts div{padding-inline:6px}.facts div:nth-child(3){border-left:0}.aside{margin-top:24px}
 .plan .row{grid-template-columns:7.6em 1fr;gap:16px}.paths .btn{width:100%;justify-content:center}}
 </style>
+<link rel="stylesheet" href="./menu.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -58,9 +59,9 @@
   <div class="bar">
     <a class="logo" href="./">Deviate Society</a>
     <nav class="menu" aria-label="Main"><a href="./thinking-aloud.html">Thinking aloud</a>
-    <a id="acct" href="./account.html"><span class="wide">Patron login</span><span class="slim">Login</span></a>
-    <details class="um" id="um" hidden><summary><span class="av0" id="umI"></span><span id="umN"></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6l4 4 4-4"/></svg></summary><ul><li><a href="./account.html">My account</a></li><li><a href="./account.html#logout">Log out</a></li></ul></details></nav>
+    <a id="acct" href="./account.html"><span class="wide">Patron login</span><span class="slim">Login</span></a></nav>
   </div>
+  <script src="./menu.js"></script>
   <h1>The <em>Daraz</em> commission</h1>
   <p class="lede">Daraz is a decorative seam from Lucknow's chikankari tradition. Two pieces of cloth are joined by hand, with fish, flowers and leaves worked into the seam. It is slow, skilled work, and hard to find today, even in Lucknow's markets. Our first commission is an effort to revive it.</p>
   <dl class="facts">
@@ -96,9 +97,5 @@
   </div>
   <p class="flegal">© 2026 H3i Technologies Private Limited</p>
 </footer>
-<script>try{if(localStorage.getItem('sb-akekeyjspwqulnjrsopk-auth-token')&&localStorage.getItem('ds-name')){document.getElementById('fAcc').textContent='My account';const n=localStorage.getItem('ds-name');
-document.getElementById('acct').hidden=true;const u=document.getElementById('um');u.hidden=false;
-document.getElementById('umN').textContent=n;document.getElementById('umI').textContent=n.trim()[0]?.toUpperCase()||'';
-document.addEventListener('click',e=>{if(!u.contains(e.target))u.open=false})}}catch(e){}</script>
 </body>
 </html>
