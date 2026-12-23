@@ -2,7 +2,7 @@
 // <script src="./patron-shell.js" data-tab="Home"></script> at the top of <body>, and again with data-end at the bottom.
 {
   const me = document.currentScript, put = html => me.insertAdjacentHTML('beforebegin', html);
-  const TABS = [['Home', 'patron-home.html'], ['Patrons', 'patrons.html'], ['Credits', 'credits.html']];
+  const TABS = [['Home', 'patron-home.html'], ['Patrons', 'patrons.html'], ['Opportunities', 'opportunities.html'], ['Credits', 'credits.html']];
   if ('end' in me.dataset) put(`<footer>
   <div class="fcols">
     <div><a class="logo" href="./">Deviate Society</a><p class="ftag">Art commissioned by commoners.</p></div>
