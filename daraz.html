@@ -15,13 +15,16 @@
 .facts div+div{border-left:1.5px dashed var(--k1)}
 .facts dt{font-size:clamp(15px,1.2vw,18px);color:var(--mute)}
 .facts dd{margin:6px 0 0;font:400 clamp(34px,4.2vw,64px)/1.05 var(--s);white-space:nowrap}
+.facts em{color:var(--k1);font-style:italic}
+.facts sup{position:absolute;font-size:.6em;line-height:1;color:var(--k1)}
+.aside{text-wrap:balance;margin:0 0 clamp(4px,1vh,12px);text-align:center;font-size:clamp(15px,1.2vw,18px);color:var(--mute)}
 /* The serif has no rupee sign, so Inter draws it, sized to match */
 .facts dd i{font:400 .74em/1 var(--f);margin-right:.06em}
 .low h2{margin:0 0 clamp(16px,2.6vh,24px);font:400 clamp(30px,3vw,46px)/1.15 var(--s)}
 .plan .row{grid-template-columns:clamp(150px,20vw,300px) 1fr}
 .plan .row span{font:400 clamp(24px,2vw,30px)/1.2 var(--s);color:var(--k1)}
 @media(max-width:600px){.top h1{font-size:11vw}
-.facts{grid-template-columns:1fr 1fr;row-gap:28px}.facts div:nth-child(3){border-left:0}
+.facts{grid-template-columns:1fr 1fr;row-gap:28px}.facts div{padding-inline:6px}.facts div:nth-child(3){border-left:0}.aside{margin-top:24px}
 .plan .row{grid-template-columns:7.6em 1fr;gap:16px}.foot .btn{width:100%;justify-content:center}}
 </style>
 </head>
@@ -36,6 +39,7 @@
       <path d="M0 62q30 5 60 0t60 0t60 0t60 0" stroke="var(--k1)" stroke-dasharray="8 6" stroke-dashoffset="16"/>
     </g>
   </pattern>
+  <filter id="pencil" x="-3%" y="-8%" width="106%" height="116%"><feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="2" seed="3" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="2.6" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="3" seed="8"/><feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -4.2 3.5" result="m"/><feComposite in="d" in2="m" operator="in"/></filter>
 </defs></svg>
 
 <section class="top pad">
@@ -46,13 +50,14 @@
     <details class="um" id="um" hidden><summary><span class="av0" id="umI"></span><span id="umN"></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6l4 4 4-4"/></svg></summary><ul><li><a href="./account.html">My account</a></li><li><a href="./account.html#logout">Log out</a></li></ul></details></nav>
   </div>
   <h1>The <em>Daraz</em> commission</h1>
-  <p class="lede">Our first commission, fully subscribed.</p>
+  <p class="lede">Our first commission.</p>
   <dl class="facts">
     <div><dt>Started</dt><dd>5 Dec</dd></div>
-    <div><dt>Ended</dt><dd>19 Dec</dd></div>
+    <div><dt>Ended</dt><dd><span class="sr">19 Dec, a day before the planned 20 Dec</span><span aria-hidden="true"><span class="x">20<svg viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M2 14C20 7 33 13 52 8S80 10 98 4M3 10C34 17 68 10 99 14"/></svg></span> <em>19</em> Dec<sup>*</sup></span></dd></div>
     <div><dt>Patrons</dt><dd>250</dd></div>
     <div><dt>Corpus</dt><dd><i>₹</i>10 lakh</dd></div>
   </dl>
+  <p class="aside">* The commission was fully subscribed before time.</p>
 </section>
 <div class="seam" aria-hidden="true"><svg><rect width="100%" height="100%" fill="url(#kantha)"/></svg></div>
 
