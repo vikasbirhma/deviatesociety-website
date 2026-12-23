@@ -230,7 +230,7 @@ showCount();
 
 }
 </script>
-<script>try{if(localStorage.getItem('sb-akekeyjspwqulnjrsopk-auth-token')){const n=localStorage.getItem('ds-name')||'My account';
+<script>try{if(localStorage.getItem('sb-akekeyjspwqulnjrsopk-auth-token')&&localStorage.getItem('ds-name')){const n=localStorage.getItem('ds-name');
 document.getElementById('acct').hidden=true;const u=document.getElementById('um');u.hidden=false;
 document.getElementById('umN').textContent=n;document.getElementById('umI').textContent=n.trim()[0]?.toUpperCase()||'';
 document.addEventListener('click',e=>{if(!u.contains(e.target))u.open=false})}}catch(e){}</script>

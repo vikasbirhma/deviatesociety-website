@@ -166,12 +166,18 @@ function showCount() {
 }
 showCount();
 document.getElementById('share').href = 'https://wa.me/?text=' + encodeURIComponent('At Deviate Society, ordinary people come together to commission art. Join the waitlist for the next one: ' + location.origin + location.pathname);
-try { if (localStorage.getItem('sb-akekeyjspwqulnjrsopk-auth-token')) document.getElementById('acct').textContent = 'My account'; } catch (e) {}
+try { if (localStorage.getItem('sb-akekeyjspwqulnjrsopk-auth-token') && localStorage.getItem('ds-name')) document.getElementById('acct').textContent = 'My account'; } catch (e) {}
 
 const f = document.getElementById('wlF'), m = document.getElementById('wlM');
-// Set to true only after supabase/05_phone_optional.sql has been run, or blank numbers are refused.
-const PHONE_OPTIONAL = false;
-if (PHONE_OPTIONAL) { document.getElementById('phReq').textContent = '(optional)'; f.phone.required = false; }
+// The WhatsApp number is optional once supabase/05_phone_optional.sql has been run. Until then the
+// database refuses blank numbers, so ask it first: a too-short number is always refused and saves nothing,
+// and the wording of the refusal tells which version is running.
+let phoneOptional = false;
+rpc('join_waitlist', {p_name: 'check', p_email: 'check@example.com', p_phone: '1'}).then(r => r.json()).then(d => {
+  if (!/valid phone/i.test(d.message || '')) return;
+  phoneOptional = true; f.phone.required = false;
+  document.getElementById('phReq').replaceWith('(optional)');
+}).catch(() => {});
 const cc = document.getElementById('cc'), ccv = document.getElementById('ccv');
 cc.addEventListener('change', () => { const o = cc.selectedOptions[0]; ccv.textContent = o.textContent.split(' ').slice(-2).join(' '); });
 f.addEventListener('submit', async e => {
@@ -179,7 +185,7 @@ f.addEventListener('submit', async e => {
   const name = f.fullname.value.trim(), email = f.email.value.trim(), local = f.phone.value.replace(/\D/g, '').replace(/^0+/, ''), code = f.cc.selectedOptions[0].dataset.code, phone = local ? code + ' ' + local : '';
   if (!name) { m.textContent = 'Please enter your name.'; return f.fullname.focus(); }
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { m.textContent = 'Please enter a valid email.'; return f.email.focus(); }
-  if ((local || !PHONE_OPTIONAL) && (local.length < (code === '+91' ? 10 : 6) || local.length > 14)) { m.textContent = 'Please enter a valid WhatsApp number.'; return f.phone.focus(); }
+  if ((local || !phoneOptional) && (local.length < (code === '+91' ? 10 : 6) || local.length > 14)) { m.textContent = 'Please enter a valid WhatsApp number.'; return f.phone.focus(); }
   const btn = f.querySelector('[type=submit]'); btn.disabled = true; m.textContent = '';
   try {
     if (!f.website.value) { // empty unless a spam bot filled the hidden field

@@ -1,6 +1,6 @@
 -- Deviate Society: make the waitlist phone number optional
 -- Run once in Supabase: SQL Editor > New query > paste > Run. Safe to re-run.
--- Afterwards set PHONE_OPTIONAL = true in waitlist.html.
+-- The website notices by itself and marks the WhatsApp number as optional.
 
 alter table public.waitlist alter column phone drop not null;
 
