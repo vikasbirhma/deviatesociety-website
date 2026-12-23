@@ -41,7 +41,7 @@
       <div id="has" hidden><img id="pic" alt=""><label>What does the photo show? <input type="text" id="alt" maxlength="300"></label><button type="button" class="lk q" id="drop">Take the photo out</button></div>
       <label id="add">Add a photo, if you have one<input type="file" id="file" accept="image/*"></label>
     </div>
-    <div id="name"></div>
+    <p id="name" class="meta"></p>
     <p class="msg" id="m" role="alert"></p>
     <div class="acts"><button class="btn" id="post">Post</button><button type="button" class="lk" id="draft" hidden>Save as draft</button><a class="lk q" href="./thinking-aloud.html" id="cancel">Cancel</a><span class="meta" id="saved" role="status" style="margin:0"></span></div>
   </form></div>
@@ -60,7 +60,7 @@ document.getElementById('acct').hidden=true;const u=document.getElementById('um'
 document.getElementById('umN').textContent=n;document.getElementById('umI').textContent=n.trim()[0]?.toUpperCase()||'';
 document.addEventListener('click',e=>{if(!u.contains(e.target))u.open=false})}}catch(e){}</script>
 <script type="module">
-import { sb, getMe, photoUrl, problem, loginLink, nameField } from './thinking.js';
+import { sb, getMe, photoUrl, problem, loginLink } from './thinking.js';
 const $ = id => document.getElementById(id);
 let id = Number(new URLSearchParams(location.search).get('id')) || null, photo = null, live = false;
 const me = await getMe(), admin = me.role === 'admin';
@@ -95,13 +95,11 @@ $('file').addEventListener('change', async () => {
 });
 $('drop').addEventListener('click', () => { photo = null; $('alt').value = ''; showPhoto(); });
 
-const name = nameField(me);
 async function save(publish) {
   if (uploading) return void ($('m').textContent = 'Please wait for the photo to finish.');
   if (publish && !$('body').value.trim()) { $('m').textContent = 'Please write something first.'; return $('body').focus(); }
   $('post').disabled = $('draft').disabled = true; $('m').textContent = ''; $('saved').textContent = '';
   try {
-    if (name && !me.named) await name.save();
     const { data, error } = await sb.rpc('save_thought', { p_id: id, p_title: $('title').value, p_body: $('body').value, p_photo_path: photo, p_photo_alt: $('alt').value, p_publish: publish });
     if (error) throw error;
     forget(key());
@@ -126,7 +124,7 @@ async function start() {
   $('ask').textContent = admin ? 'What are you thinking about?' : 'What would you like to talk about with Simeen and other patrons?';
   $('post').textContent = live ? 'Save changes' : 'Post';
   $('photoBox').hidden = !admin; $('draft').hidden = !admin || live; if (live) $('cancel').href = `./thought.html?id=${id}`;
-  if (name) $('name').append(name);
+  $('name').textContent = `Everyone will see this as from ${me.name}.`;
   showPhoto(); $('wait').hidden = true; $('f').hidden = false;
   $('f').addEventListener('input', keep);
 }

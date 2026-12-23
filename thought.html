@@ -51,7 +51,7 @@ document.getElementById('acct').hidden=true;const u=document.getElementById('um'
 document.getElementById('umN').textContent=n;document.getElementById('umI').textContent=n.trim()[0]?.toUpperCase()||'';
 document.addEventListener('click',e=>{if(!u.contains(e.target))u.open=false})}}catch(e){}</script>
 <script type="module">
-import { sb, getMe, el, linked, day, plural, photoUrl, problem, loginLink, nameField } from './thinking.js';
+import { sb, getMe, el, linked, day, plural, photoUrl, problem, loginLink } from './thinking.js';
 const $ = id => document.getElementById(id);
 const id = Number(new URLSearchParams(location.search).get('id'));
 let me = { role: null }, t;
@@ -99,15 +99,14 @@ function drawThought() {
 // One form for a new comment, a reply or an edit.
 function form({ label, button, value = '', save, cancel }) {
   const area = el('textarea', { value, maxLength: 20000, required: true }), msg = el('p', { className: 'msg', role: 'alert' });
-  const name = nameField(me), send = el('button', { className: 'btn' }, button);
-  const f = el('form', { className: 'say' }, el('label', {}, label, area), name, msg,
+  const send = el('button', { className: 'btn' }, button);
+  const f = el('form', { className: 'say' }, el('label', {}, label, area), msg,
     el('div', { className: 'acts' }, send, cancel && el('button', { type: 'button', className: 'lk q', onclick: cancel }, 'Cancel')));
   f.onsubmit = async e => {
     e.preventDefault();
     if (!area.value.trim()) { msg.textContent = 'Please write something first.'; return area.focus(); }
     send.disabled = true; msg.textContent = '';
     try {
-      if (name && !me.named) await name.save();
       const { error } = await save(area.value);
       if (error) throw error;
       await load();
@@ -144,7 +143,7 @@ function drawComments() {
   const live = t.comments.filter(c => !c.removed).length;
   $('count').textContent = live ? plural(live, 'comment') : 'No comments yet';
   $('box').replaceChildren(me.role
-    ? form({ label: me.named ? `Comment as ${me.name}` : 'Your comment', button: 'Post comment', save: b => sb.rpc('add_comment', { p_thought: id, p_body: b }) })
+    ? form({ label: `Comment as ${me.name}`, button: 'Post comment', save: b => sb.rpc('add_comment', { p_thought: id, p_body: b }) })
     : el('div', { className: 'join' }, el('p', {}, 'Anyone can read. Patrons can comment. Join the waitlist to be there when the next commission opens.'),
         el('div', { className: 'acts' }, el('a', { className: 'btn', href: './waitlist.html' }, 'Join the waitlist'), el('a', { className: 'lk', href: loginLink() }, 'Patron login'))));
   $('comments').replaceChildren(...t.comments.filter(c => !c.parent_id).map(c => comment(c, t.comments.filter(r => r.parent_id === c.id && !r.removed))));

@@ -4,17 +4,16 @@
 --
 -- Everyone can read. Patrons can comment, reply and start conversations.
 -- Admins can also keep drafts, add photos, pin, and remove what others wrote.
--- Everyone writes under their own first name. Today Simeen is the only admin.
+-- Everyone writes under their first name, taken from full_name in patrons. Today Simeen is the only admin.
 
 create extension if not exists citext;
 
--- Two new columns on patrons.
+-- One new column on patrons.
 alter table public.patrons add column if not exists is_admin boolean not null default false;
-alter table public.patrons add column if not exists public_name text;  -- the first name they chose to show; empty until they confirm it
 
 -- Simeen is the admin. To add another admin later, set is_admin to true on their row.
 do $$ begin
-  update public.patrons set is_admin = true, public_name = coalesce(public_name, 'Simeen') where email = 'simeenkaleem@gmail.com';
+  update public.patrons set is_admin = true where email = 'simeenkaleem@gmail.com';
   if not found then raise exception 'No patron has the email simeenkaleem@gmail.com, so nobody was marked as admin'; end if;
 end $$;
 
@@ -71,34 +70,20 @@ language sql stable security definer set search_path = public as $$
   select id from patrons where email = (auth.jwt() ->> 'email')::citext
 $$;
 
+-- The first word of full_name, without Mr, Ms, Dr and so on: "DR. MEERA RAO" is shown as "Meera".
 create or replace function public.shown_name(p_patron bigint) returns text
 language sql stable security definer set search_path = public as $$
-  select coalesce(public_name, initcap(split_part(trim(full_name), ' ', 1))) from patrons where id = p_patron
+  select initcap(split_part(regexp_replace(trim(full_name), '^((mr|mrs|ms|miss|dr|prof)\.?\s+)+', '', 'i'), ' ', 1)) from patrons where id = p_patron
 $$;
 
--- { role: 'admin' | 'patron' | null, name, named }  named = they have confirmed their name
+-- { role: 'admin' | 'patron' | null, name }
 create or replace function public.thinking_me() returns jsonb
 language sql stable security definer set search_path = public as $$
   select coalesce(
     (select jsonb_build_object('role', case when is_admin then 'admin' else 'patron' end,
-       'name', shown_name(id), 'named', public_name is not null) from patrons where id = my_patron_id()),
+       'name', shown_name(id)) from patrons where id = my_patron_id()),
     jsonb_build_object('role', null))
 $$;
-
-create or replace function public.set_public_name(p_name text) returns text
-language plpgsql security definer set search_path = public as $$
-declare v text := regexp_replace(trim(coalesce(p_name, '')), '\s+', ' ', 'g');
-begin
-  if my_patron_id() is null then raise exception 'Only patrons can do this'; end if;
-  if v = '' or length(v) > 40 then raise exception 'Please enter your first name'; end if;
-  -- Nobody can take an admin's name, unless it is their own name too.
-  if exists (select 1 from patrons a, patrons me where a.is_admin and me.id = my_patron_id() and a.id <> me.id
-      and lower(shown_name(a.id)) = any (regexp_split_to_array(lower(v), '\W+'))
-      and lower(shown_name(a.id)) <> all (regexp_split_to_array(lower(me.full_name), '\W+')))
-    then raise exception 'Please use your own first name'; end if;
-  update patrons set public_name = v where id = my_patron_id();
-  return v;
-end $$;
 
 -- ---------- Reading (everyone) ----------
 drop function if exists public.list_thoughts(int, int);
@@ -247,12 +232,12 @@ end $$;
 
 -- ---------- Who may call what ----------
 revoke all on function public.is_admin(), public.my_patron_id(), public.shown_name(bigint), public.thinking_me(),
-  public.set_public_name(text), public.list_thoughts(int, int), public.get_thought(bigint),
+  public.list_thoughts(int, int), public.get_thought(bigint),
   public.save_thought(bigint, text, text, text, text, boolean), public.my_drafts(), public.pin_thought(bigint, boolean),
   public.remove_thought(bigint), public.add_comment(bigint, text, bigint), public.edit_comment(bigint, text),
   public.remove_comment(bigint) from public, anon, authenticated;
 grant execute on function public.list_thoughts(int, int), public.get_thought(bigint) to anon, authenticated;
-grant execute on function public.is_admin(), public.thinking_me(), public.set_public_name(text),
+grant execute on function public.is_admin(), public.thinking_me(),
   public.save_thought(bigint, text, text, text, text, boolean), public.my_drafts(), public.pin_thought(bigint, boolean),
   public.remove_thought(bigint), public.add_comment(bigint, text, bigint), public.edit_comment(bigint, text),
   public.remove_comment(bigint) to authenticated;
@@ -273,10 +258,12 @@ drop policy if exists "admins list photos" on storage.objects;
 create policy "admins list photos" on storage.objects for select to authenticated
 using (bucket_id = 'thoughts' and public.is_admin());
 
--- Clean up what the earlier version of this script called "simeen".
+-- Clean up what earlier versions of this script made and this one no longer needs.
 drop policy if exists "simeen adds photos" on storage.objects;
 drop policy if exists "simeen deletes photos" on storage.objects;
 drop policy if exists "simeen lists photos" on storage.objects;
 drop function if exists public.is_simeen();
+drop function if exists public.set_public_name(text);
+alter table public.patrons drop column if exists public_name;
 
 notify pgrst, 'reload schema';

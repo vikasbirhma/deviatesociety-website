@@ -4,7 +4,7 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
 export const SUPABASE_URL = 'https://akekeyjspwqulnjrsopk.supabase.co';
 export const sb = createClient(SUPABASE_URL, 'sb_publishable_LeecjNweyDPqPlkSId6QmA_VBAv1zOe');
 
-// Who is signed in: { role: 'admin' | 'patron' | null, name, named }
+// Who is signed in: { role: 'admin' | 'patron' | null, name }
 export async function getMe() {
   const { data: { session } } = await sb.auth.getSession();
   if (!session) return { role: null };
@@ -35,15 +35,3 @@ export const photoUrl = p => `${SUPABASE_URL}/storage/v1/object/public/thoughts/
 export const problem = e => e?.code === 'P0001' ? e.message : 'Something went wrong. Please try again.';
 export const loginLink = () => './account.html?next=' + encodeURIComponent(location.pathname.split('/').pop() + location.search);
 
-// The first time a patron writes, they confirm the first name everyone will see.
-export function nameField(me) {
-  if (me.role !== 'patron' || me.named) return null;
-  const input = el('input', { type: 'text', maxLength: 40, value: me.name || '', autocomplete: 'given-name' });
-  const box = el('label', {}, 'Your first name, as everyone will see it', input);
-  box.save = async () => {
-    const { data, error } = await sb.rpc('set_public_name', { p_name: input.value });
-    if (error) throw error;
-    me.name = data; me.named = true;
-  };
-  return box;
-}
