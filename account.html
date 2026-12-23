@@ -140,6 +140,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 24px}
     <h1>We couldn't find <em>you</em></h1>
     <p class="lead">There's no patron payment linked to <b id="noneEmail"></b>. If you paid with a different email, try that one.</p>
     <button class="btn" id="tryAgain" type="button">Try another email</button>
+    <div class="stuck" id="invite"><b>Not a patron yet?</b><a href="./waitlist.html">Join the waitlist</a> to be first in line for our next commission.</div>
     <div class="stuck"><b>Still stuck?</b>If you are sure you paid, write to <a href="mailto:simeenkaleem@gmail.com">simeenkaleem@gmail.com</a> and we'll help.</div>
   </section>
 </main>
@@ -222,6 +223,7 @@ async function load() {
       .order('payment_date')
   ]);
   const error = e1 || e2;
+  $('invite').hidden = !!error; // a loading error is not a missing patron
   if (error) { console.error(error); $('noneEmail').textContent = me;
     $('s-none').querySelector('.lead').textContent = `Something went wrong loading your credit (${error.message}). Please try again later.`; return show('s-none'); }
   if (!pat) { $('noneEmail').textContent = me; return show('s-none'); }
