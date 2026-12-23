@@ -56,7 +56,7 @@ h1{margin:clamp(36px,6vh,96px) 0 0;text-align:center;font:400 clamp(28px,min(5vw
 .btn svg{width:16px;height:16px}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 /* patron comments: moving columns down the right side */
-.wall{display:grid;gap:16px;overflow:hidden;height:min(92vh,1000px);padding-inline:max(6vw,20px);
+.wall{display:grid;align-items:start;gap:16px;overflow:hidden;height:min(92vh,1000px);padding-inline:max(6vw,20px);
  -webkit-mask-image:linear-gradient(transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(transparent,#000 9%,#000 91%,transparent)}
 .wcol{animation:rise var(--d,300s) linear infinite}
 .wcol.down{animation-direction:reverse}
@@ -182,14 +182,38 @@ footer{background:var(--top);font-size:16px;color:var(--ink);padding:clamp(40px,
     via:'WhatsApp' | 'Instagram' | 'Email', p:'voices/face.jpg' (optional photo), img:'voices/file.jpg' (optional screenshot)}
    Only add messages patrons have agreed to share. */
 const V = [
-  {"t": "Helllllooo. I've made the payment. What a fantastic initiative and I'm so proud of the work you do to promote local artisans. It is not an easy journey and as your peers, being a part of this initiative is the least we can do on this journey you've undertaken to bring artisans their credit and worth", "via": "Instagram"},
-  {"t": "I know you already have a great following on Instagram and hopefully you will get the 250 people from there. If case if it helps, I can make an Admin of the Textile Notebook WA group if you want to post it there also.", "via": "WhatsApp"},
-  {"t": "I do not know much about Daraz work, neither did I bother researching much. It's just my trust in you that you will always find something meaningful for both the artist and the patron and also the thought that it is empowering as an individual who wants to collect heirloom pieces to not bow down to what certain brands have to offer but to be able to choose something nice and different for ourselves and have a say in it!\n\nMore power to you. Here's to making this a quarterly event where we all start collecting heirloom pieces that we are a part of ✨", "via": "Instagram"},
-  {"t": "I really want to see if this works. 🤗💜", "via": "Instagram"},
-  {"t": "What a wonderful and well thought idea; I'm sold!", "via": "Instagram"},
-  {"t": "Count me in as a daraz patron. I will sign up officially too.\nBut I want to feel more excited about Daraz as an art form. I see you have put it in text as to what it is, but I'm going to watch a video now to really see ki aisa kya hai daraz mein. From what it looks like, it's like you cut one piece in the shape of fish or whatever, and you sewed it on another piece of cloth. So I gotta know more to see what's so exciting about it", "via": "WhatsApp"},
-  {"t": "Me too.. i am feeling like this is my mission also now 🧿❤️", "via": "WhatsApp"},
-  {"t": "Hi Simeen, I admire your work and felt very happy after reading about project Deviate Society. Growing up my mom stitched all of my dresses, even for my engagement she stitched a half saree by shopping all the fabric and laces. That peice is my most favorite, because it came from our idea(and ofcourse available fabric in the market).\nBut recently everything is curated around what is selling, what influencers are promoting and if there is some kind of custom made then that will cost a fortune. I hope your idea of preordering and working directly with artisans will be a huge success and commoners like me could enjoy beautiful art."},
+  {"n": "Aashima", "t": "Helllllooo. I’ve made the payment. What a fantastic initiative and I’m so proud of the work you do to promote local artisans. It is not an easy journey and as your peers, being a part of this initiative is the least we can do on this journey you’ve undertaken to bring artisans their credit and worth", "via": "Instagram"},
+  {"n": "Sonata", "t": "I do not know much about Daraz work, neither did I bother researching much. It’s just my trust in you that you will always find something meaningful for both the the artist and the patron and also the thought that it is empowering as an individual who wants to collect heirloom pieces to not bow down to what certain brands have to offer but to be able to choose something nice and different for ourselves and have a say in it!\n\nMore power to you. Here’s to making this a quarterly event where we all start collecting heirloom pieces that we are a part of ✨", "via": "Instagram"},
+  {"n": "Sindhuja", "t": "Hi Simeen, I admire your work and felt very happy after reading about project Deviate Society. Growing up my mom stitched all of my dresses, even for my engagement she stitched a half saree by shopping all the fabric and laces. That piece is my most favorite, because it came from our idea(and ofcourse available fabric in the market).\n\nBut recently everything is curated around what is selling, what influencers are promoting and if there is some kind of custom made then that will cost a fortune. I hope your idea of preordering and working directly with artisans will be a huge success and commoners like me could enjoy beautiful art.\n\nI am a paglu who wants to wear indian handlooms without breaking my savings. Wishing you all the best and good luck.", "via": "Instagram"},
+  {"n": "Suki", "t": "Simeen, what a FANTASTIC project this is\n\nHuge props to you for setting this up - not just financing the kaarigars but finally giving them creative agency, as they were always meant to have!\n\nThis was a big big part of my book The Lehenga Games, so I’m so glad you’re doing this in real life", "via": "Instagram"},
+  {"n": "Suki", "t": "Just found the best Xmas gift for me and my spouse! 4k for custom fashion + supporting Indian kaarigars, fa la la la la 🎄\n\nI’m always so thrilled to put money directly into the pockets of kaarigars, and @simeenkaleem takes it one step further by guaranteeing their creative agency too.", "via": "Instagram"},
+  {"n": "Apoorva", "t": "I am so excited to see this project come together!\n\nIt resonates so deeply with what I felt during my own time working with cobblers- we would ask cobblers to showpictures from their past - hunt for shoe patterns that their fathers and grandfathers made- sometime ms we just showed them some interesting raw material and asked them what they would do with it. They had ideas, it always came with “ yeh thoda purana fashion hai lekin” and we didn’t care. We loved to see them get excited about what they are about to make and also feel so much pride when it all comes together.\n\nI love this, have always believed crazy communities are specialists of art, who are we to dumb it down with no experience and depth? And why does capitalism decide the fabric, the colour, the stitch and who is choosing something soooo personal for me!\n\nI am very excited and I am going to spread the word with my friends and family", "via": "WhatsApp"},
+  {"n": "Anjali", "t": "I am genuinely curious about the journey and where it takes you and everything you have to say about it. I want to experience it from the first row. Also, what you are doing just resonates with me. I want to be able to do the same thing for the dying languages and art forms. So this is a master class for me. My motives are purely selfish!", "via": "Instagram"},
+  {"n": "Nishi", "t": "My naunihal roots are from the beautiful Lucknow. So while I sort of understood… but not completely so .. when you wrote about Daraz.\n\nThe pic brought back sweet memories", "via": "Instagram"},
+  {"n": "Drishti", "t": "Joined and bringing two along!!! Very cool idea Simeen💜\n\n@simeenkaleem no better way to spend moneyy", "via": "Instagram"},
+  {"n": "Susana", "t": "Its a fantastic initiative! I really love it. Honoured to be part of your journey. Thank you ❤️", "via": "WhatsApp"},
+  {"n": "Kiran", "t": "This is a brilliant move 👏 I’m from Lucknow and this is the first time I heard about Daraz. Can’t wait to get my hands on it 😍", "via": "Instagram"},
+  {"n": "Vaishali", "t": "This is so wonderful, I wish this works well and turns into an ongoing process.\n\nAlready joined 😍", "via": "Instagram"},
+  {"n": "Aditya", "t": "This is too good! I’m getting mine as well. This is such a good !\n\nInitiative*", "via": "Instagram"},
+  {"n": "Aditi", "t": "Sending it to a few people! But count me in of course\n\nI’m a patron now!", "via": "Instagram"},
+  {"n": "Sushma", "t": "I’m so excited to be part of it ❤️", "via": "Instagram"},
+  {"n": "Smitha", "t": "Woooh…. Almost there\n\nI feel excited 😜", "via": "Instagram"},
+  {"n": "Deeksha", "t": "Hey Simeen ! Loved your initiative! I have joined your society !🤗", "via": "WhatsApp"},
+  {"n": "Upasana", "t": "i reached out to let you know that this sounds like a lovely way to crowdfund and support work that needs time", "via": "WhatsApp"},
+  {"n": "Hudson", "t": "Love this idea, just joined!", "via": "WhatsApp"},
+  {"n": "Avinash", "t": "Super cool, just joined as well :)", "via": "WhatsApp"},
+  {"n": "Shruti", "t": "I read the post and can’t help but be in awe of how beautiful you are, Simeen. Seeing the art through your eyes, your analogy is an experience. Break the industry! I will be for sure a patron :)", "via": "WhatsApp"},
+  {"n": "Sonata", "t": "Beautiful initiative, figuratively yet but I am sure literally too!", "via": "Instagram"},
+  {"n": "Saumya", "t": "Count me in as a daraz patron. I will sign up officially too.\n\nBut I want to feel more excited about Daraz as an art form. I see you have put it in text as to what it is, but I’m going to watch a video now to really see ki aisa kya hai daraz mein. From what it looks like, it’s like you cut one piece in the shape of fish or whatever, and you sewed it on another piece of cloth. So I gotta know more to see what’s so exciting about it", "via": "WhatsApp"},
+  {"n": "Kanya", "t": "I am feeling like this is my mission also now 🧿❤️", "via": "WhatsApp"},
+  {"n": "Suhasini", "t": "What appealed most to me about Deviate Society was the idea of reviving an almost extinct art form and the exclusivity of wearing a piece made using it.", "via": "WhatsApp"},
+  {"n": "Pritha", "t": "I know you already have a great following on Instagram and hopefully you will get the 250 people from there. If case if it helps, I can make an Admin of the Textile Notebook WA group if you want to post it there also.", "via": "WhatsApp"},
+  {"n": "Karishma", "t": "Deviate Society’s unique business model stood out for me. For artisans like a GoFund me project with a lot of creative freedom. For the art patrons (commoners) an accessible pricing to support the work and yet have a one of a kind piece of art.", "via": "WhatsApp"},
+  {"n": "Virkein", "t": "It only takes a few people with conviction to change things! This is a beginning to find new ways of consumption and support for all that is handmade. It's not fashion, it's art you're able to wear, adorn, live in and inherit 💜", "via": "Instagram"},
+  {"n": "eye_of_a_shrink", "t": "This is such a great initiative...do more such activities, in a way that we can SIP for handmade crafts!", "via": "Instagram"},
+  {"n": "Sharon", "t": "Signed up! So cool Simeen. My mom is figuring out the space herself with her little venture. Love that so many people see the value of appreciating the craft and legacy our artisans hold. More power to you. Big big love ❤️", "via": "Instagram"},
+  {"n": "Rashmi", "t": "What appealed to me about Deviate Society is that the artisans will have the freedom to design and will be paid what they deserve.", "via": "WhatsApp"},
+  {"n": "speakercitygurgaon", "t": "God bless! Wish you loads of success in this not-easy-at-all endeavor ❤️", "via": "Instagram"},
 ];
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
@@ -220,10 +244,15 @@ const draw = () => {
   // Until there are enough real messages, empty placeholder cards follow them.
   const items = order.map(card);
   for (let k = 0; items.length < 24; k++) items.push(ghost(k));
-  wall.innerHTML = Array.from({length:n}, (_, c) => {
-    const mine = items.filter((_, k) => k % n === c);
-    return `<div class="wcol${c % 2 ? ' down' : ''}" style="--d:${Math.max(40, mine.length * 9)}s">${mine.join('')}${mine.join('')}</div>`;
-  }).join('');
+  // Comments vary a lot in length, so each card goes to the shortest column so far (estimated from its text).
+  const cols = Array.from({length:n}, () => ({h: 0, cards: []}));
+  items.forEach((html, k) => {
+    const c = cols.reduce((a, b) => b.h < a.h ? b : a);
+    c.cards.push(html); c.h += 130 + (order[k]?.t || '').length * .75;
+  });
+  wall.innerHTML = cols.map((c, i) => `<div class="wcol${i % 2 ? ' down' : ''}">${c.cards.join('')}${c.cards.join('')}</div>`).join('');
+  // Same drifting speed in every column, whatever its height.
+  wall.querySelectorAll('.wcol').forEach(c => c.style.setProperty('--d', Math.max(40, Math.round(c.offsetHeight / 2 / 28)) + 's'));
   if (V.length) {
     order.slice(0, n * 3).forEach(v => seen.add(key(v)));
     try { localStorage.setItem(SEEN, JSON.stringify([...seen])); } catch (x) {}
