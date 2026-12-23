@@ -4,7 +4,7 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
 export const SUPABASE_URL = 'https://akekeyjspwqulnjrsopk.supabase.co';
 export const sb = createClient(SUPABASE_URL, 'sb_publishable_LeecjNweyDPqPlkSId6QmA_VBAv1zOe');
 
-// Who is signed in: { role: 'simeen' | 'patron' | null, name, named }
+// Who is signed in: { role: 'admin' | 'patron' | null, name, named }
 export async function getMe() {
   const { data: { session } } = await sb.auth.getSession();
   if (!session) return { role: null };

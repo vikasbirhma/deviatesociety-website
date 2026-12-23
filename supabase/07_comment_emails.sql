@@ -1,4 +1,4 @@
--- Deviate Society: email Simeen about each new comment and patron conversation
+-- Deviate Society: email the admin (Simeen) about each new comment and patron conversation
 -- Run once in Supabase after 06_thinking_aloud.sql and after deploying the
 -- "comment-email" Edge Function (supabase/functions/comment-email). Safe to re-run.
 --
@@ -24,26 +24,27 @@ declare v jsonb;
 begin
   if p_kind = 'comment' then
     with c as (update thought_comments set emailed_at = now()
-      where id = p_id and emailed_at is null and patron_id is not null and removed_at is null returning *)
+      where id = p_id and emailed_at is null and patron_id in (select id from patrons where not is_admin) and removed_at is null returning *)
     select jsonb_build_object('name', shown_name(c.patron_id), 'body', left(c.body, 4000), 'thought_id', t.id,
       'about', coalesce(t.title, left(t.body, 80)), 'reply', c.parent_id is not null) into v
     from c join thoughts t on t.id = c.thought_id;
   elsif p_kind = 'conversation' then
     with t as (update thoughts set emailed_at = now()
-      where id = p_id and emailed_at is null and patron_id is not null and removed_at is null returning *)
+      where id = p_id and emailed_at is null and patron_id in (select id from patrons where not is_admin) and removed_at is null returning *)
     select jsonb_build_object('name', shown_name(t.patron_id), 'body', left(t.body, 4000), 'thought_id', t.id,
       'about', coalesce(t.title, left(t.body, 80)), 'reply', false) into v from t;
   end if;
   if v is null then return null; end if;
+  -- One email goes out, to the first admin.
   return v || jsonb_build_object('to', (select email from patrons where is_admin order by id limit 1));
 end $$;
 revoke all on function public.claim_comment_email(text, bigint) from public, anon, authenticated;
 grant execute on function public.claim_comment_email(text, bigint) to service_role;
 
-create or replace function public.tell_simeen() returns trigger
+create or replace function public.tell_admin() returns trigger
 language plpgsql security definer set search_path = public as $$
 begin
-  if new.patron_id is not null then
+  if exists (select 1 from patrons where id = new.patron_id and not is_admin) then
     perform net.http_post(
       url := 'https://akekeyjspwqulnjrsopk.supabase.co/functions/v1/comment-email',
       body := jsonb_build_object('kind', tg_argv[0], 'id', new.id));
@@ -53,11 +54,11 @@ exception when others then
   raise warning 'comment email not sent: %', sqlerrm;  -- never lose a comment because of an email
   return new;
 end $$;
-revoke all on function public.tell_simeen() from public, anon, authenticated;
+revoke all on function public.tell_admin() from public, anon, authenticated;
 
-drop trigger if exists tell_simeen_comment on public.thought_comments;
-create trigger tell_simeen_comment after insert on public.thought_comments for each row execute function public.tell_simeen('comment');
-drop trigger if exists tell_simeen_conversation on public.thoughts;
-create trigger tell_simeen_conversation after insert on public.thoughts for each row execute function public.tell_simeen('conversation');
+drop trigger if exists tell_admin_comment on public.thought_comments;
+create trigger tell_admin_comment after insert on public.thought_comments for each row execute function public.tell_admin('comment');
+drop trigger if exists tell_admin_conversation on public.thoughts;
+create trigger tell_admin_conversation after insert on public.thoughts for each row execute function public.tell_admin('conversation');
 
 notify pgrst, 'reload schema';

@@ -69,7 +69,7 @@ const $ = id => document.getElementById(id), PAGE = 20;
 let shown = 0;
 const short = (s, n = 140) => { s = s.replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n).replace(/\s+\S*$/, '') + '…' : s; };
 function row(t) {
-  const note = [t.pinned && 'Pinned', !t.by_simeen && `From ${t.author}, a patron`, t.minutes > 2 && `${t.minutes} min read`].filter(Boolean).join(' · ');
+  const note = [t.pinned && 'Pinned', !t.by_admin && `From ${t.author}, a patron`, t.minutes > 2 && `${t.minutes} min read`].filter(Boolean).join(' · ');
   return el('li', {}, el('a', { className: 'row', href: `./thought.html?id=${t.id}` },
     el('span', {}, day(t.published_at)), el('b', {}, t.title || short(t.excerpt), note && el('small', {}, note)),
     el('span', { className: 'n' }, plural(t.comments, 'comment'))));
@@ -90,8 +90,8 @@ async function more() {
 $('older').addEventListener('click', more);
 more();
 const me = await getMe();
-if (me.role) { $('act').href = './write.html'; $('act').textContent = me.role === 'simeen' ? 'Write a thought' : 'Start a conversation'; }
-if (me.role === 'simeen') {
+if (me.role) { $('act').href = './write.html'; $('act').textContent = me.role === 'admin' ? 'Write a thought' : 'Start a conversation'; }
+if (me.role === 'admin') {
   const { data } = await sb.rpc('my_drafts');
   if (data?.length) {
     $('draftList').replaceChildren(...data.map(d => el('li', {}, el('a', { className: 'row', href: `./write.html?id=${d.id}` },

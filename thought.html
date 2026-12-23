@@ -82,15 +82,15 @@ function drawThought() {
   };
   const acts = [t.published_at && share];
   if (t.mine) acts.push(el('a', { className: 'lk q', href: `./write.html?id=${t.id}` }, 'Edit'));
-  if (me.role === 'simeen' && t.published_at) {
+  if (me.role === 'admin' && t.published_at) {
     const pin = el('button', { type: 'button', className: 'lk q' }, t.pinned ? 'Unpin' : 'Pin to the top');
     pin.onclick = async () => { pin.disabled = true; const { error } = await sb.rpc('pin_thought', { p_id: id, p_pinned: !t.pinned }); if (error) { pin.disabled = false; pin.textContent = problem(error); } else load(); };
     acts.push(pin);
   }
-  if (t.mine || me.role === 'simeen') acts.push(removeButton(async () => { const r = await sb.rpc('remove_thought', { p_id: id }); if (!r.error) location.href = './thinking-aloud.html'; return r; }));
+  if (t.mine || me.role === 'admin') acts.push(removeButton(async () => { const r = await sb.rpc('remove_thought', { p_id: id }); if (!r.error) location.href = './thinking-aloud.html'; return r; }));
   $('thought').replaceChildren(...[back(),
     t.title ? el('h1', {}, t.title) : short ? el('h1', { className: 'short' }, linked(t.body)) : '',
-    el('p', { className: 'meta' }, [t.by_simeen ? t.author : `${t.author}, a patron`, t.published_at ? day(t.published_at) : 'Draft', t.edited && 'edited'].filter(Boolean).join(' · ')),
+    el('p', { className: 'meta' }, [t.by_admin ? t.author : `${t.author}, a patron`, t.published_at ? day(t.published_at) : 'Draft', t.edited && 'edited'].filter(Boolean).join(' · ')),
     t.photo_path && el('img', { src: photoUrl(t.photo_path), alt: t.photo_alt || '' }),
     !short && el('div', { className: 'words' }, words(t.body)),
     el('div', { className: 'acts' }, acts)].filter(Boolean));
@@ -132,7 +132,7 @@ function comment(c, replies = []) {
     const open = make => { const f = make(() => { f.remove(); acts.hidden = false; }); acts.hidden = true; acts.after(f); f.area.focus(); };
     if (me.role) acts.append(el('button', { type: 'button', className: 'lk', onclick: () => open(cancel => form({ label: `Reply to ${c.author}`, button: 'Reply', cancel, save: b => sb.rpc('add_comment', { p_thought: id, p_body: b, p_parent: c.id }) })) }, 'Reply'));
     if (c.mine) acts.append(el('button', { type: 'button', className: 'lk q', onclick: () => open(cancel => form({ label: 'Edit your comment', button: 'Save', value: c.body, cancel, save: b => sb.rpc('edit_comment', { p_id: c.id, p_body: b }) })) }, 'Edit'));
-    if (c.mine || me.role === 'simeen') acts.append(removeButton(async () => { const r = await sb.rpc('remove_comment', { p_id: c.id }); if (!r.error) load(); return r; }));
+    if (c.mine || me.role === 'admin') acts.append(removeButton(async () => { const r = await sb.rpc('remove_comment', { p_id: c.id }); if (!r.error) load(); return r; }));
     box.append(el('p', { className: 'who' }, el('b', {}, c.author), ` ${day(c.created_at)}${c.edited ? ' · edited' : ''}`), said, acts);
   }
   box.append(...replies.map(r => comment(r)));

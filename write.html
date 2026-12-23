@@ -63,7 +63,7 @@ document.addEventListener('click',e=>{if(!u.contains(e.target))u.open=false})}}c
 import { sb, getMe, photoUrl, problem, loginLink, nameField } from './thinking.js';
 const $ = id => document.getElementById(id);
 let id = Number(new URLSearchParams(location.search).get('id')) || null, photo = null, live = false;
-const me = await getMe(), simeen = me.role === 'simeen';
+const me = await getMe(), admin = me.role === 'admin';
 const key = () => `ds-writing-${me.role}-${id || 'new'}`; // a copy on this device, in case the page closes
 const keep = () => { try { localStorage.setItem(key(), JSON.stringify({ title: $('title').value, body: $('body').value })); } catch {} };
 const forget = k => { try { localStorage.removeItem(k); } catch {} };
@@ -122,10 +122,10 @@ async function start() {
     live = !!data.published_at; $('title').value = data.title || ''; $('body').value = data.body; photo = data.photo_path; $('alt').value = data.photo_alt || '';
   }
   try { const k = JSON.parse(localStorage.getItem(key())); if (k && (k.body !== $('body').value || k.title !== $('title').value)) { $('title').value = k.title; $('body').value = k.body; $('saved').textContent = 'We brought back what you were writing.'; } } catch {}
-  $('h').textContent = id ? 'Edit' : simeen ? 'Think aloud' : 'Start a conversation';
-  $('ask').textContent = simeen ? 'What are you thinking about?' : 'What would you like to talk about with Simeen and other patrons?';
+  $('h').textContent = id ? 'Edit' : admin ? 'Think aloud' : 'Start a conversation';
+  $('ask').textContent = admin ? 'What are you thinking about?' : 'What would you like to talk about with Simeen and other patrons?';
   $('post').textContent = live ? 'Save changes' : 'Post';
-  $('photoBox').hidden = !simeen; $('draft').hidden = !simeen || live; if (live) $('cancel').href = `./thought.html?id=${id}`;
+  $('photoBox').hidden = !admin; $('draft').hidden = !admin || live; if (live) $('cancel').href = `./thought.html?id=${id}`;
   if (name) $('name').append(name);
   showPhoto(); $('wait').hidden = true; $('f').hidden = false;
   $('f').addEventListener('input', keep);

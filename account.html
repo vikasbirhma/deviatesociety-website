@@ -369,8 +369,6 @@ async function loadAccount() {
   if (error) { console.error(error); $('noneEmail').textContent = me;
     $('s-none').querySelector('.lead').textContent = `Something went wrong loading your credit (${error.message}). Please try again later.`; return show('s-none'); }
   if (!pat) {
-    const { data: simeen } = await sb.rpc('is_simeen'); // Simeen can log in without a payment
-    if (simeen === true) { localStorage.setItem('ds-name', 'Simeen'); location.replace('./' + (next || 'thinking-aloud.html')); return; }
     // Not a patron: don't leave them signed in.
     email = me; $('noneEmail').textContent = me; show('s-none');
     localStorage.removeItem('ds-name');
