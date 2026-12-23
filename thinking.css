@@ -101,6 +101,7 @@ button.btn{cursor:pointer}
 .c .said{margin-top:4px;font-size:17px;line-height:1.6;white-space:pre-line;overflow-wrap:anywhere}
 .c .said.cut{display:-webkit-box;-webkit-line-clamp:8;-webkit-box-orient:vertical;overflow:hidden}
 .c .acts{gap:0 20px}.c .lk{font-size:15px}
+.end{margin:28px 0 0;padding-top:20px;border-top:1.5px dashed var(--k1)}
 .say{display:grid;gap:12px;margin-top:12px}
 .join{border-top:1.5px dashed var(--k1);padding-top:24px}.join p{margin:0 0 16px;font-size:17px}
 label{display:grid;gap:7px;font-size:15px;font-weight:500}
