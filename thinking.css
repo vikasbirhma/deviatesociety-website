@@ -75,6 +75,9 @@ footer{background:var(--top);font-size:16px;color:var(--ink);padding:clamp(40px,
 button.btn{cursor:pointer}
 .msg{margin:0;font-size:15px;color:var(--k1)}.msg:empty{display:none}
 .more{margin-top:20px}
+.say{background:var(--card);border-radius:20px;padding:clamp(20px,2.6vw,32px);margin:0 0 clamp(26px,4vh,40px);display:grid;gap:14px}
+.say ::placeholder{color:var(--mute);opacity:1}
+.say h2{margin:0;font:400 clamp(28px,3vw,38px)/1.12 var(--s);overflow-wrap:anywhere}.say label{font:inherit;color:inherit}.say textarea{min-height:104px}.say .meta{margin:0}.say .acts{gap:8px 24px}.say .acts .meta{font-size:15px}@media(min-width:761px){.say .acts .meta{margin-left:auto}}
 .drafts{margin:0 0 28px}.drafts h2{font:400 28px/1.1 var(--s);margin:0 0 10px}
 
 .page{background:var(--top);padding-block:28px clamp(48px,8vh,88px)}

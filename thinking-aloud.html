@@ -37,11 +37,19 @@
     <span class="ln">built by <span class="x">Simeen<svg viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M1 8C22 13 41 6 66 11S90 11 99 6"/></svg></span> <em>patrons</em></span>
     <svg class="rule" viewBox="0 0 100 8" preserveAspectRatio="none"><path d="M1 5C16 2 30 6 47 4S80 2 99 4"/></svg>
   </span></h1>
-  <p class="lede">Deviate Society is being built in public. Simeen or any patron can start a conversation, and everyone is welcome to read.</p>
+  <p class="lede" id="lede">Deviate Society is being built in public. Simeen or any patron can start a conversation, and everyone is welcome to read.</p>
 </section>
 <div class="seam" aria-hidden="true"><svg><rect width="100%" height="100%" fill="url(#kantha)"/></svg></div>
 
 <main class="low pad">
+  <!-- Patrons can write right here. Visitors never see this. -->
+  <form class="say" id="say" hidden novalidate>
+    <h2><label for="sayB" id="sayH"></label></h2>
+    <p class="meta" id="sayT" hidden></p>
+    <textarea id="sayB" maxlength="100000"></textarea>
+    <p class="msg" id="sayM" role="alert"></p>
+    <div class="acts"><button class="btn" id="sayP" disabled>Post your thought</button><a class="lk q" id="sayMore" href="./write.html">Add a title</a><p class="meta" id="sayN"></p></div>
+  </form>
   <div class="drafts" id="drafts" hidden><h2>Your drafts</h2><ul class="list" id="draftList"></ul></div>
   <div class="tabs" id="tabs" role="group" aria-label="Whose thoughts to show"><button type="button" aria-pressed="true" data-who="all">Everyone</button><button type="button" aria-pressed="false" data-who="simeen">Simeen</button><button type="button" aria-pressed="false" data-who="patrons">Patrons</button></div>
   <!-- Placeholder rows, replaced by the real list as soon as the first thought is live. -->
@@ -53,7 +61,7 @@
   </ul>
   <p class="none" id="none" role="status"></p>
   <button class="lk more" id="older" hidden>Show older thoughts</button>
-  <div class="foot">
+  <div class="foot" id="foot">
     <p id="rules">Only patrons can comment or start a conversation. Join the waitlist to become one when the next commission opens.</p>
     <a class="btn" id="act" href="./waitlist.html">Join the waitlist</a>
   </div>
@@ -68,7 +76,7 @@
   <p class="flegal">© 2026 H3i Technologies Private Limited</p>
 </footer>
 <script type="module">
-import { sb, getMe, el, day, plural } from './thinking.js';
+import { sb, getMe, el, day, plural, problem } from './thinking.js';
 const $ = id => document.getElementById(id), PAGE = 20;
 const short = (s, n = 140) => { s = s.replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n).replace(/\s+\S*$/, '') + '…' : s; };
 function row(t) {
@@ -104,8 +112,36 @@ $('tabs').addEventListener('click', e => {
   show();
 });
 show();
+
+// The box for patrons. It opens straight away for anyone who logged in on this device, and goes again if they turn out to be signed out.
+const ASK = ['What would you ask the artists?', 'What made you say yes to a piece you had not seen?', 'What should Deviate Society do next?', 'What does being a patron mean to you?', 'What would you do differently if you were Simeen?'];
+function openBox(name) {
+  $('sayH').textContent = `What's on your mind, ${name}?`; $('sayN').textContent = `Everyone will see this as from ${name}.`;
+  $('say').hidden = false; $('foot').hidden = $('lede').hidden = true; // the box says it better, and sits higher without the line above
+}
+$('sayB').placeholder = ASK[Math.floor(Math.random() * ASK.length)];
+try { const n = localStorage.getItem('ds-name'); if (n && localStorage.getItem('sb-akekeyjspwqulnjrsopk-auth-token')) openBox(n); } catch {}
 const me = await getMe();
-if (me.role) { $('act').href = './write.html'; $('rules').textContent = 'Start a conversation of your own, or open one above to comment.'; $('act').textContent = me.role === 'admin' ? 'Write a thought' : 'Start a conversation'; }
+if (me.role) {
+  openBox(me.name); $('sayP').disabled = false;
+  if (me.role === 'admin') { $('sayMore').textContent = 'Add a title or photo, or save a draft'; $('sayB').placeholder = 'What are you thinking about?'; }
+  // Shares its copy on this device with write.html, so words carry over between the two pages.
+  const key = `ds-writing-${me.role}-new`; let title = '';
+  const keep = () => { try { localStorage.setItem(key, JSON.stringify({ title, body: $('sayB').value })); } catch {} };
+  try { const k = JSON.parse(localStorage.getItem(key)); if (k) { title = k.title || ''; if (!$('sayB').value) $('sayB').value = k.body || ''; } } catch {}
+  if (title) { $('sayT').textContent = `Title: ${title}`; $('sayT').hidden = false; $('sayMore').textContent = 'Change the title'; }
+  if ($('sayB').value) keep();
+  $('sayB').addEventListener('input', keep);
+  $('say').addEventListener('submit', async e => {
+    e.preventDefault(); $('sayM').textContent = '';
+    if (!$('sayB').value.trim()) { $('sayM').textContent = 'Please write something first.'; return $('sayB').focus(); }
+    $('sayP').disabled = true;
+    const { data, error } = await sb.rpc('save_thought', { p_id: null, p_title: title, p_body: $('sayB').value, p_publish: true });
+    if (error) { $('sayM').textContent = problem(error); $('sayP').disabled = false; return; }
+    try { localStorage.removeItem(key); } catch {}
+    location.href = `./thought.html?id=${data}`;
+  });
+} else { $('say').hidden = true; $('foot').hidden = $('lede').hidden = false; }
 if (me.role === 'admin') {
   const { data } = await sb.rpc('my_drafts');
   if (data?.length) {
