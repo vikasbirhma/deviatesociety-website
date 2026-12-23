@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap">
 <script>
 // Already logged in: go straight to the patrons' area.
-try{if(!location.hash&&!location.search&&localStorage.getItem('sb-akekeyjspwqulnjrsopk-auth-token')&&localStorage.getItem('ds-name'))location.replace('./patron-home.html')}catch(e){}
+try{if(!location.hash&&!location.search&&localStorage.getItem('sb-akekeyjspwqulnjrsopk-auth-token')&&localStorage.getItem('ds-name'))location.replace('./thinking-aloud.html')}catch(e){}
 </script>
 <style>
 :root{color-scheme:light dark;
@@ -78,6 +78,7 @@ footer{background:var(--top);font-size:16px;color:var(--ink);padding:clamp(40px,
 .flegal{margin:clamp(28px,3.5vw,44px) 0 0;padding-top:18px;border-top:1.5px dashed var(--rule,light-dark(#e3c3bc,#4a2c38));font-size:14px;color:var(--mute)}
 @media(max-width:700px){.fcols{grid-template-columns:1fr 1fr;gap:32px 20px}.fcols>div{grid-column:1/-1}}
 </style>
+<link rel="stylesheet" href="./menu.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -94,7 +95,7 @@ footer{background:var(--top);font-size:16px;color:var(--ink);padding:clamp(40px,
 <header class="pad">
   <div class="bar">
     <a class="logo" href="./">Deviate Society</a>
-    <nav class="nav"><a class="lnk" id="home" href="./">Home</a></nav>
+    <nav class="nav"><a class="lnk" id="home" href="./thinking-aloud.html">Thinking aloud</a></nav>
   </div>
 </header>
 <div id="gate-seam"><div class="seam" aria-hidden="true"><svg><rect width="100%" height="100%" fill="url(#kantha)"/></svg></div></div>
@@ -186,7 +187,7 @@ if (!SUPABASE_URL || !SUPABASE_ANON) { say('m-email', 'Login is not set up yet.'
 const sb = createClient(SUPABASE_URL, SUPABASE_ANON);
 let email = '';
 // After logging in, go to the page the person came from, or to the patrons' home. Only our own pages are allowed.
-const next = (new URLSearchParams(location.search).get('next') || '').match(/^((thinking-aloud|thought|write)\.html(\?id=\d+)?|(patron-home|patrons|introduce|opportunities|credits)\.html)$/)?.[0] || 'patron-home.html';
+const next = (new URLSearchParams(location.search).get('next') || '').match(/^((thinking-aloud|thought|write)\.html(\?id=\d+)?|(patrons|introduce|opportunities|credits)\.html)$/)?.[0] || 'thinking-aloud.html';
 
 // Sends the email, or returns a message to show. Supabase allows one email a minute per address.
 async function sendCode() {

@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="./thinking.css">
+<link rel="stylesheet" href="./menu.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -27,9 +28,9 @@
   <div class="bar">
     <a class="logo" href="./">Deviate Society</a>
     <nav class="menu" aria-label="Main"><a href="./thinking-aloud.html">Thinking aloud</a>
-    <a id="acct" href="./account.html"><span class="wide">Patron login</span><span class="slim">Login</span></a>
-    <details class="um" id="um" hidden><summary><span class="av0" id="umI"></span><span id="umN"></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6l4 4 4-4"/></svg></summary><ul><li><a href="./account.html">My account</a></li><li><a href="./account.html#logout">Log out</a></li></ul></details></nav>
+    <a id="acct" href="./account.html"><span class="wide">Patron login</span><span class="slim">Login</span></a></nav>
   </div>
+  <script src="./menu.js"></script>
   <article class="col thought" id="thought" aria-live="polite"><p class="meta">Loading…</p></article>
 </section>
 <section class="talk pad" id="talk" hidden><div class="col">
@@ -47,10 +48,6 @@
   </div>
   <p class="flegal">© 2026 H3i Technologies Private Limited</p>
 </footer>
-<script>try{if(localStorage.getItem('sb-akekeyjspwqulnjrsopk-auth-token')&&localStorage.getItem('ds-name')){document.getElementById('fAcc').textContent='My account';const n=localStorage.getItem('ds-name');
-document.getElementById('acct').hidden=true;const u=document.getElementById('um');u.hidden=false;
-document.getElementById('umN').textContent=n;document.getElementById('umI').textContent=n.trim()[0]?.toUpperCase()||'';
-document.addEventListener('click',e=>{if(!u.contains(e.target))u.open=false})}}catch(e){}</script>
 <script type="module">
 import { sb, getMe, el, linked, day, plural, photoUrl, problem, loginLink } from './thinking.js';
 const $ = id => document.getElementById(id);

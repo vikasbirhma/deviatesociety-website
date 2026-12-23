@@ -10,7 +10,6 @@ export async function enter() {
     if (error) { fail(); throw error; }
     if (data.role) {
       try { localStorage.setItem('ds-name', data.name); } catch {}
-      window.shownName(data.name);
       return { ...data, user: session.user.id };
     }
   }

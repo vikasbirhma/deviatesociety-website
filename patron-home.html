@@ -2,71 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Patrons' home · Deviate Society</title>
+<title>Deviate Society</title>
 <meta name="robots" content="noindex">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="./thinking.css">
-<link rel="stylesheet" href="./patrons.css">
+<!-- The patrons' home was here until December 2026. Old links go to Thinking aloud. -->
+<meta http-equiv="refresh" content="0; url=./thinking-aloud.html">
+<link rel="canonical" href="./thinking-aloud.html">
 </head>
-<body>
-<script src="./patron-shell.js" data-tab="Home"></script>
-<p class="pad" id="wait" role="status" style="margin:0">Loading…</p>
-<main id="page" hidden>
-  <section class="up pad">
-    <div class="side"><h1 id="hello"></h1><a class="btn" href="./write.html">Post your thought</a></div>
-    <p class="reply" id="reply" hidden></p>
-    <h2 style="margin:clamp(28px,5vh,44px) 0 16px">What we're thinking about</h2>
-    <ul class="list" id="list"></ul>
-    <p class="none" id="none"></p>
-    <a class="lk" href="./thinking-aloud.html" style="margin-top:14px">See all thoughts</a>
-  </section>
-  <div class="seam" aria-hidden="true"><svg><rect width="100%" height="100%" fill="url(#kantha)"/></svg></div>
-  <section class="under pad"><div class="notes">
-    <div id="new"><h2>New patrons here</h2><p id="newText"></p><a class="lk" id="newLink" href="./patrons.html">Meet the patrons</a></div>
-    <div><h2>Daraz</h2><p>The artists are deciding what to make. We'll reach out to you by email and WhatsApp once the samples are ready.</p></div>
-    <div><h2>Your credit</h2><p id="credit"></p><a class="lk" href="./credits.html">See your payments</a></div>
-  </div></section>
-</main>
-<script src="./patron-shell.js" data-end></script>
-<script type="module">
-import { sb, el, day, plural } from './thinking.js';
-import { enter, ready, rupees } from './patrons.js';
-const $ = id => document.getElementById(id);
-const short = (s, n = 140) => { s = s.replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n).replace(/\s+\S*$/, '') + '…' : s; };
-const me = await enter();
-$('hello').replaceChildren('Hello, ', el('em', {}, me.name));
-
-const [thoughts, reply, people, mine, pays] = await Promise.all([
-  sb.rpc('list_thoughts', { p_limit: 3 }), sb.rpc('my_latest_reply'), sb.rpc('list_introductions', { p_limit: 20 }),
-  sb.rpc('my_introduction'), sb.from('commission_payments').select('amount_inr')]);
-
-$('list').replaceChildren(...(thoughts.data || []).map(t => el('li', {}, el('a', { className: 'row', href: `./thought.html?id=${t.id}` },
-  el('span', {}, day(t.published_at)), el('b', {}, t.title || short(t.excerpt), el('small', {}, [t.author, t.pinned && 'Pinned'].filter(Boolean).join(' · '))),
-  el('span', { className: 'n' }, plural(t.comments, 'comment'))))));
-$('list').hidden = !thoughts.data?.length;
-$('none').textContent = thoughts.error ? "The thoughts didn't load. Please refresh." : thoughts.data.length ? '' : 'Nobody has posted yet. Yours could be the first.';
-
-// Show a reply until it has been opened.
-const r = reply.data?.[0], seen = (() => { try { return Number(localStorage.getItem('ds-reply')); } catch { return 0; } })();
-if (r && r.id > seen) {
-  const a = el('a', { href: `./thought.html?id=${r.thought_id}` }, short(r.thought, 80));
-  a.addEventListener('click', () => { try { localStorage.setItem('ds-reply', r.id); } catch {} });
-  $('reply').replaceChildren(el('b', {}, `${r.author} replied to you`), ' in ', a); $('reply').hidden = false;
-}
-
-if (people.error) $('new').hidden = true;
-else {
-  const fresh = people.data.filter(p => !p.mine && !p.by_admin).slice(0, 2).map(p => `${p.name} from ${p.city}`);
-  const said = fresh.length === 2 ? `${fresh.join(' and ')} introduced themselves.` : fresh.length ? `${fresh[0]} introduced themselves.` : '';
-  $('newText').textContent = [said, mine.data ? (said ? '' : "You're one of the first to introduce yourself.") : 'Tell the other patrons who you are and why you joined.'].filter(Boolean).join(' ');
-  if (!fresh.length) $('new').querySelector('h2').textContent = 'Meet the patrons';
-  if (!mine.data) { $('newLink').href = './introduce.html'; $('newLink').textContent = 'Introduce yourself'; }
-}
-const total = (pays.data || []).reduce((s, p) => s + Number(p.amount_inr), 0);
-$('credit').textContent = pays.error ? 'Your credit is on the next page.' : total ? `${rupees(total)}, yours to spend on your Daraz ${pays.data.length > 1 ? 'pieces' : 'piece'} when pre-orders open.` : 'There is no payment under your email yet.';
-ready();
-</script>
-</body>
+<body><a href="./thinking-aloud.html">Go to Thinking aloud</a></body>
 </html>
