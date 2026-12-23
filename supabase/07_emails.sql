@@ -78,6 +78,7 @@ create table if not exists public.email_settings (
 insert into public.email_settings default values on conflict do nothing;
 
 alter table public.patrons add column if not exists emails_off_at timestamptz;                          -- when they opted out; empty = gets emails
+alter table public.patrons add column if not exists emails_on_at timestamptz;                           -- when they last switched them back on
 alter table public.patrons add column if not exists email_key uuid not null default gen_random_uuid();  -- the secret in their unsubscribe link
 alter table public.thoughts add column if not exists patrons_emailed_at timestamptz;                    -- so patrons get each thought once
 
@@ -162,8 +163,24 @@ $$;
 create or replace function public.set_thought_emails(p_key uuid, p_on boolean) returns boolean
 language plpgsql security definer set search_path = public as $$
 begin
-  update patrons set emails_off_at = case when p_on then null else coalesce(emails_off_at, now()) end where email_key = p_key;
+  update patrons set emails_off_at = case when p_on then null else coalesce(emails_off_at, now()) end,
+    emails_on_at = case when p_on then now() else emails_on_at end where email_key = p_key;
   return found;
+end $$;
+
+-- Brevo adds its own unsubscribe button and keeps its own list. The function reads that list and passes it in as
+-- [{ email, at }]. Whoever is on it is switched off here too. Returned: people who have since switched the emails
+-- back on here, so the function can unblock them in Brevo.
+create or replace function public.sync_opt_outs(p_list jsonb) returns jsonb
+language plpgsql security definer set search_path = public as $$
+declare v jsonb;
+begin
+  with l as (select (x->>'email')::citext as email, max((x->>'at')::timestamptz) as at from jsonb_array_elements(p_list) x group by 1)
+  select coalesce(jsonb_agg(p.email), '[]'::jsonb) into v from patrons p join l on l.email = p.email where p.emails_on_at >= l.at;
+  with l as (select (x->>'email')::citext as email, max((x->>'at')::timestamptz) as at from jsonb_array_elements(p_list) x group by 1)
+  update patrons p set emails_off_at = l.at from l
+    where l.email = p.email and p.emails_off_at is null and (p.emails_on_at is null or p.emails_on_at < l.at);
+  return v;
 end $$;
 
 -- Every 5 minutes: if anything is waiting, wake the function.
@@ -176,12 +193,15 @@ begin
   end if;
 end $$;
 select cron.schedule('send-thought-emails', '*/5 * * * *', 'select public.send_waiting_emails()');
+-- Every hour: copy opt-outs from Brevo. (This also happens just before each send.)
+select cron.schedule('sync-email-opt-outs', '7 * * * *', $$select net.http_post(
+  url := 'https://akekeyjspwqulnjrsopk.supabase.co/functions/v1/send-emails', body := '{"kind":"sync"}'::jsonb, timeout_milliseconds := 60000)$$);
 
 revoke all on function public.email_readers(bigint), public.email_info(), public.publish_and_email(bigint, text, text, text, text),
   public.waiting_emails(), public.claim_thought_emails(int), public.release_thought_email(bigint, bigint),
-  public.set_thought_emails(uuid, boolean), public.send_waiting_emails() from public, anon, authenticated;
+  public.set_thought_emails(uuid, boolean), public.send_waiting_emails(), public.sync_opt_outs(jsonb) from public, anon, authenticated;
 grant execute on function public.email_info(), public.publish_and_email(bigint, text, text, text, text) to authenticated;
 grant execute on function public.set_thought_emails(uuid, boolean) to anon, authenticated;
-grant execute on function public.claim_thought_emails(int), public.release_thought_email(bigint, bigint) to service_role;
+grant execute on function public.claim_thought_emails(int), public.release_thought_email(bigint, bigint), public.sync_opt_outs(jsonb) to service_role;
 
 notify pgrst, 'reload schema';

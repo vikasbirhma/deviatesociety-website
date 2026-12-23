@@ -17,12 +17,39 @@ const site = env("SITE_URL") || "https://vikasbirhma.github.io/deviatesociety-we
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const line = (s: string, n: number) => { s = s.replace(/\s+/g, " ").trim(); return s.length > n ? s.slice(0, n).replace(/\s+\S*$/, "") + "…" : s; };
 
-const send = (mail: Record<string, unknown>) =>
-  fetch("https://api.brevo.com/v3/smtp/email", {
-    method: "POST",
+const brevo = (path: string, method = "GET", body?: unknown) =>
+  fetch(`https://api.brevo.com/v3/smtp/${path}`, {
+    method,
     headers: { "api-key": env("BREVO_API_KEY"), "content-type": "application/json", accept: "application/json" },
-    body: JSON.stringify(mail),
+    body: body ? JSON.stringify(body) : undefined,
   });
+const send = (mail: Record<string, unknown>) => brevo("email", "POST", mail);
+
+// Copies opt-outs from Brevo's own list to the database, and unblocks people there who switched
+// the emails back on in My account. If this fails, Brevo still won't deliver to anyone on its list.
+// deno-lint-ignore no-explicit-any
+async function syncOptOuts(db: any) {
+  try {
+    const sender = env("SENDER_EMAIL"), list: { email: string; at: string }[] = [];
+    for (let offset = 0; ; offset += 100) {
+      const res = await brevo(`blockedContacts?limit=100&offset=${offset}&senders=${encodeURIComponent(sender)}`);
+      if (!res.ok) throw new Error(`Brevo list: ${res.status} ${await res.text()}`);
+      const page = (await res.json()).contacts ?? [];
+      for (const c of page) {
+        const optedOut = /^unsubscribed|^contactFlaggedAsSpam$/.test(c.reason?.code ?? ""); // not bounces: those aren't a choice
+        if (optedOut && c.senderEmail?.toLowerCase() === sender.toLowerCase()) list.push({ email: c.email, at: c.blockedAt });
+      }
+      if (page.length < 100) break;
+    }
+    const { data, error } = await db.rpc("sync_opt_outs", { p_list: list });
+    if (error) throw error;
+    for (const email of data) {
+      const res = await brevo(`blockedContacts/${encodeURIComponent(email)}`, "DELETE");
+      if (!res.ok && res.status !== 404) console.error("unblock", res.status, await res.text());
+    }
+    return `Brevo list: ${list.length}, unblocked ${data.length}`;
+  } catch (x) { console.error(x); return "Could not read Brevo's list"; }
+}
 
 // The email patrons get about a new thought. Change the words here.
 const OPENING = "I've been thinking aloud again."; // in the writer's voice, on every email
@@ -59,11 +86,13 @@ ${thread("#c2213f")}${thread("#26357a")}${thread("#d9961a")}
 Deno.serve(async (req) => {
   if (req.method !== "POST") return new Response("POST only", { status: 405 });
   const { kind, id } = await req.json().catch(() => ({}));
-  if (kind !== "thoughts" && (!["comment", "conversation"].includes(kind) || !Number.isSafeInteger(id))) return new Response("Bad request", { status: 400 });
+  if (!["thoughts", "sync"].includes(kind) && (!["comment", "conversation"].includes(kind) || !Number.isSafeInteger(id))) return new Response("Bad request", { status: 400 });
   if (!env("BREVO_API_KEY") || !env("SENDER_EMAIL")) return new Response("Email is not set up", { status: 500 });
   const db = createClient(env("SUPABASE_URL"), secret, { auth: { persistSession: false } });
 
+  if (kind === "sync") return new Response(await syncOptOuts(db));
   if (kind === "thoughts") {
+    await syncOptOuts(db);
     let sent = 0, refused = 0;
     while (!refused) { // after a refusal, stop and let the next run try again
       const { data, error } = await db.rpc("claim_thought_emails", { p_max: 25 });
