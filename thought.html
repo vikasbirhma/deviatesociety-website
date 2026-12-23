@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A thought · Deviate Society</title>
+<meta name="description" content="Deviate Society is being built in public. Read what Simeen and patrons are thinking about.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="./thinking.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <pattern id="kantha" width="240" height="72" patternUnits="userSpaceOnUse">
+    <g fill="none" stroke-width="2.2" stroke-linecap="round">
+      <path d="M0 10q30 5 60 0t60 0t60 0t60 0" stroke="var(--k1)" stroke-dasharray="8 6" stroke-dashoffset="0"/>
+      <path d="M0 22q30 -5 60 0t60 0t60 0t60 0" stroke="var(--k2)" stroke-dasharray="8 6" stroke-dashoffset="4"/>
+      <path d="M0 36q30 5 60 0t60 0t60 0t60 0" stroke="var(--k3)" stroke-dasharray="8 6" stroke-dashoffset="8"/>
+      <path d="M0 50q30 -5 60 0t60 0t60 0t60 0" stroke="var(--k2)" stroke-dasharray="8 6" stroke-dashoffset="12"/>
+      <path d="M0 62q30 5 60 0t60 0t60 0t60 0" stroke="var(--k1)" stroke-dasharray="8 6" stroke-dashoffset="16"/>
+    </g>
+  </pattern>
+  <filter id="pencil" x="-3%" y="-8%" width="106%" height="116%"><feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="2" seed="3" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="2.6" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="3" seed="8"/><feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -4.2 3.5" result="m"/><feComposite in="d" in2="m" operator="in"/></filter>
+</defs></svg>
+
+<section class="page pad">
+  <div class="bar">
+    <a class="logo" href="./">Deviate Society</a>
+    <nav class="menu" aria-label="Main"><a href="./thinking-aloud.html">Thinking aloud</a>
+    <a id="acct" href="./account.html"><span class="wide">Patron login</span><span class="slim">Login</span></a>
+    <details class="um" id="um" hidden><summary><span class="av0" id="umI"></span><span id="umN"></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6l4 4 4-4"/></svg></summary><ul><li><a href="./account.html">My account</a></li><li><a href="./account.html#logout">Log out</a></li></ul></details></nav>
+  </div>
+  <article class="col thought" id="thought" aria-live="polite"><p class="meta">Loading…</p></article>
+</section>
+<section class="talk pad" id="talk" hidden><div class="col">
+  <h2 id="count"></h2>
+  <div id="box"></div>
+  <div id="comments"></div>
+</div></section>
+
+<footer>
+  <div class="fcols">
+    <div><a class="logo" href="./">Deviate Society</a><p class="ftag">Art commissioned by commoners.</p></div>
+    <nav aria-labelledby="fExplore"><p id="fExplore">Explore</p><a href="./">Home</a><a href="https://simeenkaleem.substack.com/p/what-can-we-commoners-do-for-the" target="_blank" rel="noopener">Daraz</a><a href="./waitlist.html">Join the waitlist</a><a id="fAcc" href="./account.html">Patron login</a></nav>
+    <nav aria-labelledby="fHello"><p id="fHello">Say hello</p><a href="mailto:simeenkaleem@gmail.com">Email Simeen</a><a href="https://simeenkaleem.substack.com/" target="_blank" rel="noopener">Simeen's Substack</a><a href="https://www.instagram.com/simeenkaleem/" target="_blank" rel="noopener">Simeen's Instagram</a></nav>
+  </div>
+  <p class="flegal">© 2026 H3i Technologies Private Limited</p>
+</footer>
+<script>try{if(localStorage.getItem('sb-akekeyjspwqulnjrsopk-auth-token')&&localStorage.getItem('ds-name')){document.getElementById('fAcc').textContent='My account';const n=localStorage.getItem('ds-name');
+document.getElementById('acct').hidden=true;const u=document.getElementById('um');u.hidden=false;
+document.getElementById('umN').textContent=n;document.getElementById('umI').textContent=n.trim()[0]?.toUpperCase()||'';
+document.addEventListener('click',e=>{if(!u.contains(e.target))u.open=false})}}catch(e){}</script>
+<script type="module">
+import { sb, getMe, el, linked, day, plural, photoUrl, problem, loginLink, nameField } from './thinking.js';
+const $ = id => document.getElementById(id);
+const id = Number(new URLSearchParams(location.search).get('id'));
+let me = { role: null }, t;
+
+const back = () => el('a', { className: 'lk', href: './thinking-aloud.html' }, 'Back to all thoughts');
+const words = s => s.split(/\n\s*\n/).map(p => el('p', {}, linked(p)));
+
+// "Remove" asks once more on the same button before doing anything.
+function removeButton(run) {
+  const b = el('button', { type: 'button', className: 'lk q' }, 'Remove');
+  let sure = false;
+  b.onclick = async () => {
+    if (!sure) { sure = true; b.textContent = 'Tap again to remove'; setTimeout(() => { sure = false; b.textContent = 'Remove'; }, 4000); return; }
+    b.disabled = true;
+    const { error } = await run();
+    if (error) { b.disabled = false; b.after(el('span', { className: 'msg' }, problem(error))); }
+  };
+  return b;
+}
+
+function drawThought() {
+  const short = !t.title && t.body.length <= 280;
+  document.title = (t.title || t.body.slice(0, 60)) + ' · Deviate Society';
+  const share = el('button', { type: 'button', className: 'lk' }, 'Share');
+  share.onclick = async () => {
+    if (navigator.share) return navigator.share({ title: document.title, url: location.href }).catch(() => {});
+    try { await navigator.clipboard.writeText(location.href); share.textContent = 'Link copied'; } catch { share.textContent = location.href; }
+  };
+  const acts = [t.published_at && share];
+  if (t.mine) acts.push(el('a', { className: 'lk q', href: `./write.html?id=${t.id}` }, 'Edit'));
+  if (me.role === 'simeen' && t.published_at) {
+    const pin = el('button', { type: 'button', className: 'lk q' }, t.pinned ? 'Unpin' : 'Pin to the top');
+    pin.onclick = async () => { pin.disabled = true; const { error } = await sb.rpc('pin_thought', { p_id: id, p_pinned: !t.pinned }); if (error) { pin.disabled = false; pin.textContent = problem(error); } else load(); };
+    acts.push(pin);
+  }
+  if (t.mine || me.role === 'simeen') acts.push(removeButton(async () => { const r = await sb.rpc('remove_thought', { p_id: id }); if (!r.error) location.href = './thinking-aloud.html'; return r; }));
+  $('thought').replaceChildren(back(),
+    t.title ? el('h1', {}, t.title) : short ? el('h1', { className: 'short' }, linked(t.body)) : '',
+    el('p', { className: 'meta' }, [t.by_simeen ? t.author : `${t.author}, a patron`, t.published_at ? day(t.published_at) : 'Draft', t.edited && 'edited'].filter(Boolean).join(' · ')),
+    t.photo_path && el('img', { src: photoUrl(t.photo_path), alt: t.photo_alt || '' }),
+    !short && el('div', { className: 'words' }, words(t.body)),
+    el('div', { className: 'acts' }, acts));
+}
+
+// One form for a new comment, a reply or an edit.
+function form({ label, button, value = '', save, cancel }) {
+  const area = el('textarea', { value, maxLength: 20000, required: true }), msg = el('p', { className: 'msg', role: 'alert' });
+  const name = nameField(me), send = el('button', { className: 'btn' }, button);
+  const f = el('form', { className: 'say' }, el('label', {}, label, area), name, msg,
+    el('div', { className: 'acts' }, send, cancel && el('button', { type: 'button', className: 'lk q', onclick: cancel }, 'Cancel')));
+  f.onsubmit = async e => {
+    e.preventDefault();
+    if (!area.value.trim()) { msg.textContent = 'Please write something first.'; return area.focus(); }
+    send.disabled = true; msg.textContent = '';
+    try {
+      if (name && !me.named) await name.save();
+      const { error } = await save(area.value);
+      if (error) throw error;
+      await load();
+    } catch (err) { msg.textContent = problem(err); }
+    send.disabled = false;
+  };
+  f.area = area;
+  return f;
+}
+
+function comment(c, replies = []) {
+  const box = el('div', { className: 'c', id: 'c' + c.id });
+  if (c.removed) box.append(el('p', { className: 'who' }, 'This comment was removed.'));
+  else {
+    const said = el('p', { className: 'said' }, linked(c.body)), acts = el('div', { className: 'acts' });
+    if (c.body.length > 900 || c.body.split('\n').length > 12) {
+      said.classList.add('cut');
+      const m = el('button', { type: 'button', className: 'lk' }, 'Read the rest');
+      m.onclick = () => { said.classList.remove('cut'); m.remove(); };
+      acts.append(m);
+    }
+    const open = make => { const f = make(() => { f.remove(); acts.hidden = false; }); acts.hidden = true; acts.after(f); f.area.focus(); };
+    if (me.role) acts.append(el('button', { type: 'button', className: 'lk', onclick: () => open(cancel => form({ label: `Reply to ${c.author}`, button: 'Reply', cancel, save: b => sb.rpc('add_comment', { p_thought: id, p_body: b, p_parent: c.id }) })) }, 'Reply'));
+    if (c.mine) acts.append(el('button', { type: 'button', className: 'lk q', onclick: () => open(cancel => form({ label: 'Edit your comment', button: 'Save', value: c.body, cancel, save: b => sb.rpc('edit_comment', { p_id: c.id, p_body: b }) })) }, 'Edit'));
+    if (c.mine || me.role === 'simeen') acts.append(removeButton(async () => { const r = await sb.rpc('remove_comment', { p_id: c.id }); if (!r.error) load(); return r; }));
+    box.append(el('p', { className: 'who' }, el('b', {}, c.author), ` ${day(c.created_at)}${c.edited ? ' · edited' : ''}`), said, acts);
+  }
+  box.append(...replies.map(r => comment(r)));
+  return box;
+}
+
+function drawComments() {
+  $('talk').hidden = !t.published_at;
+  const live = t.comments.filter(c => !c.removed).length;
+  $('count').textContent = live ? plural(live, 'comment') : 'No comments yet';
+  $('box').replaceChildren(me.role
+    ? form({ label: me.named ? `Comment as ${me.name}` : 'Your comment', button: 'Post comment', save: b => sb.rpc('add_comment', { p_thought: id, p_body: b }) })
+    : el('div', { className: 'join' }, el('p', {}, 'Anyone can read. Patrons can comment. Join the waitlist to be there when the next commission opens.'),
+        el('div', { className: 'acts' }, el('a', { className: 'btn', href: './waitlist.html' }, 'Join the waitlist'), el('a', { className: 'lk', href: loginLink() }, 'Patron login'))));
+  $('comments').replaceChildren(...t.comments.filter(c => !c.parent_id).map(c => comment(c, t.comments.filter(r => r.parent_id === c.id && !r.removed))));
+  $('comments').style.marginTop = '28px';
+}
+
+async function load() {
+  const { data, error } = Number.isSafeInteger(id) && id > 0 ? await sb.rpc('get_thought', { p_id: id }) : { data: null };
+  if (error || !data) {
+    $('talk').hidden = true;
+    $('thought').replaceChildren(back(), el('h1', {}, error ? 'This didn\'t load' : 'This thought isn\'t here'), el('p', { className: 'meta' }, error ? 'Please check your connection and refresh.' : 'It may have been removed, or the link may be incomplete.'));
+    return;
+  }
+  t = data; drawThought(); drawComments();
+}
+me = await getMe();
+await load();
+</script>
+</body>
+</html>

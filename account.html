@@ -241,6 +241,8 @@ const busy = (form, on) => form.querySelector('button').disabled = on;
 if (!SUPABASE_URL || !SUPABASE_ANON) { say('m-email', 'Login is not set up yet.', true); throw new Error('Supabase settings missing'); }
 const sb = createClient(SUPABASE_URL, SUPABASE_ANON);
 let email = '';
+// After logging in, go back to the Thinking aloud page the person came from. Only our own pages are allowed.
+const next = (new URLSearchParams(location.search).get('next') || '').match(/^(thinking-aloud|thought|write)\.html(\?id=\d+)?$/)?.[0];
 
 // Sends the email, or returns a message to show. Supabase allows one email a minute per address.
 async function sendCode() {
@@ -367,6 +369,8 @@ async function loadAccount() {
   if (error) { console.error(error); $('noneEmail').textContent = me;
     $('s-none').querySelector('.lead').textContent = `Something went wrong loading your credit (${error.message}). Please try again later.`; return show('s-none'); }
   if (!pat) {
+    const { data: simeen } = await sb.rpc('is_simeen'); // Simeen can log in without a payment
+    if (simeen === true) { localStorage.setItem('ds-name', 'Simeen'); location.replace('./' + (next || 'thinking-aloud.html')); return; }
     // Not a patron: don't leave them signed in.
     email = me; $('noneEmail').textContent = me; show('s-none');
     localStorage.removeItem('ds-name');
@@ -377,7 +381,8 @@ async function loadAccount() {
 
   $('hello').innerHTML = ''; $('hello').append('Hello, ', Object.assign(document.createElement('em'), {textContent: pat.full_name.split(' ')[0]}));
   const first = pat.full_name.trim().split(/\s+/)[0];
-  localStorage.setItem('ds-name', first); $('umN').textContent = first; $('umI').textContent = first[0].toUpperCase();
+  localStorage.setItem('ds-name', first); if (next) { location.replace('./' + next); return; }
+  $('umN').textContent = first; $('umI').textContent = first[0].toUpperCase();
   const total = pays.reduce((s, p) => s + Number(p.amount_inr), 0);
   $('total').textContent = inr(total);
   const byC = {}; for (const p of pays) byC[p.commission_name] = (byC[p.commission_name] || 0) + 1;
