@@ -74,8 +74,16 @@ input:focus{outline:none;border-color:var(--ink)}
 .tiles{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));max-width:820px}
 .tiles h3{font:400 26px/1.15 var(--s);margin:0 0 6px}.tiles p{margin:0 0 18px;color:var(--mute)}
 .tiles .btn{width:auto;min-height:48px;margin:0;text-decoration:none}.btn.line{background:transparent;color:var(--ink)}.btn.line:hover{background:var(--accent);color:#fff}
-footer{font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;padding-block:24px 28px;border-top:1.5px dashed var(--rule)}
-footer nav{display:flex;flex-wrap:wrap;gap:8px 24px}
+footer{background:var(--top);font-size:16px;color:var(--ink);padding:clamp(40px,5vw,60px) max(6vw,20px) 26px}
+.fcols{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:32px 48px}
+.fcols .logo{display:inline-block;font-size:clamp(34px,3.2vw,40px);text-decoration:none;color:var(--ink)}
+.fcols p{margin:0}.fcols .ftag{margin-top:12px;font-size:17px;color:var(--mute)}
+.fcols nav{display:flex;flex-direction:column;align-items:flex-start}
+.fcols nav p{margin-bottom:6px;font-size:14px;color:var(--mute)}
+.fcols nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);text-decoration:none}
+.fcols nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.flegal{margin:clamp(28px,3.5vw,44px) 0 0;padding-top:18px;border-top:1.5px dashed var(--rule,light-dark(#e3c3bc,#4a2c38));font-size:14px;color:var(--mute)}
+@media(max-width:700px){.fcols{grid-template-columns:1fr 1fr;gap:32px 20px}.fcols>div{grid-column:1/-1}}
 @media(max-width:600px){.big-count{grid-template-columns:auto 1fr;align-items:center;gap:14px}.big-count .n{font-size:56px}.low{padding-top:16px}}
 @media(max-width:360px){.logo{font-size:24px}.bar{gap:10px}.bar nav{gap:14px}.bar a.lnk{font-size:14px}}
 </style>
@@ -147,7 +155,14 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 24px}
     <div class="card"><h3>Read the story</h3><p>How our first commission, Daraz, began.</p><a class="btn line" href="https://simeenkaleem.substack.com/p/what-can-we-commoners-do-for-the" target="_blank" rel="noopener">Read about Daraz</a></div>
   </div>
 </main>
-<footer class="pad"><span>Deviate Society, by H3i Technologies Private Limited</span><nav aria-label="Footer"><a href="./">Home</a><a href="https://simeenkaleem.substack.com/p/what-can-we-commoners-do-for-the" target="_blank" rel="noopener">Daraz</a><a href="./account.html">Patron login</a></nav></footer>
+<footer>
+  <div class="fcols">
+    <div><a class="logo" href="./">Deviate Society</a><p class="ftag">Art commissioned by commoners.</p></div>
+    <nav aria-labelledby="fExplore"><p id="fExplore">Explore</p><a href="./">Home</a><a href="https://simeenkaleem.substack.com/p/what-can-we-commoners-do-for-the" target="_blank" rel="noopener">Daraz</a><a href="./waitlist.html">Join the waitlist</a><a id="fAcc" href="./account.html">Patron login</a></nav>
+    <nav aria-labelledby="fHello"><p id="fHello">Say hello</p><a href="mailto:simeenkaleem@gmail.com">Email Simeen</a><a href="https://simeenkaleem.substack.com/" target="_blank" rel="noopener">Simeen's Substack</a><a href="https://www.instagram.com/simeenkaleem/" target="_blank" rel="noopener">Simeen's Instagram</a></nav>
+  </div>
+  <p class="flegal">© 2026 H3i Technologies Private Limited</p>
+</footer>
 
 <script>
 const SB_URL = 'https://akekeyjspwqulnjrsopk.supabase.co';
@@ -166,7 +181,7 @@ function showCount() {
 }
 showCount();
 document.getElementById('share').href = 'https://wa.me/?text=' + encodeURIComponent('At Deviate Society, ordinary people come together to commission art. Join the waitlist for the next one: ' + location.origin + location.pathname);
-try { if (localStorage.getItem('sb-akekeyjspwqulnjrsopk-auth-token') && localStorage.getItem('ds-name')) document.getElementById('acct').textContent = 'My account'; } catch (e) {}
+try { if (localStorage.getItem('sb-akekeyjspwqulnjrsopk-auth-token') && localStorage.getItem('ds-name')) document.getElementById('acct').textContent = document.getElementById('fAcc').textContent = 'My account'; } catch (e) {}
 
 const f = document.getElementById('wlF'), m = document.getElementById('wlM');
 // The WhatsApp number is optional once supabase/05_phone_optional.sql has been run. Until then the

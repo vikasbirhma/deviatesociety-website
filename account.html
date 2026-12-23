@@ -85,8 +85,16 @@ h2{font:400 clamp(28px,3vw,40px)/1.1 "Instrument Serif",Georgia,serif;margin:cla
 .pay dl{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 28px;margin:10px 0 0;padding-top:10px;border-top:1.5px dashed var(--rule);font-size:14px}
 .pay dt{color:var(--mute);display:inline}.pay dd{display:inline;margin:0 0 0 6px;word-break:break-all}
 .help{margin:24px 0 0;color:var(--mute);max-width:40em}.help b{color:var(--ink);font-weight:600}.help a{color:var(--ink);text-underline-offset:4px;overflow-wrap:anywhere}
-footer{font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;padding-block:24px 28px;border-top:1.5px dashed var(--rule)}
-footer nav{display:flex;flex-wrap:wrap;gap:8px 24px}
+footer{background:var(--top);font-size:16px;color:var(--ink);padding:clamp(40px,5vw,60px) max(6vw,20px) 26px}
+.fcols{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:32px 48px}
+.fcols .logo{display:inline-block;font-size:clamp(34px,3.2vw,40px);text-decoration:none;color:var(--ink)}
+.fcols p{margin:0}.fcols .ftag{margin-top:12px;font-size:17px;color:var(--mute)}
+.fcols nav{display:flex;flex-direction:column;align-items:flex-start}
+.fcols nav p{margin-bottom:6px;font-size:14px;color:var(--mute)}
+.fcols nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);text-decoration:none}
+.fcols nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.flegal{margin:clamp(28px,3.5vw,44px) 0 0;padding-top:18px;border-top:1.5px dashed var(--rule,light-dark(#e3c3bc,#4a2c38));font-size:14px;color:var(--mute)}
+@media(max-width:700px){.fcols{grid-template-columns:1fr 1fr;gap:32px 20px}.fcols>div{grid-column:1/-1}}
 .um{position:relative}
 .um summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font:500 clamp(16px,1.3vw,18px) Inter,sans-serif;color:var(--ink)}
 .um summary::-webkit-details-marker{display:none}
@@ -206,7 +214,14 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 24px}
     <a class="btn line" href="./">Back to home</a>
   </div>
 </dialog>
-<footer class="pad"><span>Deviate Society, by H3i Technologies Private Limited</span><nav aria-label="Footer"><a href="./">Home</a><a href="https://simeenkaleem.substack.com/p/what-can-we-commoners-do-for-the" target="_blank" rel="noopener">Daraz</a><a href="./waitlist.html">Join the waitlist</a></nav></footer>
+<footer>
+  <div class="fcols">
+    <div><a class="logo" href="./">Deviate Society</a><p class="ftag">Art commissioned by commoners.</p></div>
+    <nav aria-labelledby="fExplore"><p id="fExplore">Explore</p><a href="./">Home</a><a href="https://simeenkaleem.substack.com/p/what-can-we-commoners-do-for-the" target="_blank" rel="noopener">Daraz</a><a href="./waitlist.html">Join the waitlist</a><a id="fAcc" href="./account.html">Patron login</a></nav>
+    <nav aria-labelledby="fHello"><p id="fHello">Say hello</p><a href="mailto:simeenkaleem@gmail.com">Email Simeen</a><a href="https://simeenkaleem.substack.com/" target="_blank" rel="noopener">Simeen's Substack</a><a href="https://www.instagram.com/simeenkaleem/" target="_blank" rel="noopener">Simeen's Instagram</a></nav>
+  </div>
+  <p class="flegal">© 2026 H3i Technologies Private Limited</p>
+</footer>
 
 <script type="module">
 // ---- Settings: paste from Supabase > Project Settings > API ----
@@ -219,7 +234,7 @@ const $ = id => document.getElementById(id);
 const inr = n => '₹' + Number(n).toLocaleString('en-IN', {maximumFractionDigits: 2});
 const when = d => new Date(d).toLocaleString('en-IN', {timeZone:'Asia/Kolkata', day:'numeric', month:'short', year:'numeric', hour:'numeric', minute:'2-digit'});
 const show = id => { for (const s of ['s-email','s-code','s-me','s-none']) $(s).hidden = s !== id;
-  const inside = id === 's-me'; $('gate').hidden = $('gate-seam').hidden = inside; $('um').hidden = !inside; $('home').hidden = inside; $('um').open = false; };
+  const inside = id === 's-me'; $('gate').hidden = $('gate-seam').hidden = inside; $('um').hidden = !inside; $('fAcc').textContent = inside ? 'My account' : 'Patron login'; $('home').hidden = inside; $('um').open = false; };
 const say = (el, text, err) => { $(el).textContent = text; $(el).classList.toggle('err', !!err); };
 const busy = (form, on) => form.querySelector('button').disabled = on;
 
