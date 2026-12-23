@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Thinking aloud · Deviate Society</title>
-<meta name="description" content="Deviate Society is being built in public. Simeen will write here about what is still undecided, and patrons will help work it out.">
+<meta name="description" content="Deviate Society is being built in public. Simeen or any patron can start a conversation, and everyone is welcome to read.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="./thinking.css">
@@ -30,13 +30,19 @@
     <a id="acct" href="./account.html"><span class="wide">Patron login</span><span class="slim">Login</span></a>
     <details class="um" id="um" hidden><summary><span class="av0" id="umI"></span><span id="umN"></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6l4 4 4-4"/></svg></summary><ul><li><a href="./account.html">My account</a></li><li><a href="./account.html#logout">Log out</a></li></ul></details></nav>
   </div>
-  <h1><span class="sr">Thinking aloud</span><span aria-hidden="true">Thinking <span class="x">alone<svg viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M1 10C18 5 37 12 55 8S84 5 99 8C80 9 40 11 8 16C38 13 70 15 96 14"/></svg></span> <em>aloud</em></span></h1>
-  <p class="lede" id="lede">Deviate Society is being built in public. Simeen will write here about what is still undecided, and patrons will help work it out.</p>
+  <h1><span class="sr">Thinking aloud. Open conversations. Built by patrons.</span><span aria-hidden="true">
+    <span class="ln">Thinking <span class="x">alone<svg viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M1 10C18 5 37 12 55 8S84 5 99 8C80 9 40 11 8 16C38 13 70 15 96 14"/></svg></span> <em>aloud</em></span>
+    <span class="ln"><span class="x">closed 1:1<svg viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M2 14C20 7 33 13 52 8S80 10 98 4M3 10C34 17 68 10 99 14"/></svg></span> <em>open</em> conversations</span>
+    <span class="ln">built by <span class="x">Simeen<svg viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M1 8C22 13 41 6 66 11S90 11 99 6"/></svg></span> <em>patrons</em></span>
+    <svg class="rule" viewBox="0 0 100 8" preserveAspectRatio="none"><path d="M1 5C16 2 30 6 47 4S80 2 99 4"/></svg>
+  </span></h1>
+  <p class="lede">Deviate Society is being built in public. Simeen or any patron can start a conversation, and everyone is welcome to read.</p>
 </section>
 <div class="seam" aria-hidden="true"><svg><rect width="100%" height="100%" fill="url(#kantha)"/></svg></div>
 
 <main class="low pad">
   <div class="drafts" id="drafts" hidden><h2>Your drafts</h2><ul class="list" id="draftList"></ul></div>
+  <div class="tabs" id="tabs" role="group" aria-label="Whose thoughts to show"><button type="button" aria-pressed="true" data-who="all">Everyone</button><button type="button" aria-pressed="false" data-who="simeen">Simeen</button><button type="button" aria-pressed="false" data-who="patrons">Patrons</button></div>
   <!-- Placeholder rows, replaced by the real list as soon as the first thought is live. -->
   <ul class="list" id="list">
     <li><div class="row"><span>00 Dec</span><b>Why am I telling you all this?</b><span class="n">0 comments</span></div></li>
@@ -44,9 +50,10 @@
     <li><div class="row"><span>00 Dec</span><b>How do we make patrons feel like patrons?</b><span class="n">0 comments</span></div></li>
     <li><div class="row"><span>00 Dec</span><b>Daraz, as it is being made</b><span class="n">0 comments</span></div></li>
   </ul>
+  <p class="none" id="none" role="status"></p>
   <button class="lk more" id="older" hidden>Show older thoughts</button>
   <div class="foot">
-    <p id="rules">Anyone will be able to read. Patrons will be able to reply, and start conversations of their own.</p>
+    <p id="rules">Only patrons can comment or start a conversation. Join the waitlist to become one when the next commission opens.</p>
     <a class="btn" id="act" href="./waitlist.html">Join the waitlist</a>
   </div>
 </main>
@@ -66,31 +73,42 @@ document.addEventListener('click',e=>{if(!u.contains(e.target))u.open=false})}}c
 <script type="module">
 import { sb, getMe, el, day, plural } from './thinking.js';
 const $ = id => document.getElementById(id), PAGE = 20;
-let shown = 0;
 const short = (s, n = 140) => { s = s.replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n).replace(/\s+\S*$/, '') + '…' : s; };
 function row(t) {
-  const note = [t.pinned && 'Pinned', !t.by_admin && `From ${t.author}, a patron`, t.minutes > 2 && `${t.minutes} min read`].filter(Boolean).join(' · ');
+  const note = [t.author, t.pinned && 'Pinned', t.minutes > 2 && `${t.minutes} min read`].filter(Boolean).join(' · ');
   return el('li', {}, el('a', { className: 'row', href: `./thought.html?id=${t.id}` },
     el('span', {}, day(t.published_at)), el('b', {}, t.title || short(t.excerpt), note && el('small', {}, note)),
     el('span', { className: 'n' }, plural(t.comments, 'comment'))));
 }
-async function more() {
-  $('older').disabled = true;
-  const { data, error } = await sb.rpc('list_thoughts', { p_limit: PAGE + 1, p_offset: shown });
-  $('older').disabled = false;
-  if (error || (!shown && !data.length)) return; // keep the placeholder rows
-  if (!shown) {
-    $('list').replaceChildren();
-    $('lede').textContent = 'Deviate Society is being built in public. Simeen writes down what is still undecided, and patrons help work it out.';
-    $('rules').textContent = 'Anyone can read. Patrons can comment, and start conversations of their own.';
+const all = [], placeholders = [...$('list').children]; // placeholder rows stay until the first real thought
+let who = 'all', limit = PAGE, done = false, failed = false;
+const mine = t => who === 'all' || t.by_admin === (who === 'simeen');
+async function show() {
+  const asked = who; $('older').disabled = true;
+  // Fetch until there is one more than fits, so we know whether to offer older ones.
+  while (!done && !failed && all.filter(mine).length <= limit) {
+    const { data, error } = await sb.rpc('list_thoughts', { p_limit: 100, p_offset: all.length });
+    if (error) { failed = true; break; }
+    all.push(...data); done = data.length < 100;
   }
-  $('list').append(...data.slice(0, PAGE).map(row));
-  shown += Math.min(data.length, PAGE); $('older').hidden = data.length <= PAGE;
+  $('older').disabled = false;
+  if (asked !== who) return;
+  const found = all.filter(mine);
+  $('list').replaceChildren(...(all.length ? found.slice(0, limit).map(row) : who === 'patrons' ? [] : placeholders));
+  $('list').hidden = !$('list').children.length;
+  $('none').textContent = !$('list').hidden ? '' : who === 'patrons' ? 'No patron has started a conversation yet.' : 'Simeen has not posted a thought yet.';
+  $('older').hidden = found.length <= limit;
 }
-$('older').addEventListener('click', more);
-more();
+$('older').addEventListener('click', () => { limit += PAGE; show(); });
+$('tabs').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  who = b.dataset.who; limit = PAGE;
+  for (const x of $('tabs').children) x.setAttribute('aria-pressed', x === b);
+  show();
+});
+show();
 const me = await getMe();
-if (me.role) { $('act').href = './write.html'; $('act').textContent = me.role === 'admin' ? 'Write a thought' : 'Start a conversation'; }
+if (me.role) { $('act').href = './write.html'; $('rules').textContent = 'Start a conversation of your own, or open one above to comment.'; $('act').textContent = me.role === 'admin' ? 'Write a thought' : 'Start a conversation'; }
 if (me.role === 'admin') {
   const { data } = await sb.rpc('my_drafts');
   if (data?.length) {
