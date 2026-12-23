@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Opportunities · Deviate Society</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="./thinking.css">
+<link rel="stylesheet" href="./patrons.css">
+</head>
+<body>
+<script src="./patron-shell.js" data-tab="Opportunities"></script>
+<p class="pad" id="wait" role="status" style="margin:0">Loading…</p>
+<main id="page" hidden>
+  <section class="up pad">
+    <h1>Patronage beyond <em>money</em></h1>
+    <p class="sub">Deviate Society is built by its patrons. If you have a skill or some time to share, here is where it would help.</p>
+    <div class="zine">
+      <div>
+        <h2>Content committee</h2>
+        <p>We're making a zine in the style of The New Yorker. It will be sent to every patron along with their piece.</p>
+        <p>You could write, edit, illustrate, photograph or lay out the pages.</p>
+        <div class="offer" data-topic="content" data-name="the Content committee" data-ask="I'd like to join"></div>
+      </div>
+      <svg class="cover" viewBox="0 0 270 360" aria-hidden="true"><rect width="270" height="360" rx="3" fill="#fffaf6"/><rect width="26" height="360" fill="#c2213f"/><path d="M13 8V360" stroke="#fffaf6" stroke-width="2" stroke-linecap="round" stroke-dasharray="8 6"/><text x="148" y="62" text-anchor="middle" font-family="Instrument Serif,Georgia,serif" font-size="37" fill="#16131a">Deviate Society</text><path d="M44 82H252" stroke="#16131a"/><text x="148" y="106" text-anchor="middle" font-family="Instrument Serif,Georgia,serif" font-style="italic" font-size="19" fill="#5f5866">by its patrons</text><svg x="44" y="0" width="208" height="360" viewBox="0 0 208 360"><g fill="none" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="8 6"><path d="M-8 150q15 7 30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0" stroke="#c2213f" stroke-dashoffset="0"/><path d="M-8 167q15 -7 30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0" stroke="#26357a" stroke-dashoffset="4"/><path d="M-8 184q15 7 30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0" stroke="#d9961a" stroke-dashoffset="8"/><path d="M-8 201q15 -7 30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0" stroke="#26357a" stroke-dashoffset="12"/><path d="M-8 218q15 7 30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0" stroke="#c2213f" stroke-dashoffset="16"/><path d="M-8 235q15 -7 30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0" stroke="#26357a" stroke-dashoffset="20"/><path d="M-8 252q15 7 30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0" stroke="#d9961a" stroke-dashoffset="24"/><path d="M-8 269q15 -7 30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0" stroke="#26357a" stroke-dashoffset="28"/><path d="M-8 286q15 7 30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0" stroke="#c2213f" stroke-dashoffset="32"/><path d="M-8 303q15 -7 30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0" stroke="#26357a" stroke-dashoffset="36"/><path d="M-8 320q15 7 30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0" stroke="#d9961a" stroke-dashoffset="40"/><path d="M-8 337q15 -7 30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0" stroke="#26357a" stroke-dashoffset="44"/></g></svg></svg>
+    </div>
+  </section>
+  <div class="seam" aria-hidden="true"><svg><rect width="100%" height="100%" fill="url(#kantha)"/></svg></div>
+  <section class="under pad">
+    <h2>More ways to take part</h2>
+    <ul class="ways" id="ways"></ul>
+  </section>
+</main>
+<script src="./patron-shell.js" data-end></script>
+<script type="module">
+import { sb, el, day, plural, problem } from './thinking.js';
+import { enter, ready, fail } from './patrons.js';
+// Short name (kept with each offer in the database), title and text. Never change a short name once patrons have used it.
+const WAYS = [
+  ['photography', 'Photography', 'Photograph the artists at work and the Daraz pieces as they are made.'],
+  ['videography', 'Videography', 'Film the making of Daraz, from the first sketch to the finished piece.'],
+  ['location-scouting', 'Location scouting', 'Find places for shoots, showings and get-togethers in your city.'],
+  ['artisan-scouting', 'Artisan scouting', 'Introduce us to artists and artisans whose work deserves a commission.'],
+  ['workshops', 'Workshops', 'Teach something you know, or help run a workshop with the artists.'],
+  ['digital-media', 'Digital media', 'Help with design or social media, from wherever you are.'],
+  ['other', 'Something else', "Tell us what you do well, even if it isn't listed here."],
+];
+const me = await enter(), admin = me.role === 'admin';
+document.getElementById('ways').append(...WAYS.map(([topic, name, text]) => {
+  const box = el('div', { className: 'offer' });
+  Object.assign(box.dataset, { topic, name: topic === 'other' ? 'something else' : name.toLowerCase(), ask: topic === 'other' ? 'Tell us' : 'I can help' });
+  return el('li', {}, el('h3', {}, name), el('p', {}, text), box);
+}));
+
+// One box per opportunity: a button, then a short form, then what you offered.
+function show(box, note, offered) {
+  const { topic, name, ask } = box.dataset, msg = el('p', { className: 'msg', role: 'alert' });
+  const start = () => {
+    const other = topic === 'other', text = el('textarea', { maxLength: 2000, value: note || '', required: other });
+    const send = el('button', { className: 'btn' }, offered ? 'Save' : 'Send to Simeen');
+    const form = el('form', { noValidate: true }, el('label', {}, other ? 'What could you bring?' : 'What would you like to do? (optional)', text), msg,
+      el('div', { className: 'acts' }, send, el('button', { className: 'lk q', type: 'button', onclick: () => { show(box, note, offered); box.querySelector('button').focus(); } }, 'Cancel')),
+      el('p', { className: 'meta', style: 'margin:0' }, "Other patrons won't see this. Simeen will write to you by email or WhatsApp."));
+    form.addEventListener('submit', async e => {
+      e.preventDefault(); msg.textContent = '';
+      if (other && !text.value.trim()) { msg.textContent = 'Please say what you could bring.'; return text.focus(); }
+      send.disabled = true;
+      const { error } = await sb.rpc('show_interest', { p_topic: topic, p_note: text.value });
+      if (error) { msg.textContent = problem(error); send.disabled = false; return; }
+      show(box, text.value.trim(), true); box.querySelector('.said').focus();
+    });
+    box.replaceChildren(form); text.focus();
+  };
+  if (!offered) return box.replaceChildren(el('button', { className: topic === 'content' ? 'btn' : 'lk', type: 'button', ariaLabel: `${ask}: ${name}`, onclick: start }, ask));
+  box.replaceChildren(el('p', { className: 'said', tabIndex: -1 }, el('b', {}, 'Thank you.'), ' Simeen can see you\'re interested.'), note && el('p', { className: 'own' }, note) || '', msg,
+    el('div', { className: 'acts' }, el('button', { className: 'lk', type: 'button', ariaLabel: `Change your note: ${name}`, onclick: start }, note ? 'Change your note' : 'Add a note'),
+      el('button', { className: 'lk q', type: 'button', ariaLabel: `Take it back: ${name}`, onclick: async e => {
+        e.target.disabled = true; msg.textContent = '';
+        const { error } = await sb.rpc('withdraw_interest', { p_topic: topic });
+        if (error) { msg.textContent = problem(error); e.target.disabled = false; return; }
+        show(box, '', false); box.querySelector('button').focus();
+      } }, 'Take it back')));
+}
+// Admins see who offered, instead of the button.
+function people(box, rows) {
+  if (!rows.length) return box.replaceChildren(el('p', { className: 'meta', style: 'margin:0' }, 'Nobody has offered yet.'));
+  box.replaceChildren(el('details', {}, el('summary', { className: 'lk' }, `${plural(rows.length, 'patron')} interested`),
+    el('ul', { className: 'who-all' }, rows.map(r => el('li', {}, el('p', {}, el('b', {}, r.name), ` · ${day(r.created_at)}`), r.note && el('p', {}, r.note),
+      el('a', { href: 'mailto:' + r.email }, r.email), r.phone && el('a', { href: 'tel:' + r.phone.replace(/[^+\d]/g, '') }, r.phone))))));
+}
+const { data, error } = await sb.rpc(admin ? 'list_interests' : 'my_interests');
+if (error) fail();
+else {
+  for (const box of document.querySelectorAll('.offer')) {
+    const rows = data.filter(r => r.topic === box.dataset.topic);
+    if (admin) people(box, rows); else show(box, rows[0]?.note, !!rows.length);
+  }
+  ready();
+}
+</script>
+</body>
+</html>

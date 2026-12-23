@@ -186,7 +186,7 @@ if (!SUPABASE_URL || !SUPABASE_ANON) { say('m-email', 'Login is not set up yet.'
 const sb = createClient(SUPABASE_URL, SUPABASE_ANON);
 let email = '';
 // After logging in, go to the page the person came from, or to the patrons' home. Only our own pages are allowed.
-const next = (new URLSearchParams(location.search).get('next') || '').match(/^((thinking-aloud|thought|write)\.html(\?id=\d+)?|(patron-home|patrons|introduce|credits)\.html)$/)?.[0] || 'patron-home.html';
+const next = (new URLSearchParams(location.search).get('next') || '').match(/^((thinking-aloud|thought|write)\.html(\?id=\d+)?|(patron-home|patrons|introduce|opportunities|credits)\.html)$/)?.[0] || 'patron-home.html';
 
 // Sends the email, or returns a message to show. Supabase allows one email a minute per address.
 async function sendCode() {
