@@ -17,7 +17,7 @@ h2{margin:0;font:400 clamp(30px,3vw,38px)/1.12 var(--s)}
 .notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:36px 56px}
 .notes p{margin:10px 0 0}
 /* introductions */
-.people{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+.people{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
 .card{background:var(--card);border-radius:20px;padding:clamp(22px,2.4vw,30px)}
 .who{display:flex;gap:14px;align-items:center}
 .who h2{font:600 17px/1.4 var(--f)}.who p{margin:0;font-size:15px;color:var(--mute);overflow-wrap:anywhere}
@@ -27,7 +27,11 @@ h2{margin:0;font:400 clamp(30px,3vw,38px)/1.12 var(--s)}
 .why.cut{display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden}
 .card .acts{gap:0 20px}
 .next{border:1.5px dashed var(--k1);border-radius:20px;padding:clamp(22px,2.4vw,30px)}.next p{margin:10px 0 18px}
-@media(max-width:760px){.people{grid-template-columns:minmax(0,1fr)}}
+/* on wider screens: the person on the left, their words on the right */
+@media(min-width:861px){
+  .card{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,8fr);gap:0 clamp(32px,4vw,64px)}
+  .card .who{grid-row:span 2;align-self:start;align-items:flex-start}.card .why{margin-top:0}.card .acts{grid-column:2}
+}
 /* the introduction form */
 .write .sub{margin-top:-8px}
 .pic{display:flex;gap:16px;align-items:center}.pic .face{width:72px;height:72px;font-size:26px}

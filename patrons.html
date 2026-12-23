@@ -27,7 +27,7 @@
 </main>
 <script src="./patron-shell.js" data-end></script>
 <script type="module">
-import { sb, el, problem } from './thinking.js';
+import { sb, el, day, problem } from './thinking.js';
 import { enter, ready, fail, face, photoLinks } from './patrons.js';
 const $ = id => document.getElementById(id), PAGE = 20;
 const me = await enter();
@@ -39,7 +39,8 @@ function card(p, url) {
   acts.append(more);
   if (p.mine) acts.append(el('a', { className: 'lk', href: './introduce.html' }, 'Edit'));
   else if (me.role === 'admin') acts.append(el('button', { className: 'lk q', type: 'button', onclick: () => remove(p, li) }, 'Remove'));
-  const li = el('li', { className: 'card' }, el('div', { className: 'who' }, face(p.name, url, p.by_admin), el('div', {}, el('h2', {}, p.name), el('p', {}, `${p.city} · ${p.work}`))), why, acts);
+  const li = el('li', { className: 'card' }, el('div', { className: 'who' }, face(p.name, url, p.by_admin), el('div', {}, el('h2', {}, p.name), el('p', {}, `${p.city} · ${p.work}`),
+    p.created_at && el('p', {}, el('time', { dateTime: p.created_at }, day(p.created_at))))), why, acts);
   return li;
 }
 async function remove(p, li) {
