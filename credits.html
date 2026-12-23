@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your credit · Deviate Society</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="./thinking.css">
+<link rel="stylesheet" href="./patrons.css">
+</head>
+<body>
+<script src="./patron-shell.js" data-tab="Credits"></script>
+<p class="pad" id="wait" role="status" style="margin:0">Loading…</p>
+<main id="page" hidden>
+  <section class="up pad">
+    <h1>Your <em>credit</em></h1>
+    <div class="two">
+      <div class="credit"><p class="amt" id="total"></p><p class="in" id="spots"></p><p class="use" id="use"></p></div>
+      <div class="then"><h2>What happens next</h2>
+        <p>The artists are deciding what to make. When the designs are ready, you'll see them first, at a live show with the artists.</p>
+        <p><b>We'll reach out to you by email and WhatsApp once the samples are ready.</b></p></div>
+    </div>
+  </section>
+  <div class="seam" aria-hidden="true"><svg><rect width="100%" height="100%" fill="url(#kantha)"/></svg></div>
+  <section class="under pad">
+    <h2>Your payments</h2>
+    <ul class="pay" id="pays"></ul>
+    <p class="help"><b>Something not right?</b> Write to Simeen on <a href="https://wa.me/919899272513" target="_blank" rel="noopener">WhatsApp</a> or at <a href="mailto:simeenkaleem@gmail.com">simeenkaleem@gmail.com</a> and we'll fix it.</p>
+  </section>
+</main>
+<script src="./patron-shell.js" data-end></script>
+<script type="module">
+import { sb, el } from './thinking.js';
+import { enter, ready, fail, rupees } from './patrons.js';
+const $ = id => document.getElementById(id);
+const when = d => new Date(d).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' });
+await enter();
+// Row-level security returns only this patron's own payments.
+const { data: pays, error } = await sb.from('commission_payments').select('commission_name,payment_id,amount_inr,payment_date,payer_name,payer_phone').order('payment_date');
+if (error) fail();
+else {
+  $('total').textContent = rupees(pays.reduce((s, p) => s + Number(p.amount_inr), 0));
+  const spots = {}; for (const p of pays) spots[p.commission_name] = (spots[p.commission_name] || 0) + 1;
+  $('spots').replaceChildren(...Object.entries(spots).flatMap(([c, n], i) => [i ? ' · ' : '', el('b', {}, `${n} ${n === 1 ? 'spot' : 'spots'}`), ` in ${c}`]));
+  $('use').textContent = !pays.length ? 'There is no payment under your email yet.' : pays.length > 1
+    ? 'This is yours to spend on your Daraz pieces when pre-orders open. If they cost more, you pay only the difference. If they cost less, the balance stays here.'
+    : 'This is yours to spend on your Daraz piece when pre-orders open. If it costs more, you pay only the difference. If it costs less, the balance stays here.';
+  $('pays').replaceChildren(...pays.map(p => el('li', {}, el('span', { className: 't' }, `${p.commission_name} commission`), el('span', { className: 'a' }, rupees(p.amount_inr)), el('span', { className: 'd' }, when(p.payment_date)),
+    el('dl', {}, [['Name', p.payer_name], ['Phone', p.payer_phone], ['Payment ID', p.payment_id]].filter(x => x[1]).map(([k, v]) => el('div', {}, el('dt', {}, k), el('dd', {}, v)))))));
+  ready();
+}
+</script>
+</body>
+</html>
