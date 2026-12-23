@@ -42,6 +42,7 @@
       <label id="add">Add a photo, if you have one<input type="file" id="file" accept="image/*"></label>
     </div>
     <p id="name" class="meta"></p>
+    <label class="tick" id="mailBox" hidden><input type="checkbox" id="mail" checked><span><span id="mailWho"></span><small id="mailNote"></small></span></label>
     <p class="msg" id="m" role="alert"></p>
     <div class="acts"><button class="btn" id="post">Post</button><button type="button" class="lk" id="draft" hidden>Save as draft</button><a class="lk q" href="./thinking-aloud.html" id="cancel">Cancel</a><span class="meta" id="saved" role="status" style="margin:0"></span></div>
   </form></div>
@@ -100,7 +101,9 @@ async function save(publish) {
   if (publish && !$('body').value.trim()) { $('m').textContent = 'Please write something first.'; return $('body').focus(); }
   $('post').disabled = $('draft').disabled = true; $('m').textContent = ''; $('saved').textContent = '';
   try {
-    const { data, error } = await sb.rpc('save_thought', { p_id: id, p_title: $('title').value, p_body: $('body').value, p_photo_path: photo, p_photo_alt: $('alt').value, p_publish: publish });
+    const words = { p_id: id, p_title: $('title').value, p_body: $('body').value, p_photo_path: photo, p_photo_alt: $('alt').value };
+    const { data, error } = publish && !$('mailBox').hidden && $('mail').checked
+      ? await sb.rpc('publish_and_email', words) : await sb.rpc('save_thought', { ...words, p_publish: publish });
     if (error) throw error;
     forget(key());
     if (publish) return void (location.href = `./thought.html?id=${data}`);
@@ -125,6 +128,15 @@ async function start() {
   $('post').textContent = live ? 'Save changes' : 'Post';
   $('photoBox').hidden = !admin; $('draft').hidden = !admin || live; if (live) $('cancel').href = `./thought.html?id=${id}`;
   $('name').textContent = `Everyone will see this as from ${me.name}.`;
+  if (admin && !live) { // hidden until emails are set up in the database
+    const { data: info } = await sb.rpc('email_info');
+    if (info?.people) {
+      const n = info.people;
+      $('mailWho').textContent = `Email this to ${n} ${info.test ? 'tester' : 'patron'}${n === 1 ? '' : 's'}`;
+      $('mailNote').textContent = (info.test ? 'This is test mode, so other patrons won\'t get it. ' : '') + 'It goes out within about 5 minutes. Removing the thought before then stops it.';
+      $('mailBox').hidden = false;
+    }
+  }
   showPhoto(); $('wait').hidden = true; $('f').hidden = false;
   $('f').addEventListener('input', keep);
 }
