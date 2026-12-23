@@ -63,8 +63,16 @@ input.code{letter-spacing:.3em;font-variant-numeric:tabular-nums}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;min-height:0;opacity:0}
 @media(max-width:600px){.pop{width:100%;max-width:100%;margin:auto 0 0;border-radius:24px 24px 0 0;padding:28px 24px}}
 /* credit */
-.credit{background:var(--card);border-radius:24px;padding:clamp(24px,4vw,40px);outline:1.5px dashed light-dark(rgba(194,33,63,.45),rgba(255,107,129,.45));outline-offset:-10px;box-shadow:0 1px 2px rgba(40,10,20,.06),0 12px 32px rgba(40,10,20,.08);max-width:760px}
-.credit .lbl{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0}
+#s-me{padding:0;display:flex;flex-direction:column}
+.me-top{background:var(--top);padding-block:clamp(20px,4vh,40px) clamp(40px,7vh,72px)}
+.me-low{flex:1;padding-block:clamp(32px,5vh,52px) clamp(40px,7vh,80px)}
+.two{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,5vw,72px);align-items:center;margin-top:clamp(28px,4vw,40px)}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+.next h2,.me-low h2{margin:0 0 16px}
+.next p{margin:0 0 14px;font-size:clamp(16px,1.3vw,18px);color:var(--mute);max-width:32em}.next p:last-child{margin:0}.next b{color:var(--ink);font-weight:500}
+.credit{background:var(--low);border-radius:24px;padding:clamp(26px,4vw,40px);outline:1.5px dashed light-dark(rgba(194,33,63,.45),rgba(255,107,129,.45));outline-offset:-10px}
+.credit .lbl{margin:0;color:var(--mute)}
+.credit .use{margin:16px 0 0;color:var(--mute)}
 .credit .amt{font:400 clamp(56px,9vw,112px)/1 "Instrument Serif",Georgia,serif;margin:8px 0 10px;font-variant-numeric:tabular-nums}
 .credit .sub{margin:0;color:var(--mute)}
 .credit .sub b{color:var(--ink);font-weight:600}
@@ -76,7 +84,7 @@ h2{font:400 clamp(28px,3vw,40px)/1.1 "Instrument Serif",Georgia,serif;margin:cla
 .pay .d{font-size:14px;color:var(--mute)}
 .pay dl{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 28px;margin:10px 0 0;padding-top:10px;border-top:1.5px dashed var(--rule);font-size:14px}
 .pay dt{color:var(--mute);display:inline}.pay dd{display:inline;margin:0 0 0 6px;word-break:break-all}
-.help{margin-top:32px;font-size:14px;color:var(--mute);max-width:40em}
+.help{margin:24px 0 0;color:var(--mute);max-width:40em}.help b{color:var(--ink);font-weight:600}.help a{color:var(--ink);text-underline-offset:4px;overflow-wrap:anywhere}
 footer{font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;padding-block:24px 28px;border-top:1.5px dashed var(--rule)}
 footer nav{display:flex;flex-wrap:wrap;gap:8px 24px}
 .um{position:relative}
@@ -107,9 +115,9 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 24px}
     <nav class="nav"><a class="lnk" id="home" href="./">Home</a><details class="um" id="um" hidden><summary><span class="av0" id="umI"></span><span id="umN"></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6l4 4 4-4"/></svg></summary><ul><li><a href="./">Home</a></li><li><button id="out" type="button">Log out</button></li></ul></details></nav>
   </div>
 </header>
-<div class="seam" aria-hidden="true"><svg><rect width="100%" height="100%" fill="url(#kantha)"/></svg></div>
+<div id="gate-seam"><div class="seam" aria-hidden="true"><svg><rect width="100%" height="100%" fill="url(#kantha)"/></svg></div></div>
 
-<main class="pad">
+<main class="pad" id="gate">
   <!-- Step 1: email -->
   <section id="s-email">
     <h1>Patron <em>login</em></h1>
@@ -137,20 +145,6 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 24px}
     <div class="stuck"><b>Can't log in?</b>If no email arrives after a few minutes, write to <a href="mailto:simeenkaleem@gmail.com">simeenkaleem@gmail.com</a> and we'll help.</div>
   </section>
 
-  <!-- Step 3: credit -->
-  <section id="s-me" hidden>
-    <h1 id="hello">Hello</h1>
-    <p class="lead">Here is your credit and every payment linked to <b id="meEmail"></b>.</p>
-    <div class="credit">
-      <p class="lbl">Your credit</p>
-      <p class="amt" id="total">₹0</p>
-      <p class="sub" id="spots"></p>
-    </div>
-    <h2>Payment history</h2>
-    <ul class="pay" id="pays"></ul>
-    <p class="help">Something looks wrong? Message Simeen on WhatsApp at +91-9899272513 or send her an email at simeenkaleem@gmail.com, and we'll fix it.</p>
-  </section>
-
   <!-- Not a patron -->
   <section id="s-none" hidden>
     <h1>We couldn't find <em>you</em></h1>
@@ -159,6 +153,33 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 24px}
     <div class="stuck" id="invite"><b>Not a patron yet?</b><a class="wl" href="./waitlist.html">Join the waitlist</a> to be first in line for our next commission.</div>
     <div class="stuck"><b>Still stuck?</b>If you are sure you paid, write to <a href="mailto:simeenkaleem@gmail.com">simeenkaleem@gmail.com</a> and we'll help.</div>
   </section>
+</main>
+
+<!-- Step 3: the patron's account -->
+<main id="s-me" hidden>
+  <div class="me-top pad">
+    <h1 id="hello">Hello</h1>
+    <p class="lead">Thank you for being one of the first patrons of Deviate Society. Daraz is being made because of people like you.</p>
+    <div class="two">
+      <div class="credit">
+        <p class="lbl">Your credit</p>
+        <p class="amt" id="total">₹0</p>
+        <p class="sub" id="spots"></p>
+        <p class="use" id="use"></p>
+      </div>
+      <div class="next">
+        <h2>What happens next</h2>
+        <p>The artists are deciding what to make. When the designs are ready, you'll see them first, at a live show with the artists.</p>
+        <p><b>We'll reach out to you by email and WhatsApp once the samples are ready.</b></p>
+      </div>
+    </div>
+  </div>
+  <div class="seam" aria-hidden="true"><svg><rect width="100%" height="100%" fill="url(#kantha)"/></svg></div>
+  <div class="me-low pad">
+    <h2>Your contributions</h2>
+    <ul class="pay" id="pays"></ul>
+    <p class="help"><b>Something not right?</b> Write to Simeen on <a href="https://wa.me/919899272513" target="_blank" rel="noopener">WhatsApp</a> or at <a href="mailto:simeenkaleem@gmail.com">simeenkaleem@gmail.com</a> and we'll fix it.</p>
+  </div>
 </main>
 
 <!-- Waitlist pop-up for non-patrons -->
@@ -198,7 +219,7 @@ const $ = id => document.getElementById(id);
 const inr = n => '₹' + Number(n).toLocaleString('en-IN', {maximumFractionDigits: 2});
 const when = d => new Date(d).toLocaleString('en-IN', {timeZone:'Asia/Kolkata', day:'numeric', month:'short', year:'numeric', hour:'numeric', minute:'2-digit'});
 const show = id => { for (const s of ['s-email','s-code','s-me','s-none']) $(s).hidden = s !== id;
-  const inside = id === 's-me'; $('um').hidden = !inside; $('home').hidden = inside; $('um').open = false; };
+  const inside = id === 's-me'; $('gate').hidden = $('gate-seam').hidden = inside; $('um').hidden = !inside; $('home').hidden = inside; $('um').open = false; };
 const say = (el, text, err) => { $(el).textContent = text; $(el).classList.toggle('err', !!err); };
 const busy = (form, on) => form.querySelector('button').disabled = on;
 
@@ -342,7 +363,6 @@ async function loadAccount() {
   $('hello').innerHTML = ''; $('hello').append('Hello, ', Object.assign(document.createElement('em'), {textContent: pat.full_name.split(' ')[0]}));
   const first = pat.full_name.trim().split(/\s+/)[0];
   localStorage.setItem('ds-name', first); $('umN').textContent = first; $('umI').textContent = first[0].toUpperCase();
-  $('meEmail').textContent = me;
   const total = pays.reduce((s, p) => s + Number(p.amount_inr), 0);
   $('total').textContent = inr(total);
   const byC = {}; for (const p of pays) byC[p.commission_name] = (byC[p.commission_name] || 0) + 1;
@@ -350,6 +370,9 @@ async function loadAccount() {
     const b = document.createElement('b'); b.textContent = `${n} ${n === 1 ? 'spot' : 'spots'}`;
     return [i ? ' · ' : '', b, ` in ${c}`];
   }));
+  $('use').textContent = pays.length > 1
+    ? 'This is yours to spend on your Daraz pieces when pre-orders open. If they cost more, you pay only the difference. If they cost less, the balance stays here.'
+    : 'This is yours to spend on your Daraz piece when pre-orders open. If it costs more, you pay only the difference. If it costs less, the balance stays here.';
 
   $('pays').replaceChildren(...pays.map(p => {
     const li = document.createElement('li');
