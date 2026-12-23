@@ -19,13 +19,13 @@ body{margin:0;color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflo
 .hero{display:grid;grid-template-rows:1fr auto auto;min-height:100vh;min-height:100svh}
 a{color:inherit}
 .pad{padding-inline:max(6vw,20px)}
-.top{background:var(--top);display:flex;flex-direction:column;justify-content:space-between;min-height:0;padding-block:28px clamp(28px,5vh,56px)}
+.top{background:var(--top);display:flex;flex-direction:column;justify-content:space-between;min-height:0;padding-block:28px clamp(22px,3.4vh,40px)}
 .bar{display:flex;justify-content:space-between;align-items:center;gap:16px}
 .logo{font:400 clamp(30px,3vw,40px)/1 "Instrument Serif",Georgia,serif;letter-spacing:.01em}
 .bar a{font-size:clamp(16px,1.3vw,18px);font-weight:500;text-decoration:none;color:var(--mute)}.bar a:hover{color:var(--ink)}
 /* Corrected headline: words struck out by hand, corrections in red italics. No animation.
    #pencil gives the strikes and the short line a pencil edge. */
-h1{margin:clamp(44px,8.4vh,120px) 0 clamp(4px,1.2vh,30px);text-align:center;font:400 clamp(28px,min(5vw,8.2vh),94px)/1.08 "Instrument Serif",Georgia,serif;letter-spacing:-.01em}
+h1{margin:clamp(36px,6vh,96px) 0 0;text-align:center;font:400 clamp(28px,min(5vw,8.2vh),94px)/1.08 "Instrument Serif",Georgia,serif;letter-spacing:-.01em}
 .ln{display:block}
 .ln em{color:var(--k1);font-style:italic}
 .x{position:relative;display:inline-block;white-space:nowrap;color:var(--mute);margin-inline:.05em}.x~em{margin-left:.05em}
@@ -34,8 +34,14 @@ h1{margin:clamp(44px,8.4vh,120px) 0 clamp(4px,1.2vh,30px);text-align:center;font
 .rule{display:block;width:4.6em;height:.3em;margin:.46em auto .36em;overflow:visible;filter:url(#pencil)}
 .rule path{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;vector-effect:non-scaling-stroke}
 .sub{font-size:.56em}.sub em{white-space:nowrap}
-.logo,.bar>a{white-space:nowrap}
-@media(max-width:600px){h1{font-size:8vw;margin-top:44px}.sub{font-size:.72em}.x path,.rule path{stroke-width:1.4}.hero .low{padding-top:18px}.hero .top{padding-block:20px 22px}.hero .row{gap:18px}}
+.logo,.menu a{white-space:nowrap}
+.menu{display:flex;align-items:center;gap:clamp(16px,2.4vw,32px)}.menu>a{display:inline-flex;align-items:center;min-height:44px}.menu>a[hidden]{display:none}
+.slim{display:none}
+.open{margin:clamp(18px,3vh,36px) 0 0;text-align:center;text-wrap:balance;font-size:clamp(16px,1.36vw,21px);line-height:1.5;color:var(--mute)}
+.open a{color:light-dark(#b01c38,#ff6b81);font-weight:500;text-underline-offset:4px}.open a:hover{color:var(--ink)}
+@media(max-width:600px){.wide{display:none}.slim{display:inline}.menu .um summary>span:not(.av0){display:none}.hero .top .open{margin-top:14px}}
+@media(max-width:374px){.bar{gap:10px}.bar .logo{font-size:23px}.menu{gap:12px}.bar .menu a{font-size:14px}}
+@media(max-width:600px){h1{font-size:8vw;margin-top:28px}.sub{font-size:.72em}.x path,.rule path{stroke-width:1.4}.hero .low{padding-top:18px}.hero .top{padding-block:14px 14px}.hero .row{gap:18px}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .seam{height:72px;position:relative;background:linear-gradient(var(--top) 50%,var(--low) 50%);overflow:hidden}
 .seam svg{position:absolute;top:0;left:0;height:72px;width:calc(100% + 240px);animation:stitch 40s linear infinite}
@@ -106,8 +112,9 @@ footer{background:var(--top);font-size:16px;color:var(--ink);padding:clamp(40px,
 <section class="top pad">
   <div class="bar">
     <span class="logo">Deviate Society</span>
-    <a id="acct" href="./account.html">Patron login</a>
-    <details class="um" id="um" hidden><summary><span class="av0" id="umI"></span><span id="umN"></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6l4 4 4-4"/></svg></summary><ul><li><a href="./account.html">My account</a></li><li><a href="./account.html#logout">Log out</a></li></ul></details>
+    <nav class="menu" aria-label="Main"><a href="./thinking-aloud.html">Thinking aloud</a>
+    <a id="acct" href="./account.html"><span class="wide">Patron login</span><span class="slim">Login</span></a>
+    <details class="um" id="um" hidden><summary><span class="av0" id="umI"></span><span id="umN"></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6l4 4 4-4"/></svg></summary><ul><li><a href="./account.html">My account</a></li><li><a href="./account.html#logout">Log out</a></li></ul></details></nav>
   </div>
   <h1><span class="sr">Wearable art designed by artists, commissioned by commoners. Our first commission is fully subscribed.</span><span aria-hidden="true">
     <span class="ln"><em>Wearable</em> art</span>
@@ -116,6 +123,7 @@ footer{background:var(--top);font-size:16px;color:var(--ink);padding:clamp(40px,
     <svg class="rule" viewBox="0 0 100 8" preserveAspectRatio="none"><path d="M1 5C16 2 30 6 47 4S80 2 99 4"/></svg>
     <span class="ln sub">Our first commission is <span class="x">open<svg viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M0 13C30 6 62 12 100 5M6 6C36 11 68 9 97 14"/></svg></span> <em>fully subscribed!</em></span>
   </span></h1>
+  <p class="open">We are building this in public. <a href="./thinking-aloud.html">Read what Simeen is thinking about</a></p>
 </section>
 
 <div class="seam" aria-hidden="true">
