@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Introduce yourself · Deviate Society</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="./thinking.css">
+<link rel="stylesheet" href="./patrons.css">
+</head>
+<body>
+<script src="./patron-shell.js" data-tab="Patrons"></script>
+<p class="pad" id="wait" role="status" style="margin:0">Loading…</p>
+<main id="page" class="page pad" hidden style="padding-top:clamp(28px,5vh,48px)"><div class="col">
+  <form class="write" id="f" novalidate>
+    <h1>Introduce <em>yourself</em></h1>
+    <p class="sub">Only patrons will see this. You can change or remove it any time.</p>
+    <label>Your city<input type="text" id="city" maxlength="80" autocomplete="address-level2" required></label>
+    <label>What do you do?<input type="text" id="work" maxlength="120" placeholder="I teach history" required></label>
+    <label>Why did you join Deviate Society?<textarea id="why" maxlength="5000" placeholder="A line or a page, as you like" required></textarea></label>
+    <div class="pic"><span id="face"></span><div><input type="file" id="file" accept="image/*"><label class="lk" for="file" id="add">Add a photo</label> <button class="lk q" type="button" id="drop" style="margin-left:16px" hidden>Take it out</button><p>Optional. Without one, we show your initial.</p></div></div>
+    <label class="ok"><input type="checkbox" id="ok"><span>Deviate Society may also show this on the public website. Leave it unticked to keep it among patrons.</span></label>
+    <p class="msg" id="m" role="alert"></p>
+    <div class="acts"><button class="btn" id="save">Share with patrons</button><a class="lk q" href="./patrons.html">Cancel</a><button class="lk q" type="button" id="remove" hidden>Remove my introduction</button></div>
+    <p class="meta" id="as" style="margin:0"></p>
+  </form>
+</div></main>
+<script src="./patron-shell.js" data-end></script>
+<script type="module">
+import { sb, problem } from './thinking.js';
+import { enter, ready, fail, face, photoLinks } from './patrons.js';
+const $ = id => document.getElementById(id);
+const me = await enter();
+let old = null, keepOld = false, fresh = null; // the saved introduction, whether its photo stays, and a newly chosen photo
+
+function showFace(url) {
+  $('face').replaceChildren(face(me.name, url, me.role === 'admin'));
+  $('add').textContent = url ? 'Change photo' : 'Add a photo'; $('drop').hidden = !url;
+}
+// Crops to a small square. Redrawing it also drops hidden details such as where it was taken.
+async function square(file) {
+  const img = await createImageBitmap(file), s = Math.min(img.width, img.height), c = document.createElement('canvas');
+  c.width = c.height = Math.min(480, s);
+  const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+  x.drawImage(img, (img.width - s) / 2, (img.height - s) / 2, s, s, 0, 0, c.width, c.height);
+  return new Promise((ok, no) => c.toBlob(b => b ? ok(b) : no(new Error('blob')), 'image/jpeg', .86));
+}
+$('file').addEventListener('change', async () => {
+  const file = $('file').files[0]; $('file').value = ''; if (!file) return;
+  $('m').textContent = '';
+  try { fresh = await square(file); keepOld = false; showFace(URL.createObjectURL(fresh)); }
+  catch { $('m').textContent = "This photo can't be opened here. Please try a JPG or PNG."; }
+});
+$('drop').addEventListener('click', () => { fresh = null; keepOld = false; showFace(); $('file').focus(); });
+
+const photos = sb.storage.from('patrons');
+$('f').addEventListener('submit', async e => {
+  e.preventDefault(); $('m').textContent = '';
+  for (const [id, text] of [['city', 'Please add your city.'], ['work', 'Please say what you do.'], ['why', 'Please say why you joined.']])
+    if (!$(id).value.trim()) { $('m').textContent = text; return $(id).focus(); }
+  $('save').disabled = true;
+  let path = keepOld ? old.photo_path : null, uploaded = null;
+  try {
+    if (fresh) {
+      path = uploaded = `${me.user}/${crypto.randomUUID()}.jpg`;
+      const { error } = await photos.upload(path, fresh, { contentType: 'image/jpeg' });
+      if (error) { uploaded = null; throw Object.assign(new Error("The photo didn't upload. Please try again, or leave it out."), { code: 'P0001' }); }
+    }
+    const { error } = await sb.rpc('save_introduction', { p_city: $('city').value, p_work: $('work').value, p_why: $('why').value, p_photo_path: path, p_public_ok: $('ok').checked });
+    if (error) throw error;
+    if (old?.photo_path && old.photo_path !== path) await photos.remove([old.photo_path]);
+    location.href = './patrons.html';
+  } catch (err) {
+    if (uploaded) photos.remove([uploaded]);
+    $('m').textContent = problem(err); $('save').disabled = false;
+  }
+});
+$('remove').addEventListener('click', async () => {
+  if (!confirm("Remove your introduction? This can't be undone.")) return;
+  const { error } = await sb.rpc('remove_introduction', { p_id: old.id });
+  if (error) return void ($('m').textContent = problem(error));
+  if (old.photo_path) await photos.remove([old.photo_path]);
+  location.href = './patrons.html';
+});
+
+const { data, error } = await sb.rpc('my_introduction');
+if (error) fail();
+else {
+  old = data;
+  if (old) {
+    $('city').value = old.city; $('work').value = old.work; $('why').value = old.why; $('ok').checked = old.public_ok;
+    keepOld = !!old.photo_path; $('save').textContent = 'Save changes'; $('remove').hidden = false;
+  }
+  showFace(old?.photo_path && (await photoLinks([old.photo_path]))[old.photo_path]);
+  $('as').textContent = `Patrons will see this as from ${me.name}.`;
+  ready();
+}
+</script>
+</body>
+</html>

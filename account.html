@@ -7,6 +7,10 @@
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap">
+<script>
+// Already logged in: go straight to the patrons' area.
+try{if(!location.hash&&!location.search&&localStorage.getItem('sb-akekeyjspwqulnjrsopk-auth-token')&&localStorage.getItem('ds-name'))location.replace('./patron-home.html')}catch(e){}
+</script>
 <style>
 :root{color-scheme:light dark;
 --top:light-dark(#ffffff,#121015);--low:light-dark(#f4d9d3,#2a1720);
@@ -62,29 +66,7 @@ input.code{letter-spacing:.3em;font-variant-numeric:tabular-nums}
 .ccw select{position:relative;display:block;opacity:0;cursor:pointer;width:100%;height:52px;font:16px Inter,sans-serif}.ccw:focus-within .ccv{border-color:var(--ink);outline:3px solid var(--accent);outline-offset:3px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;min-height:0;opacity:0}
 @media(max-width:600px){.pop{width:100%;max-width:100%;margin:auto 0 0;border-radius:24px 24px 0 0;padding:28px 24px}}
-/* credit */
-#s-me{padding:0;display:flex;flex-direction:column}
-.me-top{background:var(--top);padding-block:clamp(20px,4vh,40px) clamp(40px,7vh,72px)}
-.me-low{flex:1;padding-block:clamp(32px,5vh,52px) clamp(40px,7vh,80px)}
-.two{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,5vw,72px);align-items:center;margin-top:clamp(28px,4vw,40px)}
-@media(max-width:860px){.two{grid-template-columns:1fr}}
-.next h2,.me-low h2{margin:0 0 16px}
-.next p{margin:0 0 14px;font-size:clamp(16px,1.3vw,18px);color:var(--mute);max-width:32em}.next p:last-child{margin:0}.next b{color:var(--ink);font-weight:500}
-.credit{background:var(--low);border-radius:24px;padding:clamp(26px,4vw,40px);outline:1.5px dashed light-dark(rgba(194,33,63,.45),rgba(255,107,129,.45));outline-offset:-10px}
-.credit .lbl{margin:0;color:var(--mute)}
-.credit .use{margin:16px 0 0;color:var(--mute)}
-.credit .amt{font:400 clamp(56px,9vw,112px)/1 "Instrument Serif",Georgia,serif;margin:8px 0 10px;font-variant-numeric:tabular-nums}
-.credit .sub{margin:0;color:var(--mute)}
-.credit .sub b{color:var(--ink);font-weight:600}
 h2{font:400 clamp(28px,3vw,40px)/1.1 "Instrument Serif",Georgia,serif;margin:clamp(40px,7vh,64px) 0 16px}
-.pay{list-style:none;margin:0;padding:0;max-width:760px;display:grid;gap:12px}
-.pay li{background:var(--card);border-radius:18px;padding:18px 22px;display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:baseline}
-.pay .t{font-weight:600}
-.pay .a{font:400 26px/1 "Instrument Serif",Georgia,serif;font-variant-numeric:tabular-nums;grid-row:span 2;align-self:center}
-.pay .d{font-size:14px;color:var(--mute)}
-.pay dl{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 28px;margin:10px 0 0;padding-top:10px;border-top:1.5px dashed var(--rule);font-size:14px}
-.pay dt{color:var(--mute);display:inline}.pay dd{display:inline;margin:0 0 0 6px;word-break:break-all}
-.help{margin:24px 0 0;color:var(--mute);max-width:40em}.help b{color:var(--ink);font-weight:600}.help a{color:var(--ink);text-underline-offset:4px;overflow-wrap:anywhere}
 footer{background:var(--top);font-size:16px;color:var(--ink);padding:clamp(40px,5vw,60px) max(6vw,20px) 26px}
 .fcols{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:32px 48px}
 .fcols .logo{display:inline-block;font-size:clamp(34px,3.2vw,40px);text-decoration:none;color:var(--ink)}
@@ -95,14 +77,6 @@ footer{background:var(--top);font-size:16px;color:var(--ink);padding:clamp(40px,
 .fcols nav a:hover{text-decoration:underline;text-underline-offset:4px}
 .flegal{margin:clamp(28px,3.5vw,44px) 0 0;padding-top:18px;border-top:1.5px dashed var(--rule,light-dark(#e3c3bc,#4a2c38));font-size:14px;color:var(--mute)}
 @media(max-width:700px){.fcols{grid-template-columns:1fr 1fr;gap:32px 20px}.fcols>div{grid-column:1/-1}}
-.um{position:relative}
-.um summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font:500 clamp(16px,1.3vw,18px) Inter,sans-serif;color:var(--ink)}
-.um summary::-webkit-details-marker{display:none}
-.um summary svg{width:14px;height:14px;transition:transform .2s}.um[open] summary svg{transform:rotate(180deg)}
-.um .av0{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--k2);color:#fff;font:600 12px Inter,sans-serif}
-.um ul{position:absolute;right:0;top:calc(100% + 10px);z-index:20;list-style:none;margin:0;padding:6px;min-width:180px;background:light-dark(#fff,#201a22);border-radius:14px;box-shadow:0 12px 32px rgba(40,10,20,.18);outline:1.5px dashed light-dark(rgba(194,33,63,.4),rgba(255,107,129,.4));outline-offset:-5px}
-.um li a,.um li button{display:block;width:100%;text-align:left;padding:10px 14px;border-radius:9px;font:500 15px Inter,sans-serif;color:var(--ink);background:none;border:0;cursor:pointer;text-decoration:none}
-.um li a:hover,.um li button:hover{background:light-dark(#f4d9d3,#2a1720);color:var(--ink)}
 </style>
 </head>
 <body>
@@ -120,7 +94,7 @@ footer{background:var(--top);font-size:16px;color:var(--ink);padding:clamp(40px,
 <header class="pad">
   <div class="bar">
     <a class="logo" href="./">Deviate Society</a>
-    <nav class="nav"><a class="lnk" id="home" href="./">Home</a><details class="um" id="um" hidden><summary><span class="av0" id="umI"></span><span id="umN"></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6l4 4 4-4"/></svg></summary><ul><li><a href="./">Home</a></li><li><button id="out" type="button">Log out</button></li></ul></details></nav>
+    <nav class="nav"><a class="lnk" id="home" href="./">Home</a></nav>
   </div>
 </header>
 <div id="gate-seam"><div class="seam" aria-hidden="true"><svg><rect width="100%" height="100%" fill="url(#kantha)"/></svg></div></div>
@@ -161,33 +135,6 @@ footer{background:var(--top);font-size:16px;color:var(--ink);padding:clamp(40px,
     <div class="stuck" id="invite"><b>Not a patron yet?</b><a class="wl" href="./waitlist.html">Join the waitlist</a> to be first in line for our next commission.</div>
     <div class="stuck"><b>Still stuck?</b>If you are sure you paid, write to <a href="mailto:simeenkaleem@gmail.com">simeenkaleem@gmail.com</a> and we'll help.</div>
   </section>
-</main>
-
-<!-- Step 3: the patron's account -->
-<main id="s-me" hidden>
-  <div class="me-top pad">
-    <h1 id="hello">Hello</h1>
-    <p class="lead">Thank you for being one of the first patrons of Deviate Society. Daraz is being made because of people like you.</p>
-    <div class="two">
-      <div class="credit">
-        <p class="lbl">Your credit</p>
-        <p class="amt" id="total">₹0</p>
-        <p class="sub" id="spots"></p>
-        <p class="use" id="use"></p>
-      </div>
-      <div class="next">
-        <h2>What happens next</h2>
-        <p>The artists are deciding what to make. When the designs are ready, you'll see them first, at a live show with the artists.</p>
-        <p><b>We'll reach out to you by email and WhatsApp once the samples are ready.</b></p>
-      </div>
-    </div>
-  </div>
-  <div class="seam" aria-hidden="true"><svg><rect width="100%" height="100%" fill="url(#kantha)"/></svg></div>
-  <div class="me-low pad">
-    <h2>Your contributions</h2>
-    <ul class="pay" id="pays"></ul>
-    <p class="help"><b>Something not right?</b> Write to Simeen on <a href="https://wa.me/919899272513" target="_blank" rel="noopener">WhatsApp</a> or at <a href="mailto:simeenkaleem@gmail.com">simeenkaleem@gmail.com</a> and we'll fix it.</p>
-  </div>
 </main>
 
 <!-- Waitlist pop-up for non-patrons -->
@@ -231,18 +178,15 @@ const SUPABASE_ANON = 'sb_publishable_LeecjNweyDPqPlkSId6QmA_VBAv1zOe';   // the
 
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 const $ = id => document.getElementById(id);
-const inr = n => '₹' + Number(n).toLocaleString('en-IN', {maximumFractionDigits: 2});
-const when = d => new Date(d).toLocaleString('en-IN', {timeZone:'Asia/Kolkata', day:'numeric', month:'short', year:'numeric', hour:'numeric', minute:'2-digit'});
-const show = id => { for (const s of ['s-email','s-code','s-me','s-none']) $(s).hidden = s !== id;
-  const inside = id === 's-me'; $('gate').hidden = $('gate-seam').hidden = inside; $('um').hidden = !inside; $('fAcc').textContent = inside ? 'My account' : 'Patron login'; $('home').hidden = inside; $('um').open = false; };
+const show = id => { for (const s of ['s-email','s-code','s-none']) $(s).hidden = s !== id; };
 const say = (el, text, err) => { $(el).textContent = text; $(el).classList.toggle('err', !!err); };
 const busy = (form, on) => form.querySelector('button').disabled = on;
 
 if (!SUPABASE_URL || !SUPABASE_ANON) { say('m-email', 'Login is not set up yet.', true); throw new Error('Supabase settings missing'); }
 const sb = createClient(SUPABASE_URL, SUPABASE_ANON);
 let email = '';
-// After logging in, go back to the Thinking aloud page the person came from. Only our own pages are allowed.
-const next = (new URLSearchParams(location.search).get('next') || '').match(/^(thinking-aloud|thought|write)\.html(\?id=\d+)?$/)?.[0];
+// After logging in, go to the page the person came from, or to the patrons' home. Only our own pages are allowed.
+const next = (new URLSearchParams(location.search).get('next') || '').match(/^((thinking-aloud|thought|write)\.html(\?id=\d+)?|(patron-home|patrons|introduce|credits)\.html)$/)?.[0] || 'patron-home.html';
 
 // Sends the email, or returns a message to show. Supabase allows one email a minute per address.
 async function sendCode() {
@@ -285,8 +229,6 @@ $('f-code').addEventListener('submit', async e => {
 
 $('back').addEventListener('click', () => { $('code').value = ''; show('s-email'); });
 async function logout() { autoShown = false; await sb.auth.signOut(); localStorage.removeItem('ds-name'); show('s-email'); }
-$('out').addEventListener('click', logout);
-document.addEventListener('click', e => { if (!$('um').contains(e.target)) $('um').open = false; });
 $('tryAgain').addEventListener('click', logout);
 
 // ---- Waitlist pop-up ----
@@ -356,18 +298,11 @@ async function loadAccount() {
   const { data: { session } } = await sb.auth.getSession();
   if (!session) { if ($('s-none').hidden) show('s-email'); return; } // a non-patron was just signed out: keep their message
   const me = session.user.email;
-  $('umN').textContent = me.split('@')[0]; $('umI').textContent = me[0].toUpperCase();
-  // Row-level security returns only this patron's own rows.
-  const [{ data: pat, error: e1 }, { data: pays, error: e2 }] = await Promise.all([
-    sb.from('patrons').select('full_name').maybeSingle(),
-    sb.from('commission_payments')
-      .select('commission_name,payment_id,amount_inr,payment_date,payer_name,payer_phone')
-      .order('payment_date')
-  ]);
-  const error = e1 || e2;
+  // Row-level security returns only this patron's own row.
+  const { data: pat, error } = await sb.from('patrons').select('full_name').maybeSingle();
   $('invite').hidden = !!error; // a loading error is not a missing patron
   if (error) { console.error(error); $('noneEmail').textContent = me;
-    $('s-none').querySelector('.lead').textContent = `Something went wrong loading your credit (${error.message}). Please try again later.`; return show('s-none'); }
+    $('s-none').querySelector('.lead').textContent = `Something went wrong loading your account (${error.message}). Please try again later.`; return show('s-none'); }
   if (!pat) {
     // Not a patron: don't leave them signed in.
     email = me; $('noneEmail').textContent = me; show('s-none');
@@ -377,39 +312,11 @@ async function loadAccount() {
     return;
   }
 
-  $('hello').innerHTML = ''; $('hello').append('Hello, ', Object.assign(document.createElement('em'), {textContent: pat.full_name.split(' ')[0]}));
-  const first = pat.full_name.trim().split(/\s+/)[0];
-  localStorage.setItem('ds-name', first); if (next) { location.replace('./' + next); return; }
-  $('umN').textContent = first; $('umI').textContent = first[0].toUpperCase();
-  const total = pays.reduce((s, p) => s + Number(p.amount_inr), 0);
-  $('total').textContent = inr(total);
-  const byC = {}; for (const p of pays) byC[p.commission_name] = (byC[p.commission_name] || 0) + 1;
-  $('spots').replaceChildren(...Object.entries(byC).flatMap(([c, n], i) => {
-    const b = document.createElement('b'); b.textContent = `${n} ${n === 1 ? 'spot' : 'spots'}`;
-    return [i ? ' · ' : '', b, ` in ${c}`];
-  }));
-  $('use').textContent = pays.length > 1
-    ? 'This is yours to spend on your Daraz pieces when pre-orders open. If they cost more, you pay only the difference. If they cost less, the balance stays here.'
-    : 'This is yours to spend on your Daraz piece when pre-orders open. If it costs more, you pay only the difference. If it costs less, the balance stays here.';
-
-  $('pays').replaceChildren(...pays.map(p => {
-    const li = document.createElement('li');
-    const t = document.createElement('span'); t.className = 't'; t.textContent = `${p.commission_name} commission`;
-    const a = document.createElement('span'); a.className = 'a'; a.textContent = inr(p.amount_inr);
-    const d = document.createElement('span'); d.className = 'd'; d.textContent = when(p.payment_date);
-    const dl = document.createElement('dl');
-    for (const [k, v] of [['Name', p.payer_name], ['Phone', p.payer_phone], ['Payment ID', p.payment_id]]) {
-      if (!v) continue;
-      const w = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd');
-      dt.textContent = k; dd.textContent = v; w.append(dt, dd); dl.append(w);
-    }
-    li.append(t, a, d, dl); return li;
-  }));
-  show('s-me');
+  localStorage.setItem('ds-name', pat.full_name.trim().split(/\s+/)[0]);
+  location.replace('./' + next);
 }
-sb.auth.onAuthStateChange((ev) => { if (ev === 'SIGNED_IN') setTimeout(load, 0); });
 if (location.hash === '#logout') { history.replaceState(null, '', location.pathname); sb.auth.signOut().then(() => { localStorage.removeItem('ds-name'); location.href = './'; }); }
-else load();
+else { sb.auth.onAuthStateChange((ev) => { if (ev === 'SIGNED_IN') setTimeout(load, 0); }); load(); }
 </script>
 </body>
 </html>

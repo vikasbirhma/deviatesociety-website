@@ -1,0 +1,53 @@
+/* The patrons' area: patron-home, patrons, introduce and credits. Loaded after thinking.css. */
+.head{background:var(--top);padding-top:28px}
+.area{display:flex;gap:clamp(20px,2.6vw,32px);margin-top:20px;border-bottom:1.5px dashed var(--rule);overflow-x:auto;scrollbar-width:none}
+.area a{flex:none;display:inline-flex;align-items:center;min-height:48px;font-weight:500;font-size:clamp(16px,1.3vw,18px);text-decoration:none;color:var(--mute);border-bottom:2px solid transparent}
+.area a:hover{color:var(--ink)}.area [aria-current]{color:var(--ink);border-color:var(--k1)}
+.area a:focus-visible{outline-offset:-3px}
+#wait{padding-block:48px 120px;background:var(--top);color:var(--mute)}
+.up{background:var(--top);padding-block:clamp(28px,5vh,48px) clamp(28px,5vh,56px)}
+.up h1,.write h1{margin:0;font:400 clamp(42px,5.6vw,72px)/1.05 var(--s);letter-spacing:-.005em;overflow-wrap:anywhere}
+.up h1 em,.write h1 em{color:var(--k1)}
+h2{margin:0;font:400 clamp(30px,3vw,38px)/1.12 var(--s)}
+.side{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 40px}
+.sub{margin:18px 0 0;font-size:clamp(16px,1.36vw,20px);color:var(--mute);max-width:36em}
+.side .sub{margin:0}
+.reply{margin:24px 0 0;font-size:17px}.reply b{font-weight:600}.reply a{text-underline-offset:4px}
+.under{background:var(--low);padding-block:clamp(28px,4vh,40px) clamp(48px,8vh,80px)}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:36px 56px}
+.notes p{margin:10px 0 0}
+/* introductions */
+.people{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+.card{background:var(--card);border-radius:20px;padding:clamp(22px,2.4vw,30px)}
+.who{display:flex;gap:14px;align-items:center}
+.who h2{font:600 17px/1.4 var(--f)}.who p{margin:0;font-size:15px;color:var(--mute);overflow-wrap:anywhere}
+.face{flex:none;width:56px;height:56px;border-radius:50%;object-fit:cover;display:grid;place-items:center;background:#26357a;color:#fff;font:600 20px var(--f)}
+.face.a{background:#c2213f}
+.why{margin:16px 0 0;font-size:17px;line-height:1.6;white-space:pre-line;overflow-wrap:anywhere}
+.why.cut{display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden}
+.card .acts{gap:0 20px}
+.next{border:1.5px dashed var(--k1);border-radius:20px;padding:clamp(22px,2.4vw,30px)}.next p{margin:10px 0 18px}
+@media(max-width:760px){.people{grid-template-columns:minmax(0,1fr)}}
+/* the introduction form */
+.write .sub{margin-top:-8px}
+.pic{display:flex;gap:16px;align-items:center}.pic .face{width:72px;height:72px;font-size:26px}
+.pic>span{flex:none}.pic p{margin:0;font-size:15px;color:var(--mute)}
+.pic input{position:absolute;width:1px;height:1px;opacity:0}.pic input:focus-visible+label{outline:3px solid var(--accent);outline-offset:3px}
+.pic label{display:inline-flex}
+.ok{display:flex;gap:12px;align-items:flex-start;font-weight:400;font-size:16px;padding-top:20px;border-top:1.5px dashed var(--rule)}
+.ok input{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:var(--accent)}
+.write #why{min-height:150px;font-size:17px}
+/* credits */
+.two{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,5vw,72px);align-items:center;margin-top:clamp(24px,4vh,36px)}
+.two p{margin:0}.two .then p{margin-top:14px;font-size:clamp(16px,1.3vw,18px);color:var(--mute);max-width:32em}.two .then p b{color:var(--ink);font-weight:500}
+.credit{background:var(--low);border-radius:24px;padding:clamp(26px,4vw,40px);outline:1.5px dashed light-dark(rgba(194,33,63,.45),rgba(255,107,129,.45));outline-offset:-10px}
+.credit .amt{font:400 clamp(56px,9vw,104px)/1 var(--s);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.credit .in{margin-top:12px}.credit .in b{font-weight:600}.credit .use{margin-top:14px;color:var(--mute)}
+.pay{list-style:none;margin:18px 0 0;padding:0;max-width:760px;display:grid;gap:12px}
+.pay li{background:var(--card);border-radius:18px;padding:18px 22px;display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:baseline}
+.pay .t{font-weight:600}.pay .a{font:400 26px/1 var(--s);font-variant-numeric:tabular-nums;grid-row:span 2;align-self:center}.pay .d{font-size:14px;color:var(--mute)}
+.pay dl{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 28px;margin:10px 0 0;padding-top:10px;border-top:1.5px dashed var(--rule);font-size:14px}
+.pay dt{color:var(--mute);display:inline}.pay dd{display:inline;margin:0 0 0 6px;word-break:break-all}
+.help{margin:24px 0 0;color:var(--mute);max-width:40em}.help b{color:var(--ink);font-weight:600}.help a{color:var(--ink);text-underline-offset:4px;overflow-wrap:anywhere}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.menu>a.wide{display:none}.head{padding-top:14px}.under .btn{max-width:100%}}
