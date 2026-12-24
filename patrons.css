@@ -64,7 +64,8 @@ fieldset.social{margin:0;padding:0;border:0;display:grid;grid-template-columns:r
 .two p{margin:0}.two .then p{margin-top:14px;font-size:var(--t-lead);color:var(--mute);max-width:32em}.two .then p b{color:var(--ink);font-weight:500}
 .credit{background:var(--low);border-radius:24px;padding:clamp(26px,4vw,40px);outline:1.5px dashed light-dark(rgba(194,33,63,.45),rgba(255,107,129,.45));outline-offset:-10px}
 .credit .amt{font:400 clamp(56px,9vw,104px)/1 var(--s);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-.credit .pay{list-style:none;margin:18px 0 0;padding:0;max-width:760px;display:grid;gap:12px}
+.credit .in{margin-top:12px}.credit .in b{font-weight:600}.credit .use{margin-top:14px;color:var(--mute)}
+.pay{list-style:none;margin:18px 0 0;padding:0;max-width:760px;display:grid;gap:12px}
 .pay li{background:var(--card);border-radius:18px;padding:18px 22px;display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:baseline}
 .pay .t{font-weight:600}.pay .a{font:400 var(--h-small)/1 var(--s);font-variant-numeric:tabular-nums;grid-row:span 2;align-self:center}.pay .d{font-size:var(--t-note);color:var(--mute)}
 .pay dl{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 28px;margin:10px 0 0;padding-top:10px;border-top:1.5px dashed var(--rule);font-size:var(--t-note)}

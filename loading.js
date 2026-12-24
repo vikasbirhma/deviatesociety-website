@@ -4,7 +4,7 @@
   const bar = (w, h, top = 0) => `<i class="sk" style="width:${w};height:${typeof h === 'number' ? h + 'px' : h};margin-top:${top}px"></i>`;
   const times = (n, html) => Array(n).fill(html).join('');
   const lines = (...widths) => widths.map((w, i) => bar(w, 15, i ? 11 : 20)).join('');
-  const tile = big => `<li class="tile ${big ? 'big' : 'small'}" aria-hidden="true">${bar('38%', 13, 4)}${big ? bar('92%', 34, 16) + bar('70%', 34, 10) : bar('94%', 20, 14) + bar('60%', 20, 8)}${lines('100%', '96%', '64%')}<div class="ft">${bar('96px', 14, 14)}</div></li>`;
+  const tile = big => `<li class="tile ${big ? 'big' : 'small'}" aria-hidden="true">${bar('38%', 13, 4)}${big ? bar('92%', 34, 16) + bar('70%', 34, 10) : bar('94%', 20, 14) + bar('60%', 20, 8)}${lines('100%', '96%', '64%')}<div class="ft" style="border-top-color:transparent">${bar('96px', 14, 18)}</div></li>`;
   const row = `<li class="tile row" aria-hidden="true"><div class="when">${bar('52px', 13, 2)}</div><h3>${bar('58%', 20, 2)}</h3><div class="bit">${lines('90%', '66%')}</div><div class="ft">${bar('150px', 13, 14)}</div></li>`;
   const SHAPES = {
     tiles: times(2, tile(true)) + times(3, tile(false)),
