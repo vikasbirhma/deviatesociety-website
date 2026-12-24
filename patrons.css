@@ -1,4 +1,4 @@
-/* The patrons' area: patrons, introduce, opportunities and credits. Loaded after thinking.css. */
+/* The patrons' area: patrons, introduce, participate and credits. Loaded after thinking.css. */
 .head{background:var(--top);padding-block:28px 0}
 #wait{padding-block:48px 120px;background:var(--top);color:var(--mute)}
 .up{background:var(--top);padding-block:clamp(28px,5vh,48px) clamp(28px,5vh,56px)}
@@ -32,27 +32,24 @@ h2{margin:0;font:400 clamp(30px,3vw,38px)/1.12 var(--s)}
 .pic input{position:absolute;width:1px;height:1px;opacity:0}.pic input:focus-visible+label{outline:3px solid var(--accent);outline-offset:3px}
 .pic label{display:inline-flex}
 .write #why{min-height:150px;font-size:17px}
-/* opportunities */
-.up h2.first{margin-top:clamp(36px,6vh,60px)}.up .near{margin-top:10px;max-width:none}
-.coms{list-style:none;margin:clamp(22px,3.5vh,32px) 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(32px,5vw,72px)}
-.coms li{border-top:1.5px dashed var(--k1);padding:22px 0 20px}
-.coms h3,.jobs h3{margin:0;font:600 17px/1.4 var(--f)}.coms h3{color:var(--mute)}
-.coms h3+p{margin:8px 0 0;font:400 clamp(25px,2.3vw,31px)/1.22 var(--s);text-wrap:pretty}
+/* participate */
 .tell{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px clamp(32px,5vw,72px);align-items:start}
 #interest{scroll-margin-top:20px;outline:0}#mine h3{margin:28px 0 0;font:600 17px/1.4 var(--f)}
 .tell form{display:grid;gap:18px}.tell label{display:grid;gap:8px;font-size:15px;font-weight:500}
 .tell select,.tell textarea{width:100%;min-height:52px;padding:13px 16px;border:1.5px solid var(--line);border-radius:14px;background:var(--field);color:var(--ink);font:17px/1.5 var(--f)}
 .tell textarea{min-height:130px;resize:vertical}.tell .acts{margin:0}.said{margin:0;font-weight:500}.said:empty{display:none}
-.ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.way{background:var(--card);border-radius:20px;padding:clamp(22px,3vw,40px)}.way.full{grid-column:1/-1}
-.way h2{font-size:clamp(32px,3.2vw,42px)}.say{margin:12px 0 0;font-size:clamp(16px,1.3vw,18px);max-width:38em}
-.jobs{list-style:none;margin:26px 0 8px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px clamp(24px,4vw,56px)}
-.jobs li{border-top:1.5px dashed var(--rule);padding-top:16px}.jobs p{margin:6px 0 0;color:var(--mute)}
+.ways{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}
+.way{grid-column:span 2;background:var(--card);border-radius:20px;padding:clamp(20px,2vw,28px)}.way.half{grid-column:span 3;padding:clamp(22px,3vw,40px)}.way.full{grid-column:1/-1;padding:clamp(22px,3vw,40px)}
+.way h2{font-size:clamp(30px,2.7vw,36px)}.way.half h2,.way.full h2{font-size:clamp(32px,3.2vw,42px)}.say{margin:12px 0 0;font-size:clamp(16px,1.3vw,18px);max-width:38em}
+.parts{list-style:none;margin:20px 0 0;padding:0}.parts li{border-top:1.5px dashed var(--rule);padding:11px 0;font-weight:600;font-size:17px}.parts li:last-child{padding-bottom:0}
+@media(min-width:901px){.way:not(.full){display:grid;grid-template-columns:minmax(0,1fr);grid-row:span 4;grid-template-rows:subgrid;row-gap:0}} /* headings and lists line up across a row */
 .art{height:clamp(200px,22vw,280px);margin-bottom:26px;border-radius:12px;overflow:hidden}.art .reel{display:block;width:100%;height:100%;background:#16131a}
+.way:not(.half) .art{height:200px;margin-bottom:22px}.fit{display:block;width:100%;height:100%}
 .art.paper{background:var(--low);display:grid;place-items:center}.cover{display:block;height:min(88%,240px);width:auto;transform:rotate(2deg);filter:drop-shadow(0 10px 18px rgba(40,20,30,.2))}
 .offers{list-style:none;margin:12px 0 0;padding:0}.offers li{padding:14px 0 6px;border-top:1.5px dashed var(--rule);overflow-wrap:anywhere}.offers b{font-weight:600}.offers p{margin:2px 0 0;color:var(--mute);white-space:pre-line}
 .offers .acts{gap:0 20px}.offers a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px}
-@media(max-width:760px){.coms,.ways,.jobs,.tell{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.way:not(.half,.full){grid-column:1/-1}}
+@media(max-width:760px){.ways,.tell{grid-template-columns:minmax(0,1fr)}.ways .way{grid-column:auto}}
 /* credits */
 .two{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,5vw,72px);align-items:center;margin-top:clamp(24px,4vh,36px)}
 .two p{margin:0}.two .then p{margin-top:14px;font-size:clamp(16px,1.3vw,18px);color:var(--mute);max-width:32em}.two .then p b{color:var(--ink);font-weight:500}
