@@ -26,7 +26,7 @@ const brevo = (path: string, method = "GET", body?: unknown) =>
 const send = (mail: Record<string, unknown>) => brevo("email", "POST", mail);
 
 // Copies opt-outs from Brevo's own list to the database, and unblocks people there who switched
-// the emails back on from their unsubscribe page. If this fails, Brevo still won't deliver to anyone on its list.
+// the emails back on from our opt-out page. If this fails, Brevo still won't deliver to anyone on its list.
 // deno-lint-ignore no-explicit-any
 async function syncOptOuts(db: any) {
   try {
@@ -57,8 +57,8 @@ const OPENING = "Here is what I was thinking aloud about this week.";
 
 // deno-lint-ignore no-explicit-any
 function weeklyMail(e: any) {
-  const stop = `${site}/unsubscribe.html?key=${e.key}`, all = `${site}/thinking-aloud.html`;
-  const why = "You're getting this because you're a patron of Deviate Society.";
+  const stop = `${site}/weekly-updates.html?key=${e.key}`, all = `${site}/thinking-aloud.html`;
+  const why = `You're getting this because you're ${e.patron ? "a patron of Deviate Society" : "on the Deviate Society waitlist"}.`;
   const serif = "'Instrument Serif',Georgia,'Times New Roman',serif", thread = (c: string) => `<div style="border-top:2px dashed ${c};margin:0 0 5px;font-size:0;line-height:0">&nbsp;</div>`;
   // deno-lint-ignore no-explicit-any
   const items = e.thoughts.map((t: any) => {
@@ -110,7 +110,7 @@ Deno.serve(async (req) => {
         const res = await send(weeklyMail(e)).catch((x) => new Response(String(x), { status: 599 }));
         if (res.ok) return void sent++;
         refused++; console.error(res.status, await res.text());
-        await db.rpc("release_weekly_email", { p_weekly: e.weekly_id, p_patron: e.patron_id });
+        await db.rpc("release_weekly_email", { p_weekly: e.weekly_id, p_email: e.to });
       }));
     }
     return new Response(`Sent ${sent}, refused ${refused}`);
