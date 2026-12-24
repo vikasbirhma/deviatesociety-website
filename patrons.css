@@ -33,6 +33,10 @@ h2{margin:0;font:400 clamp(30px,3vw,38px)/1.12 var(--s)}
 .pic label{display:inline-flex}
 .write #why{min-height:150px;font-size:17px}
 /* participate */
+.tall .btn{margin-top:28px}
+@media(min-width:761px){.tall{display:grid;align-content:center;justify-items:start;padding-block:0 clamp(28px,5vh,56px);
+  /* as tall as the white area on the home page, whose headline sets its height */
+  min-height:calc(clamp(36px,6vh,96px) + clamp(22px,3.4vh,40px) + 5.575*clamp(28px,min(5vw,8.2vh),94px))}}
 .tell{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px clamp(32px,5vw,72px);align-items:start}
 #interest{scroll-margin-top:20px;outline:0}#mine h3{margin:28px 0 0;font:600 17px/1.4 var(--f)}
 .tell form{display:grid;gap:18px}.tell label{display:grid;gap:8px;font-size:15px;font-weight:500}
