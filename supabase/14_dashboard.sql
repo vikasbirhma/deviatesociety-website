@@ -2,6 +2,7 @@
 -- Run once in Supabase: SQL Editor > New query > paste > Run. Safe to re-run.
 -- Needs 06_thinking_aloud.sql, 08_introductions.sql and 09_opportunities.sql.
 --
+-- It also keeps the monthly visitor totals that the team adds from Umami on that page.
 -- Admins can open the dashboard, and so can anyone with sees_dashboard = true on their row in "patrons".
 -- sees_dashboard gives nothing else: no pinning, no removing, and their posts are not shown as Simeen's.
 -- The website gets totals only, never names or emails. Months follow Indian time.
@@ -22,6 +23,37 @@ create or replace function public.sees_dashboard() returns boolean
 language sql stable security definer set search_path = public as $$
   select exists (select 1 from patrons where id = my_patron_id() and (is_admin or sees_dashboard))
 $$;
+
+-- ---------- Visitors ----------
+-- One row a month, added up in the browser from a file exported from Umami (see umami.js). Totals only.
+create table if not exists public.visitor_months (
+  month        date primary key,              -- the first day of the month
+  visitors     int not null,
+  views        int not null,
+  sources      jsonb not null,                -- { "Instagram": 12 }, in visitors
+  pages        jsonb not null,                -- { "/daraz.html": 30 }, in visitors
+  clicks       jsonb not null,                -- { "Explore Daraz": 4 }, in presses
+  until        timestamptz not null,          -- the latest visit in the file
+  uploaded_at  timestamptz not null default now()
+);
+alter table public.visitor_months enable row level security;
+revoke all on public.visitor_months from anon, authenticated;
+
+-- Saves the months in a file. A month that is already here is replaced, unless the file has fewer visits for it:
+-- Umami deletes visits after six months, so an old month slowly empties there and must not empty here.
+create or replace function public.save_visitor_months(p_months jsonb) returns void
+language plpgsql security definer set search_path = public as $$
+begin
+  if not sees_dashboard() then raise exception 'Only the team can add numbers'; end if;
+  if jsonb_typeof(p_months) is distinct from 'array' or jsonb_array_length(p_months) > 60 or length(p_months::text) > 200000
+    then raise exception 'These numbers could not be read'; end if;
+  insert into visitor_months as v (month, visitors, views, sources, pages, clicks, until)
+  select (x->>'month' || '-01')::date, (x->>'visitors')::int, (x->>'views')::int, x->'sources', x->'pages', x->'clicks', (x->>'until')::timestamptz
+  from jsonb_array_elements(p_months) x
+  on conflict (month) do update set visitors = excluded.visitors, views = excluded.views, sources = excluded.sources,
+    pages = excluded.pages, clicks = excluded.clicks, until = excluded.until, uploaded_at = now()
+  where excluded.views >= v.views;
+end $$;
 
 -- All the totals, or null for anyone who may not see them.
 create or replace function public.dashboard() returns jsonb
@@ -65,12 +97,19 @@ begin
           'comments', (select count(*) from did where what = 'comments' and at >= a and at < b),
           'introductions', (select count(*) from did where what = 'introductions' and at >= a and at < b),
           'offers', (select count(*) from did where what = 'offers' and at >= a and at < b)
-        ) order by m desc) from months)
+        ) order by m desc) from months),
+      'visitors', (select coalesce(jsonb_agg(jsonb_build_object(
+          'month', to_char(v.month, 'YYYY-MM'), 'visitors', v.visitors, 'views', v.views,
+          'sources', v.sources, 'pages', v.pages, 'clicks', v.clicks, 'until', v.until,
+          -- Sign-ups while visits were being counted, so that the two can be compared. Counting began on 24 December 2026.
+          'joined', (select count(*) from waitlist w where w.joined_at <= v.until
+            and w.joined_at >= greatest(v.month::timestamp at time zone 'Asia/Kolkata', timestamptz '2026-12-24 15:28+00'))
+        ) order by v.month desc), '[]'::jsonb) from visitor_months v)
     )
   );
 end $$;
 
-revoke all on function public.sees_dashboard(), public.dashboard() from public, anon, authenticated;
-grant execute on function public.dashboard() to authenticated;
+revoke all on function public.sees_dashboard(), public.dashboard(), public.save_visitor_months(jsonb) from public, anon, authenticated;
+grant execute on function public.dashboard(), public.save_visitor_months(jsonb) to authenticated;
 
 notify pgrst, 'reload schema';
