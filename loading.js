@@ -16,6 +16,7 @@
     amount: bar('62%', 84, 6), spots: bar('46%', 16, 6), use: bar('100%', 14, 4) + bar('72%', 14, 11),
     payments: `<li aria-hidden="true"><div>${bar('62%', 17, 4)}${bar('44%', 13, 12)}</div>${bar('84px', 24)}<dl><div style="flex:1">${bar('72%', 13, 6)}</div></dl></li>`,
     names: `<dl class="tags" aria-hidden="true">${times(3, `<div><dt>${bar('70%', 16)}</dt><dd>${bar('84px', 40)}${bar('70px', 40)}</dd></div>`)}</dl>`,
+    numbers: times(5, `<li aria-hidden="true">${bar('60%', 16, 3)}${bar('45%', 58, 16)}${bar('85%', 14, 16)}</li>`),
     form: `<div class="col" aria-hidden="true">${bar('64%', 56, 4)}${fields}</div>`, fields: `<div aria-hidden="true">${fields}</div>`,
   };
   window.shapes = kind => document.currentScript.insertAdjacentHTML('beforebegin', SHAPES[kind]);
