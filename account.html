@@ -95,8 +95,9 @@ footer{background:var(--top);font-size:16px;color:var(--ink);padding:clamp(40px,
 <header class="pad">
   <div class="bar">
     <a class="logo" href="./">Deviate Society</a>
-    <nav class="nav"><a class="lnk" id="home" href="./thinking-aloud.html">Thinking aloud</a></nav>
+    <nav class="nav"><a class="lnk" href="./thinking-aloud.html">Thinking aloud</a></nav>
   </div>
+  <script src="./menu.js"></script>
 </header>
 <div id="gate-seam"><div class="seam" aria-hidden="true"><svg><rect width="100%" height="100%" fill="url(#kantha)"/></svg></div></div>
 
@@ -157,7 +158,7 @@ footer{background:var(--top);font-size:16px;color:var(--ink);padding:clamp(40px,
   </div>
   <div id="popDone" hidden>
     <h2 id="popDoneH" tabindex="-1">You're on <em>the list.</em></h2>
-    <p>Thank you. We'll let you know as soon as patronage for our next art form opens.</p>
+    <p>Thank you. We'll write to you as soon as the next commission opens.</p>
     <a class="btn" id="share" href="https://wa.me/" target="_blank" rel="noopener">Share on WhatsApp</a>
     <a class="btn line" href="./">Back to home</a>
   </div>
@@ -165,7 +166,7 @@ footer{background:var(--top);font-size:16px;color:var(--ink);padding:clamp(40px,
 <footer>
   <div class="fcols">
     <div><a class="logo" href="./">Deviate Society</a><p class="ftag">Art commissioned by commoners.</p></div>
-    <nav aria-labelledby="fExplore"><p id="fExplore">Explore</p><a href="./">Home</a><a href="./thinking-aloud.html">Thinking aloud</a><a href="./daraz.html">Daraz</a><a href="./waitlist.html">Join the waitlist</a><a id="fAcc" href="./account.html">Patron login</a></nav>
+    <nav aria-labelledby="fExplore"><p id="fExplore">Explore</p><a href="./">Home</a><a href="./thinking-aloud.html">Thinking aloud</a><a href="./daraz.html">Daraz</a><a href="./patrons.html">Know about patrons</a><a href="./waitlist.html">Join the waitlist</a><a id="fAcc" href="./account.html">Patron login</a></nav>
     <nav aria-labelledby="fHello"><p id="fHello">Say hello</p><a href="mailto:simeenkaleem@gmail.com">Email Simeen</a><a href="https://simeenkaleem.substack.com/" target="_blank" rel="noopener">Simeen's Substack</a><a href="https://www.instagram.com/simeenkaleem/" target="_blank" rel="noopener">Simeen's Instagram</a></nav>
   </div>
   <p class="flegal">© 2026 H3i Technologies Private Limited</p>
@@ -187,7 +188,7 @@ if (!SUPABASE_URL || !SUPABASE_ANON) { say('m-email', 'Login is not set up yet.'
 const sb = createClient(SUPABASE_URL, SUPABASE_ANON);
 let email = '';
 // After logging in, go to the page the person came from, or to the patrons' home. Only our own pages are allowed.
-const next = (new URLSearchParams(location.search).get('next') || '').match(/^((thinking-aloud|thought|write)\.html(\?id=\d+)?|(patrons|introduce|participate|opportunities|credits)\.html)$/)?.[0] || 'thinking-aloud.html';
+const next = (new URLSearchParams(location.search).get('next') || '').match(/^((thinking-aloud|all-thoughts|thought|write)\.html(\?id=\d+)?|(patrons|introduce|participate|opportunities|credits)\.html)$/)?.[0] || 'thinking-aloud.html';
 
 // Sends the email, or returns a message to show. Supabase allows one email a minute per address.
 async function sendCode() {
@@ -224,7 +225,7 @@ $('f-code').addEventListener('submit', async e => {
   e.preventDefault(); busy(e.target, true); say('m-code', 'Checking…');
   const { error } = await sb.auth.verifyOtp({ email, token: $('code').value.trim(), type: 'email' });
   busy(e.target, false);
-  if (error) return say('m-code', 'That code didn\'t work. Check it, or resend a new one.', true);
+  if (error) return say('m-code', 'That code didn\'t work. Check it, or ask for a new one.', true);
   say('m-code', ''); load();
 });
 

@@ -23,15 +23,8 @@ a{color:inherit}
 /* top: same as homepage */
 .top{background:var(--top);padding-block:28px clamp(20px,5vh,56px)}
 .bar nav{display:flex;align-items:center;gap:clamp(18px,3vw,36px)}
-/* Thinking aloud, circled by hand in the menu, with arrows where there is room */
-.bar a.lnk.ring{position:relative;display:inline-flex;align-items:center;min-height:44px;color:var(--ink)}.bar a.lnk.ring:hover{color:var(--k1)}
 .slim{display:none}
-#navThink:not(.ring) svg{display:none}
-.ring svg{position:absolute;overflow:visible;pointer-events:none}
-.ring path{fill:none;stroke:var(--k1);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
-.ring .loop{left:-16px;top:0;width:calc(100% + 32px);height:100%}
-.ring .arr{left:calc(50% - 90px);top:46px;width:180px;height:44px}
-@media(max-width:600px){.bar .logo{font-size:26px}.bar a.lnk{font-size:15px}.wide{display:none}.slim{display:inline}.ring .arr{display:none}.ring path{stroke-width:1.8}.ring .loop{left:-8px;top:3px;width:calc(100% + 16px);height:38px}}
+@media(max-width:600px){.bar .logo{font-size:26px}.bar a.lnk{font-size:15px}.wide{display:none}.slim{display:inline}}
 .hero{margin-top:clamp(24px,7vh,72px)}
 .bar{display:flex;justify-content:space-between;align-items:center;gap:16px}
 .logo{white-space:nowrap;font:400 clamp(30px,3vw,40px)/1 var(--s);letter-spacing:.01em;text-decoration:none}
@@ -114,7 +107,7 @@ footer{background:var(--top);font-size:16px;color:var(--ink);padding:clamp(40px,
 <section class="top pad">
   <div class="bar">
     <a class="logo" href="./">Deviate Society</a>
-    <nav aria-label="Main"><a class="lnk" id="navThink" href="./thinking-aloud.html">Thinking aloud<svg class="loop" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M62 3C30 0 3 7 2 20C1 34 32 39 58 37C84 35 99 28 98 18C97 7 70 1 34 5"/></svg><svg class="arr" viewBox="0 0 180 44" aria-hidden="true"><path d="M8 40C16 28 26 18 38 9M25 9C30 8 34 8 39 8C38 13 36 17 34 21M91 42C90 31 90 21 91 9M83 18C86 14 88 11 91 7C94 11 97 14 100 17M172 39C163 29 154 19 143 10M147 22C145 17 143 13 142 9C147 9 151 9 156 11"/></svg></a><a class="lnk" id="acct" href="./account.html"><span class="wide">Patron login</span><span class="slim">Login</span></a></nav>
+    <nav aria-label="Main"><a class="lnk" href="./thinking-aloud.html">Thinking aloud</a><a class="lnk" id="acct" href="./account.html"><span class="wide">Patron login</span><span class="slim">Login</span></a></nav>
   </div>
   <script src="./menu.js"></script>
   <div class="hero" id="wlHero">
@@ -129,7 +122,7 @@ footer{background:var(--top);font-size:16px;color:var(--ink);padding:clamp(40px,
   </div>
   <div class="hero" id="doneHero" hidden><div>
     <h1 id="doneH" tabindex="-1">You're on <em>the list.</em></h1>
-    <p class="lede">Thank you. We'll let you know as soon as patronage for our next art form opens.</p>
+    <p class="lede">Thank you. We'll write to you as soon as the next commission opens.</p>
   </div></div>
 </section>
 <div class="seam" aria-hidden="true"><svg><rect width="100%" height="100%" fill="url(#kantha)"/></svg></div>
@@ -147,15 +140,15 @@ footer{background:var(--top);font-size:16px;color:var(--ink);padding:clamp(40px,
           <input name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
           <button class="btn" type="submit">Join the waitlist</button>
           <p class="msg" id="wlM" role="status"></p>
-          <p class="note">We only use these details to tell you when a new patronage opens, and for nothing else.</p>
+          <p class="note">We'll use these details only to tell you when a new commission opens.</p>
         </form>
     </div>
   </aside>
   <article class="letter">
     <h2>All 250 Daraz spots are taken</h2>
-    <p>We are overwhelmed by the love we got, so we have opened a waitlist for everyone who wanted to join but couldn't this time.</p>
-    <p>Share your details and we will write to you when patronage for our next art form opens.</p>
-    <p><a href="https://simeenkaleem.substack.com/p/what-can-we-commoners-do-for-the" target="_blank" rel="noopener">Read about the Daraz commission</a></p>
+    <p>We are overwhelmed by the love we've received, so we have opened a waitlist for everyone who wanted to join but couldn't this time.</p>
+    <p>Share your details and we'll write to you when the next commission opens.</p>
+    <p><a href="./daraz.html">Read about the Daraz commission</a></p>
   </article>
 </main>
 
@@ -170,7 +163,7 @@ footer{background:var(--top);font-size:16px;color:var(--ink);padding:clamp(40px,
 <footer>
   <div class="fcols">
     <div><a class="logo" href="./">Deviate Society</a><p class="ftag">Art commissioned by commoners.</p></div>
-    <nav aria-labelledby="fExplore"><p id="fExplore">Explore</p><a href="./">Home</a><a href="./thinking-aloud.html">Thinking aloud</a><a href="./daraz.html">Daraz</a><a href="./waitlist.html">Join the waitlist</a><a id="fAcc" href="./account.html">Patron login</a></nav>
+    <nav aria-labelledby="fExplore"><p id="fExplore">Explore</p><a href="./">Home</a><a href="./thinking-aloud.html">Thinking aloud</a><a href="./daraz.html">Daraz</a><a href="./patrons.html">Know about patrons</a><a href="./waitlist.html">Join the waitlist</a><a id="fAcc" href="./account.html">Patron login</a></nav>
     <nav aria-labelledby="fHello"><p id="fHello">Say hello</p><a href="mailto:simeenkaleem@gmail.com">Email Simeen</a><a href="https://simeenkaleem.substack.com/" target="_blank" rel="noopener">Simeen's Substack</a><a href="https://www.instagram.com/simeenkaleem/" target="_blank" rel="noopener">Simeen's Instagram</a></nav>
   </div>
   <p class="flegal">© 2026 H3i Technologies Private Limited</p>
@@ -220,7 +213,6 @@ f.addEventListener('submit', async e => {
     }
     for (const id of ['wlHero', 'wlForm']) document.getElementById(id).hidden = true;
     for (const id of ['doneHero', 'wlDone']) document.getElementById(id).hidden = false;
-    document.getElementById('navThink')?.classList.add('ring'); // patrons have their own menu, without it
     scrollTo(0, 0); document.getElementById('doneH').focus({preventScroll: true});
   } catch (err) { m.textContent = err.message; }
   finally { btn.disabled = false; }

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Thinking aloud · Deviate Society</title>
-<meta name="description" content="Deviate Society is being built in public. Simeen or any patron can start a conversation, and everyone is welcome to read.">
+<meta name="description" content="Deviate Society is being built in public. Patrons can start and contribute to all conversations. Non-patrons are welcome to read.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="./thinking.css">
@@ -42,9 +42,9 @@
 <div class="seam" aria-hidden="true"><svg><rect width="100%" height="100%" fill="url(#kantha)"/></svg></div>
 
 <main class="low pad">
-  <p class="intro" id="lede">Simeen or any patron can start a conversation, and everyone is welcome to read.</p>
-  <!-- For patrons only. The button opens the pop-up in post.js. -->
-  <section class="ask" id="ask" hidden><h2 id="askH"></h2><button type="button" class="btn" id="post" disabled>Post your thought</button></section>
+  <p class="intro" id="lede">Patrons can start and contribute to all conversations. Non-patrons are welcome to read.</p>
+  <!-- Opens a pop-up from post.js: to write in for patrons, or a way to log in for visitors. -->
+  <section class="ask" id="ask" hidden><h2></h2><button type="button" class="btn" id="post" disabled>Post your thought</button></section>
   <div class="drafts" id="drafts" hidden><h2>Your drafts</h2><ul class="list" id="draftList"></ul></div>
   <div class="tabs" id="tabs" role="group" aria-label="Whose thoughts to show"><button type="button" aria-pressed="true" data-who="all">Everyone</button><button type="button" aria-pressed="false" data-who="simeen">Simeen</button></div>
   <!-- Placeholders, replaced by the real thoughts as soon as the first one is live. -->
@@ -57,7 +57,7 @@
   <p class="none" id="none" role="status"></p>
   <a class="btn more" id="all" href="./all-thoughts.html" hidden>See all thoughts</a>
   <div class="foot" id="foot">
-    <p id="rules">Only patrons can comment or start a conversation. Join the waitlist to become one when the next commission opens.</p>
+    <p id="rules">Only patrons can comment or post a thought. Join the waitlist to become one when the next commission opens.</p>
     <a class="btn" id="act" href="./waitlist.html">Join the waitlist</a>
   </div>
 </main>
@@ -65,14 +65,14 @@
 <footer>
   <div class="fcols">
     <div><a class="logo" href="./">Deviate Society</a><p class="ftag">Art commissioned by commoners.</p></div>
-    <nav aria-labelledby="fExplore"><p id="fExplore">Explore</p><a href="./">Home</a><a href="./thinking-aloud.html">Thinking aloud</a><a href="./daraz.html">Daraz</a><a href="./waitlist.html">Join the waitlist</a><a id="fAcc" href="./account.html">Patron login</a></nav>
+    <nav aria-labelledby="fExplore"><p id="fExplore">Explore</p><a href="./">Home</a><a href="./thinking-aloud.html">Thinking aloud</a><a href="./daraz.html">Daraz</a><a href="./patrons.html">Know about patrons</a><a href="./waitlist.html">Join the waitlist</a><a id="fAcc" href="./account.html">Patron login</a></nav>
     <nav aria-labelledby="fHello"><p id="fHello">Say hello</p><a href="mailto:simeenkaleem@gmail.com">Email Simeen</a><a href="https://simeenkaleem.substack.com/" target="_blank" rel="noopener">Simeen's Substack</a><a href="https://www.instagram.com/simeenkaleem/" target="_blank" rel="noopener">Simeen's Instagram</a></nav>
   </div>
   <p class="flegal">© 2026 H3i Technologies Private Limited</p>
 </footer>
 <script type="module">
 import { sb, getMe, el, day, plural, short, feed, tile, tabs } from './thinking.js';
-import { postBox } from './post.js';
+import { postBox, patronsOnly, askBox } from './post.js';
 const $ = id => document.getElementById(id), get = feed(), placeholders = [...$('list').children];
 const SHOWN = 5; // two big ones, then three small
 let who = 'all', signedIn = false;
@@ -89,13 +89,13 @@ tabs($('tabs'), who, w => { who = w; show(); });
 show();
 
 // Shown straight away to anyone who logged in on this device, and taken away again if they turn out to be signed out.
-function openAsk(name) { $('askH').textContent = `What's on your mind, ${name}?`; $('ask').hidden = false; $('foot').hidden = $('lede').hidden = true; }
+function openAsk(name, open) { askBox(name, open); $('foot').hidden = $('lede').hidden = true; }
 try { const n = localStorage.getItem('ds-name'); if (n && localStorage.getItem('sb-akekeyjspwqulnjrsopk-auth-token')) openAsk(n); } catch {}
 const me = await getMe();
 if (me.role) {
-  openAsk(me.name); $('post').onclick = postBox(me); $('post').disabled = false;
+  openAsk(me.name, postBox(me));
   signedIn = true; show();
-} else { $('ask').hidden = true; $('foot').hidden = $('lede').hidden = false; }
+} else { askBox('', patronsOnly()); $('foot').hidden = $('lede').hidden = false; }
 if (me.role === 'admin') {
   const { data } = await sb.rpc('my_drafts');
   if (data?.length) {
