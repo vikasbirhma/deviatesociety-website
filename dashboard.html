@@ -39,11 +39,6 @@ thead th{font-weight:500;color:var(--mute)}tbody th{font-weight:600}tbody tr{bor
 @media(max-width:860px){.nums{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}#doing>li:last-child,#visits>li:nth-child(n+3){grid-column:1/-1}}
 @media(max-width:600px){#nums,#doing{grid-template-columns:minmax(0,1fr)}.days{gap:2px}.nums .days li{flex-basis:16px}.days li:nth-child(even) span{visibility:hidden}}
 @media(max-width:430px){.nums li{padding:18px}.nums{gap:12px}}
-@media(max-width:1120px){
-  .months thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-  .months tbody tr,.months tbody th{display:block}.months tbody tr{padding:14px 0}.months tbody tr:first-child{border-top:0}
-  .months tbody th{padding:0 0 6px}.months td{display:flex;justify-content:space-between;gap:16px;padding:5px 0}.months td::before{content:attr(data-name);color:var(--mute)}
-}
 @media(max-width:600px){
   .book thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .book tbody tr,.book tbody th{display:block}.book tbody tr{padding:14px 0}.book tbody tr:first-child{border-top:0}
@@ -83,9 +78,6 @@ thead th{font-weight:500;color:var(--mute)}tbody th{font-weight:600}tbody tr{bor
       <ul class="nums" id="visits"></ul>
       <p class="how">On the 1st of each month, open <a href="https://cloud.umami.is" target="_blank" rel="noopener">Umami</a>, go to Settings, Data, Export, and choose <b>website_event.csv</b> here. The file is added up on your device, and only the totals are saved.</p>
     </div>
-    <div class="by" id="by" hidden><h2>Month by month</h2>
-      <p class="about">The same numbers side by side, to see what is growing.</p>
-      <div class="tbl months"><table><thead><tr id="cols"></tr></thead><tbody id="rows"></tbody></table></div></div>
   </section>
 </main>
 <script src="./patron-shell.js?v=5" data-end></script>
@@ -128,9 +120,9 @@ else {
 
 function draw(d) {
   const box = (title, value, about, of) => el('li', {}, el('h3', {}, title), el('p', { className: 'n' }, n(value), of && el('small', {}, ` of ${n(of)}`)), el('p', { className: 'd' }, about));
-  const rows = pairs => el('ul', { className: 'top5' }, pairs.slice(0, 6).map(([k, v]) => el('li', {}, el('span', {}, k), el('b', {}, n(v)))));
-  const list = (title, about, pairs) => el('li', {}, el('h3', {}, title), el('p', { className: 'd' }, about), pairs.length ? rows(pairs) : el('p', { className: 'd' }, 'None yet'));
-  // A box with its latest six months below the total. The table at the end has up to twelve.
+  const rows = pairs => el('ul', { className: 'top5' }, pairs.map(([k, v]) => el('li', {}, el('span', {}, k), el('b', {}, n(v)))));
+  const list = (title, about, pairs) => el('li', {}, el('h3', {}, title), el('p', { className: 'd' }, about), pairs.length ? rows(pairs.slice(0, 6)) : el('p', { className: 'd' }, 'None yet'));
+  // A box with its months below the total, up to the latest twelve.
   const monthly = (li, count) => { li.append(rows(d.months.map(m => [month(m.month, 'long'), count(m)]))); return li; };
   const days = new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'long', year: 'numeric' });
   const patrons = box('Patrons', d.patrons, `Counted by name. Between them they use ${n(d.emails)} emails to log in`);
@@ -175,12 +167,8 @@ function draw(d) {
   $('which').replaceChildren(...d.visitors.map(v => el('option', { value: v.month }, month(v.month, 'long'))));
   $('which').onchange = () => show(d.visitors.find(v => v.month === $('which').value));
   show(d.visitors[0]);
-  for (const m of d.months) { const v = d.visitors.find(v => v.month === m.month); m.visitors = v ? v.visitors : null; m.rate = rate(v); }
-  const cols = [['visitors', 'Visitors'], ['waitlist', 'Joined the waitlist'], ['rate', 'Sign-up rate'], ['logged_in', 'Patrons who logged in'], ['took_part', 'Patrons who took part'], ['thoughts', 'Thoughts'], ['comments', 'Comments'], ['introductions', 'Introductions'], ['offers', 'Offers to help']];
-  $('cols').replaceChildren(head('Month', 'col'), ...cols.map(c => head(c[1], 'col')));
-  $('rows').replaceChildren(...d.months.map(m => el('tr', {}, head(month(m.month, 'long'), 'row'), cols.map(([k, t]) => { const c = el('td', {}, k === 'rate' ? m[k] : m[k] === null ? '–' : n(m[k])); c.dataset.name = t; return c; }))));
   $('shapes')?.remove();
-  $('people').hidden = $('active').hidden = $('by').hidden = false;
+  $('people').hidden = $('active').hidden = false;
 }
 </script>
 </body>
