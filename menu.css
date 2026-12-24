@@ -1,9 +1,15 @@
+/* Every text size on the site. Use one of these rather than a new number.
+   Exceptions: the Home and Thinking aloud headline, the credit amount, 20px patrons' messages and letters in circles. */
+:root{
+--t-note:14px;--t-text:16px;--t-lead:clamp(16px,1.4vw,18px);--t-read:clamp(18px,1.5vw,20px);
+--h-title:clamp(42px,5.6vw,72px);--h-big:clamp(32px,4.4vw,60px);--h-section:clamp(32px,3.3vw,44px);--h-part:clamp(28px,3.3vw,44px);
+--h-box:clamp(28px,2.7vw,36px);--h-small:clamp(24px,2vw,26px);--h-logo:clamp(26px,3vw,40px)}
 /* The stitches carry on from where they were on the last page (set in menu.js). */
 .seam svg{animation-delay:var(--stitch,0s)}
 
 /* The menu built by menu.js, for patrons and for visitors: a row of links, or one Menu button where they don't fit. */
 .pmenu .pm-row{display:flex;gap:clamp(20px,2.4vw,36px)}
-.bar .pmenu a,.pmenu summary{display:inline-flex;align-items:center;min-height:44px;white-space:nowrap;font:500 clamp(16px,1.3vw,18px) Inter,system-ui,sans-serif;text-decoration:none;color:var(--mute)}
+.bar .pmenu a,.pmenu summary{display:inline-flex;align-items:center;min-height:44px;white-space:nowrap;font:500 var(--t-lead) Inter,system-ui,sans-serif;text-decoration:none;color:var(--mute)}
 .bar .pmenu a:hover{color:var(--ink)}
 .bar .pmenu a[aria-current]{color:var(--ink);text-decoration:underline;text-decoration-color:var(--k1);text-decoration-thickness:2px;text-underline-offset:8px}
 .pmenu details{display:none;position:relative}
