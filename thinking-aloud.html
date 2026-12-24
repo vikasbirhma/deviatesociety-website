@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Thinking aloud · Deviate Society</title>
-<meta name="description" content="Deviate Society is being built in public. Simeen or any patron can start a conversation, and everyone is welcome to read.">
+<meta name="description" content="Deviate Society is being built in public. Patrons can start and contribute to all conversations. Non-patrons are welcome to read.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="./thinking.css">
+<link rel="stylesheet" href="./menu.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -23,37 +24,40 @@
   <filter id="pencil" x="-3%" y="-8%" width="106%" height="116%"><feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="2" seed="3" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="2.6" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="3" seed="8"/><feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -4.2 3.5" result="m"/><feComposite in="d" in2="m" operator="in"/></filter>
 </defs></svg>
 
-<section class="top pad">
+<section class="top opening pad">
   <div class="bar">
     <a class="logo" href="./">Deviate Society</a>
     <nav class="menu" aria-label="Main"><a href="./thinking-aloud.html" aria-current="page">Thinking aloud</a>
-    <a id="acct" href="./account.html"><span class="wide">Patron login</span><span class="slim">Login</span></a>
-    <details class="um" id="um" hidden><summary><span class="av0" id="umI"></span><span id="umN"></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6l4 4 4-4"/></svg></summary><ul><li><a href="./account.html">My account</a></li><li><a href="./account.html#logout">Log out</a></li></ul></details></nav>
+    <a id="acct" href="./account.html"><span class="wide">Patron login</span><span class="slim">Login</span></a></nav>
   </div>
-  <h1><span class="sr">Thinking aloud. Open conversations. Built by patrons.</span><span aria-hidden="true">
+  <script src="./menu.js"></script>
+  <h1><span class="sr">Thinking aloud. Open conversations. Built by patrons. Deviate Society is being built in public.</span><span aria-hidden="true">
     <span class="ln">Thinking <span class="x">alone<svg viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M1 10C18 5 37 12 55 8S84 5 99 8C80 9 40 11 8 16C38 13 70 15 96 14"/></svg></span> <em>aloud</em></span>
-    <span class="ln"><span class="x">closed 1:1<svg viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M2 14C20 7 33 13 52 8S80 10 98 4M3 10C34 17 68 10 99 14"/></svg></span> <em>open</em> conversations</span>
+    <span class="ln"><span class="x">closed 1:1<svg viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M2 14C20 7 33 13 52 8S80 10 98 4M3 10C34 17 68 10 99 14"/></svg></span> <em>open</em> <span class="turn">conversations</span></span>
     <span class="ln">built by <span class="x">Simeen<svg viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M1 8C22 13 41 6 66 11S90 11 99 6"/></svg></span> <em>patrons</em></span>
     <svg class="rule" viewBox="0 0 100 8" preserveAspectRatio="none"><path d="M1 5C16 2 30 6 47 4S80 2 99 4"/></svg>
+    <span class="ln sub">Deviate Society is being built <em>in public</em></span>
   </span></h1>
-  <p class="lede">Deviate Society is being built in public. Simeen or any patron can start a conversation, and everyone is welcome to read.</p>
 </section>
 <div class="seam" aria-hidden="true"><svg><rect width="100%" height="100%" fill="url(#kantha)"/></svg></div>
 
 <main class="low pad">
+  <p class="intro" id="lede">Patrons can start and contribute to all conversations. Non-patrons are welcome to read.</p>
+  <!-- Opens a pop-up from post.js: to write in for patrons, or a way to log in for visitors. -->
+  <section class="ask" id="ask" hidden><h2></h2><button type="button" class="btn" id="post" disabled>Post your thought</button></section>
   <div class="drafts" id="drafts" hidden><h2>Your drafts</h2><ul class="list" id="draftList"></ul></div>
-  <div class="tabs" id="tabs" role="group" aria-label="Whose thoughts to show"><button type="button" aria-pressed="true" data-who="all">Everyone</button><button type="button" aria-pressed="false" data-who="simeen">Simeen</button><button type="button" aria-pressed="false" data-who="patrons">Patrons</button></div>
-  <!-- Placeholder rows, replaced by the real list as soon as the first thought is live. -->
-  <ul class="list" id="list">
-    <li><div class="row"><span>00 Dec</span><b>Why am I telling you all this?</b><span class="n">0 comments</span></div></li>
-    <li><div class="row"><span>00 Dec</span><b>Should we raise money from investors, or stay funded by patrons?</b><span class="n">0 comments</span></div></li>
-    <li><div class="row"><span>00 Dec</span><b>How do we make patrons feel like patrons?</b><span class="n">0 comments</span></div></li>
-    <li><div class="row"><span>00 Dec</span><b>Daraz, as it is being made</b><span class="n">0 comments</span></div></li>
+  <div class="tabs" id="tabs" role="group" aria-label="Whose thoughts to show"><button type="button" aria-pressed="true" data-who="all">Everyone</button><button type="button" aria-pressed="false" data-who="simeen">Simeen</button></div>
+  <!-- Placeholders, replaced by the real thoughts as soon as the first one is live. -->
+  <ul class="tiles" id="list">
+    <li class="tile big"><p class="when">Simeen · 00 Dec</p><h3>Why am I telling you all this?</h3><div class="ft"><span>0 comments</span></div></li>
+    <li class="tile big"><p class="when">Simeen · 00 Dec</p><h3>Should we raise money from investors, or stay funded by patrons?</h3><div class="ft"><span>0 comments</span></div></li>
+    <li class="tile small"><p class="when">Simeen · 00 Dec</p><h3>How do we make patrons feel like patrons?</h3><div class="ft"><span>0 comments</span></div></li>
+    <li class="tile small"><p class="when">Simeen · 00 Dec</p><h3>Daraz, as it is being made</h3><div class="ft"><span>0 comments</span></div></li>
   </ul>
   <p class="none" id="none" role="status"></p>
-  <button class="lk more" id="older" hidden>Show older thoughts</button>
-  <div class="foot">
-    <p id="rules">Only patrons can comment or start a conversation. Join the waitlist to become one when the next commission opens.</p>
+  <a class="btn more" id="all" href="./all-thoughts.html" hidden>See all thoughts</a>
+  <div class="foot" id="foot">
+    <p id="rules">Only patrons can comment or post a thought. Join the waitlist to become one when the next commission opens.</p>
     <a class="btn" id="act" href="./waitlist.html">Join the waitlist</a>
   </div>
 </main>
@@ -61,54 +65,37 @@
 <footer>
   <div class="fcols">
     <div><a class="logo" href="./">Deviate Society</a><p class="ftag">Art commissioned by commoners.</p></div>
-    <nav aria-labelledby="fExplore"><p id="fExplore">Explore</p><a href="./">Home</a><a href="https://simeenkaleem.substack.com/p/what-can-we-commoners-do-for-the" target="_blank" rel="noopener">Daraz</a><a href="./waitlist.html">Join the waitlist</a><a id="fAcc" href="./account.html">Patron login</a></nav>
-    <nav aria-labelledby="fHello"><p id="fHello">Say hello</p><a href="mailto:simeenkaleem@gmail.com">Email Simeen</a><a href="https://simeenkaleem.substack.com/" target="_blank" rel="noopener">Simeen's Substack</a><a href="https://www.instagram.com/simeenkaleem/" target="_blank" rel="noopener">Simeen's Instagram</a></nav>
+    <nav aria-labelledby="fExplore"><p id="fExplore">Explore</p><a href="./">Home</a><a href="./thinking-aloud.html">Thinking aloud</a><a href="./daraz.html">Daraz</a><a href="./patrons.html">Know about patrons</a><a href="./waitlist.html">Join the waitlist</a><a id="fAcc" href="./account.html">Patron login</a></nav>
+    <nav aria-labelledby="fHello"><p id="fHello">Say hello</p><a href="mailto:simeen@deviatesociety.com">Email Simeen</a><a href="https://simeenkaleem.substack.com/" target="_blank" rel="noopener">Simeen's Substack</a><a href="https://www.instagram.com/simeenkaleem/" target="_blank" rel="noopener">Simeen's Instagram</a></nav>
   </div>
   <p class="flegal">© 2026 H3i Technologies Private Limited</p>
 </footer>
-<script>try{if(localStorage.getItem('sb-akekeyjspwqulnjrsopk-auth-token')&&localStorage.getItem('ds-name')){document.getElementById('fAcc').textContent='My account';const n=localStorage.getItem('ds-name');
-document.getElementById('acct').hidden=true;const u=document.getElementById('um');u.hidden=false;
-document.getElementById('umN').textContent=n;document.getElementById('umI').textContent=n.trim()[0]?.toUpperCase()||'';
-document.addEventListener('click',e=>{if(!u.contains(e.target))u.open=false})}}catch(e){}</script>
 <script type="module">
-import { sb, getMe, el, day, plural } from './thinking.js';
-const $ = id => document.getElementById(id), PAGE = 20;
-const short = (s, n = 140) => { s = s.replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n).replace(/\s+\S*$/, '') + '…' : s; };
-function row(t) {
-  const note = [t.author, t.pinned && 'Pinned', t.minutes > 2 && `${t.minutes} min read`].filter(Boolean).join(' · ');
-  return el('li', {}, el('a', { className: 'row', href: `./thought.html?id=${t.id}` },
-    el('span', {}, day(t.published_at)), el('b', {}, t.title || short(t.excerpt), note && el('small', {}, note)),
-    el('span', { className: 'n' }, plural(t.comments, 'comment'))));
-}
-const all = [], placeholders = [...$('list').children]; // placeholder rows stay until the first real thought
-let who = 'all', limit = PAGE, done = false, failed = false;
-const mine = t => who === 'all' || t.by_admin === (who === 'simeen');
+import { sb, getMe, el, day, plural, short, feed, tile, tabs } from './thinking.js';
+import { postBox, patronsOnly, askBox } from './post.js';
+const $ = id => document.getElementById(id), get = feed(), placeholders = [...$('list').children];
+const SHOWN = 5; // two big ones, then three small
+let who = 'all', signedIn = false;
 async function show() {
-  const asked = who; $('older').disabled = true;
-  // Fetch until there is one more than fits, so we know whether to offer older ones.
-  while (!done && !failed && all.filter(mine).length <= limit) {
-    const { data, error } = await sb.rpc('list_thoughts', { p_limit: 100, p_offset: all.length });
-    if (error) { failed = true; break; }
-    all.push(...data); done = data.length < 100;
-  }
-  $('older').disabled = false;
+  const asked = who, { items, done, error } = await get(who, SHOWN + 1);
   if (asked !== who) return;
-  const found = all.filter(mine);
-  $('list').replaceChildren(...(all.length ? found.slice(0, limit).map(row) : who === 'patrons' ? [] : placeholders));
-  $('list').hidden = !$('list').children.length;
-  $('none').textContent = !$('list').hidden ? '' : who === 'patrons' ? 'No patron has started a conversation yet.' : 'Simeen has not posted a thought yet.';
-  $('older').hidden = found.length <= limit;
+  $('list').replaceChildren(...(items.length ? items.slice(0, SHOWN).map((t, i) => tile(t, i < 2 ? 'big' : 'small', signedIn)) : placeholders));
+  $('none').textContent = error && !items.length ? 'The thoughts didn\'t load. Please refresh.' : '';
+  $('all').hidden = items.length <= SHOWN;
+  $('all').textContent = `See all ${done ? plural(items.length, 'thought') : 'thoughts'}${who === 'simeen' ? ' by Simeen' : ''}`;
+  $('all').href = './all-thoughts.html' + (who === 'simeen' ? '?who=simeen' : '');
 }
-$('older').addEventListener('click', () => { limit += PAGE; show(); });
-$('tabs').addEventListener('click', e => {
-  const b = e.target.closest('button'); if (!b) return;
-  who = b.dataset.who; limit = PAGE;
-  for (const x of $('tabs').children) x.setAttribute('aria-pressed', x === b);
-  show();
-});
+tabs($('tabs'), who, w => { who = w; show(); });
 show();
+
+// Shown straight away to anyone who logged in on this device, and taken away again if they turn out to be signed out.
+function openAsk(name, open) { askBox(name, open); $('foot').hidden = $('lede').hidden = true; }
+try { const n = localStorage.getItem('ds-name'); if (n && localStorage.getItem('sb-akekeyjspwqulnjrsopk-auth-token')) openAsk(n); } catch {}
 const me = await getMe();
-if (me.role) { $('act').href = './write.html'; $('rules').textContent = 'Start a conversation of your own, or open one above to comment.'; $('act').textContent = me.role === 'admin' ? 'Write a thought' : 'Start a conversation'; }
+if (me.role) {
+  openAsk(me.name, postBox(me));
+  signedIn = true; show();
+} else { askBox('', patronsOnly()); $('foot').hidden = $('lede').hidden = false; }
 if (me.role === 'admin') {
   const { data } = await sb.rpc('my_drafts');
   if (data?.length) {

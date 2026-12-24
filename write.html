@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="./thinking.css">
+<link rel="stylesheet" href="./menu.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -28,19 +29,15 @@
   <div class="bar">
     <a class="logo" href="./">Deviate Society</a>
     <nav class="menu" aria-label="Main"><a href="./thinking-aloud.html">Thinking aloud</a>
-    <a id="acct" href="./account.html"><span class="wide">Patron login</span><span class="slim">Login</span></a>
-    <details class="um" id="um" hidden><summary><span class="av0" id="umI"></span><span id="umN"></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6l4 4 4-4"/></svg></summary><ul><li><a href="./account.html">My account</a></li><li><a href="./account.html#logout">Log out</a></li></ul></details></nav>
+    <a id="acct" href="./account.html"><span class="wide">Patron login</span><span class="slim">Login</span></a></nav>
   </div>
+  <script src="./menu.js"></script>
   <div class="col"><p class="meta" id="wait">Loading…</p>
   <div id="login" hidden><h1 style="font:400 48px/1.05 var(--s);margin:0 0 16px">Please log in to write</h1><p>Only Simeen and patrons can write here.</p><a class="btn" id="go" href="./account.html">Log in</a></div>
   <form class="write" id="f" hidden>
     <h1 id="h"></h1>
     <label>Title, if it needs one<input type="text" id="title" maxlength="200"></label>
     <label><span id="ask"></span><textarea id="body" maxlength="100000"></textarea></label>
-    <div id="photoBox" class="photo" hidden>
-      <div id="has" hidden><img id="pic" alt=""><label>What does the photo show? <input type="text" id="alt" maxlength="300"></label><button type="button" class="lk q" id="drop">Take the photo out</button></div>
-      <label id="add">Add a photo, if you have one<input type="file" id="file" accept="image/*"></label>
-    </div>
     <p id="name" class="meta"></p>
     <p class="msg" id="m" role="alert"></p>
     <div class="acts"><button class="btn" id="post">Post</button><button type="button" class="lk" id="draft" hidden>Save as draft</button><a class="lk q" href="./thinking-aloud.html" id="cancel">Cancel</a><span class="meta" id="saved" role="status" style="margin:0"></span></div>
@@ -50,57 +47,26 @@
 <footer>
   <div class="fcols">
     <div><a class="logo" href="./">Deviate Society</a><p class="ftag">Art commissioned by commoners.</p></div>
-    <nav aria-labelledby="fExplore"><p id="fExplore">Explore</p><a href="./">Home</a><a href="https://simeenkaleem.substack.com/p/what-can-we-commoners-do-for-the" target="_blank" rel="noopener">Daraz</a><a href="./waitlist.html">Join the waitlist</a><a id="fAcc" href="./account.html">Patron login</a></nav>
-    <nav aria-labelledby="fHello"><p id="fHello">Say hello</p><a href="mailto:simeenkaleem@gmail.com">Email Simeen</a><a href="https://simeenkaleem.substack.com/" target="_blank" rel="noopener">Simeen's Substack</a><a href="https://www.instagram.com/simeenkaleem/" target="_blank" rel="noopener">Simeen's Instagram</a></nav>
+    <nav aria-labelledby="fExplore"><p id="fExplore">Explore</p><a href="./">Home</a><a href="./thinking-aloud.html">Thinking aloud</a><a href="./daraz.html">Daraz</a><a href="./patrons.html">Know about patrons</a><a href="./waitlist.html">Join the waitlist</a><a id="fAcc" href="./account.html">Patron login</a></nav>
+    <nav aria-labelledby="fHello"><p id="fHello">Say hello</p><a href="mailto:simeen@deviatesociety.com">Email Simeen</a><a href="https://simeenkaleem.substack.com/" target="_blank" rel="noopener">Simeen's Substack</a><a href="https://www.instagram.com/simeenkaleem/" target="_blank" rel="noopener">Simeen's Instagram</a></nav>
   </div>
   <p class="flegal">© 2026 H3i Technologies Private Limited</p>
 </footer>
-<script>try{if(localStorage.getItem('sb-akekeyjspwqulnjrsopk-auth-token')&&localStorage.getItem('ds-name')){document.getElementById('fAcc').textContent='My account';const n=localStorage.getItem('ds-name');
-document.getElementById('acct').hidden=true;const u=document.getElementById('um');u.hidden=false;
-document.getElementById('umN').textContent=n;document.getElementById('umI').textContent=n.trim()[0]?.toUpperCase()||'';
-document.addEventListener('click',e=>{if(!u.contains(e.target))u.open=false})}}catch(e){}</script>
 <script type="module">
-import { sb, getMe, photoUrl, problem, loginLink } from './thinking.js';
+import { sb, getMe, problem, loginLink } from './thinking.js';
 const $ = id => document.getElementById(id);
-let id = Number(new URLSearchParams(location.search).get('id')) || null, photo = null, live = false;
+let id = Number(new URLSearchParams(location.search).get('id')) || null, photo = {}, live = false;
 const me = await getMe(), admin = me.role === 'admin';
 const key = () => `ds-writing-${me.role}-${id || 'new'}`; // a copy on this device, in case the page closes
 const keep = () => { try { localStorage.setItem(key(), JSON.stringify({ title: $('title').value, body: $('body').value })); } catch {} };
 const forget = k => { try { localStorage.removeItem(k); } catch {} };
 const fail = text => { $('wait').textContent = text; $('wait').hidden = false; $('f').hidden = true; };
 
-function showPhoto() {
-  $('has').hidden = !photo; $('add').hidden = !!photo;
-  if (photo) $('pic').src = photoUrl(photo);
-}
-// Makes the photo a sensible size. Redrawing it also drops hidden details such as where it was taken.
-async function shrink(file) {
-  const img = await createImageBitmap(file), k = Math.min(1, 2000 / Math.max(img.width, img.height));
-  const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
-  const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
-  return new Promise((ok, no) => c.toBlob(b => b ? ok(b) : no(new Error('blob')), 'image/jpeg', .86));
-}
-let uploading = false;
-$('file').addEventListener('change', async () => {
-  const file = $('file').files[0]; if (!file) return;
-  uploading = true; $('m').textContent = ''; $('saved').textContent = 'Adding the photo…';
-  let small;
-  try { small = await shrink(file); } catch { $('m').textContent = 'This photo can\'t be opened here. Please try a JPG or PNG.'; }
-  if (small) {
-    const path = crypto.randomUUID() + '.jpg';
-    const { error } = await sb.storage.from('thoughts').upload(path, small, { contentType: 'image/jpeg', cacheControl: '31536000' });
-    if (error) $('m').textContent = 'The photo didn\'t upload. Please try again.'; else { photo = path; showPhoto(); }
-  }
-  uploading = false; $('file').value = ''; $('saved').textContent = '';
-});
-$('drop').addEventListener('click', () => { photo = null; $('alt').value = ''; showPhoto(); });
-
 async function save(publish) {
-  if (uploading) return void ($('m').textContent = 'Please wait for the photo to finish.');
   if (publish && !$('body').value.trim()) { $('m').textContent = 'Please write something first.'; return $('body').focus(); }
   $('post').disabled = $('draft').disabled = true; $('m').textContent = ''; $('saved').textContent = '';
   try {
-    const { data, error } = await sb.rpc('save_thought', { p_id: id, p_title: $('title').value, p_body: $('body').value, p_photo_path: photo, p_photo_alt: $('alt').value, p_publish: publish });
+    const { data, error } = await sb.rpc('save_thought', { p_id: id, p_title: $('title').value, p_body: $('body').value, p_publish: publish, ...photo });
     if (error) throw error;
     forget(key());
     if (publish) return void (location.href = `./thought.html?id=${data}`);
@@ -117,15 +83,15 @@ async function start() {
     const { data, error } = await sb.rpc('get_thought', { p_id: id });
     if (error) return fail('This didn\'t load. Please refresh.');
     if (!data?.mine) return fail('You can only change what you wrote.');
-    live = !!data.published_at; $('title').value = data.title || ''; $('body').value = data.body; photo = data.photo_path; $('alt').value = data.photo_alt || '';
+    live = !!data.published_at; $('title').value = data.title || ''; $('body').value = data.body; photo = { p_photo_path: data.photo_path, p_photo_alt: data.photo_alt }; // a photo added earlier stays
   }
   try { const k = JSON.parse(localStorage.getItem(key())); if (k && (k.body !== $('body').value || k.title !== $('title').value)) { $('title').value = k.title; $('body').value = k.body; $('saved').textContent = 'We brought back what you were writing.'; } } catch {}
   $('h').textContent = id ? 'Edit' : admin ? 'Think aloud' : 'Start a conversation';
   $('ask').textContent = admin ? 'What are you thinking about?' : 'What would you like to talk about with Simeen and other patrons?';
   $('post').textContent = live ? 'Save changes' : 'Post';
-  $('photoBox').hidden = !admin; $('draft').hidden = !admin || live; if (live) $('cancel').href = `./thought.html?id=${id}`;
-  $('name').textContent = `Everyone will see this as from ${me.name}.`;
-  showPhoto(); $('wait').hidden = true; $('f').hidden = false;
+  $('draft').hidden = !admin || live; if (live) $('cancel').href = `./thought.html?id=${id}`;
+  $('name').textContent = `Everyone will see this under your first name, ${me.name}.`;
+  $('wait').hidden = true; $('f').hidden = false;
   $('f').addEventListener('input', keep);
 }
 start();

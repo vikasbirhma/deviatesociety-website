@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Deviate Society home</title>
-<meta name="claude:search" content="Homepage of a patron-funded wearable art collective. The headline is set in an elegant serif, with words crossed out by hand and corrected in red italics, and says the first commission is fully subscribed. Below are two buttons, a waitlist count and a wall of patron messages.">
+<title>Deviate Society: wearable art commissioned by commoners</title>
+<meta name="description" content="Wearable art designed by artists and commissioned by ordinary people. Our first commission, Daraz, is fully subscribed. Join the waitlist for the next one.">
+<meta name="claude:search" content="Homepage of a patron-funded wearable art collective. The headline is set in an elegant serif, with words crossed out by hand and corrected in red italics, and says the first commission is fully subscribed. The menu has Thinking aloud circled in red. Below are an introduction, three ways on (Thinking aloud, the Daraz commission, the waitlist) and a wall of patron messages.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap">
 <style>
@@ -26,7 +27,7 @@ a{color:inherit}
 /* Corrected headline: words struck out by hand, corrections in red italics. No animation.
    #pencil gives the strikes and the short line a pencil edge. */
 h1{margin:clamp(36px,6vh,96px) 0 0;text-align:center;font:400 clamp(28px,min(5vw,8.2vh),94px)/1.08 "Instrument Serif",Georgia,serif;letter-spacing:-.01em}
-.ln{display:block}
+.ln{display:block;line-height:1.26}.sub{line-height:1.2}
 .ln em{color:var(--k1);font-style:italic}
 .x{position:relative;display:inline-block;white-space:nowrap;color:var(--mute);margin-inline:.05em}.x~em{margin-left:.05em}
 .x svg{position:absolute;left:-4%;top:calc(50% - .17em);width:108%;height:.5em;overflow:visible;filter:url(#pencil)}
@@ -35,28 +36,42 @@ h1{margin:clamp(36px,6vh,96px) 0 0;text-align:center;font:400 clamp(28px,min(5vw
 .rule path{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;vector-effect:non-scaling-stroke}
 .sub{font-size:.56em}.sub em{white-space:nowrap}
 .logo,.menu a{white-space:nowrap}
-.menu{display:flex;align-items:center;gap:clamp(16px,2.4vw,32px)}.menu>a{display:inline-flex;align-items:center;min-height:44px}.menu>a[hidden]{display:none}
+.menu{display:flex;align-items:center;gap:clamp(20px,3.2vw,44px)}.menu>a{display:inline-flex;align-items:center;min-height:44px}.menu>a[hidden]{display:none}
 .slim{display:none}
-.open{margin:clamp(18px,3vh,36px) 0 0;text-align:center;text-wrap:balance;font-size:clamp(16px,1.36vw,21px);line-height:1.5;color:var(--mute)}
-.open a{color:light-dark(#b01c38,#ff6b81);font-weight:500;text-underline-offset:4px}.open a:hover{color:var(--ink)}
-@media(max-width:600px){.wide{display:none}.slim{display:inline}.menu .um summary>span:not(.av0){display:none}.hero .top .open{margin-top:14px}}
+/* Thinking aloud, circled by hand in the menu, with arrows where there is room */
+.bar a.ring{position:relative;display:inline-flex;align-items:center;min-height:44px;color:var(--ink)}.bar a.ring:hover{color:var(--k1)}
+.ring svg{position:absolute;overflow:visible;pointer-events:none}
+.ring path{fill:none;stroke:var(--k1);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.ring .loop{left:-16px;top:0;width:calc(100% + 32px);height:100%}
+.ring .arr{left:calc(50% - 90px);top:46px;width:180px;height:44px}
+@media(max-width:600px){.bar .logo{font-size:26px}.bar .menu a{font-size:15px}.ring .arr{display:none}.ring path{stroke-width:1.8}.ring .loop{left:-8px;top:3px;width:calc(100% + 16px);height:38px}}
+@media(max-width:600px){.wide{display:none}.slim{display:inline}}
 @media(max-width:374px){.bar{gap:10px}.bar .logo{font-size:23px}.menu{gap:12px}.bar .menu a{font-size:14px}}
-@media(max-width:600px){h1{font-size:8vw;margin-top:28px}.sub{font-size:.72em}.x path,.rule path{stroke-width:1.4}.hero .low{padding-top:18px}.hero .top{padding-block:14px 14px}.hero .row{gap:18px}}
+@media(max-width:600px){h1{font-size:8vw;margin-top:28px}.sub{font-size:.72em}.x path,.rule path{stroke-width:1.4}.ln{line-height:1.08}.hero .low{padding-top:18px}.hero .top{padding-block:14px 14px}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .seam{height:72px;position:relative;background:linear-gradient(var(--top) 50%,var(--low) 50%);overflow:hidden}
 .seam svg{position:absolute;top:0;left:0;height:72px;width:calc(100% + 240px);animation:stitch 40s linear infinite}
 @keyframes stitch{to{transform:translateX(-240px)}}
-.low{padding-block:clamp(22px,3.8vh,56px);display:flex;flex-direction:column;justify-content:space-between;gap:clamp(28px,5vh,48px)}
-.row{display:flex;flex-direction:column;gap:clamp(18px,3vh,36px);align-items:flex-start}
-.row p{margin:0;max-width:none;font-size:clamp(16px,1.36vw,21px);line-height:1.5;color:var(--mute)}
-.acts{display:flex;flex-wrap:wrap;gap:12px}
+.low{padding-block:clamp(20px,3vh,40px) clamp(40px,7vh,72px);display:flex;flex-direction:column;gap:clamp(32px,5vh,52px)}
+.intro{margin:0;font-size:clamp(16px,1.36vw,21px);line-height:1.5;color:var(--mute)}
+/* Three ways on, as on the Daraz page. Only Thinking aloud has the solid button. */
+.paths{display:grid;grid-template-columns:repeat(3,1fr)}
+.paths section{display:flex;flex-direction:column;align-items:flex-start;padding-inline:clamp(20px,2.6vw,40px)}
+.paths section:first-child{padding-left:0}.paths section:last-child{padding-right:0}
+.paths section+section{border-left:1.5px dashed var(--k1)}
+.paths p{margin:0;color:var(--mute)}
+.paths h2{margin:4px 0 8px;font:400 clamp(28px,2.6vw,40px)/1.1 "Instrument Serif",Georgia,serif}
+.paths h2+p{margin-bottom:20px;max-width:26em}.paths .btn{margin-top:auto}
+@media(max-width:800px){.paths{grid-template-columns:1fr}.paths section,.paths section:first-child,.paths section:last-child{padding:26px 0}
+.paths section:first-child{padding-top:0}.paths section:last-child{padding-bottom:0}
+.paths section+section{border-left:0;border-top:1.5px dashed var(--k1)}}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font:500 16px Inter,sans-serif;text-decoration:none;cursor:pointer;border:1.5px solid var(--ink);background:transparent;color:var(--ink);transition:background .2s,color .2s}
 .btn.solid{background:var(--ink);color:var(--top)}
 .btn:hover{background:var(--accent);border-color:var(--accent);color:#fff}
 .btn svg{width:16px;height:16px}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 /* patron comments: moving columns down the right side */
-.wall{display:grid;gap:16px;overflow:hidden;height:min(92vh,1000px);padding-inline:max(6vw,20px);
+.wall{display:grid;align-items:start;gap:16px;overflow:hidden;height:min(92vh,1000px);padding-inline:max(6vw,20px);
  -webkit-mask-image:linear-gradient(transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(transparent,#000 9%,#000 91%,transparent)}
 .wcol{animation:rise var(--d,300s) linear infinite}
 .wcol.down{animation-direction:reverse}
@@ -77,12 +92,21 @@ span.av:empty{background:transparent;border:1.5px dashed var(--rule)}
 .wnote b{font-weight:600;color:var(--ink)}
 .draft{display:block;margin-top:6px;font-size:13px}
 .voices{padding-block:clamp(48px,8vh,96px) 0;border-top:1.5px dashed var(--rule)}
+.next{margin:0;text-align:center;padding-block:clamp(36px,6vh,56px) clamp(48px,8vh,80px)}
+.next a{font:400 clamp(30px,3.1vw,46px)/1.25 "Instrument Serif",Georgia,serif;text-decoration-color:var(--k1);text-decoration-thickness:1.5px;text-underline-offset:.2em}.next a:hover{color:var(--k1)}
+.vtop h2,.vtop .wnote{grid-column:1}.vtop .btn{grid-area:1/2/3/3}
+/* The pop-up with every patron message */
+.all{width:min(1080px,calc(100vw - 40px));height:calc(100dvh - 40px);margin:auto;padding:0;border:0;border-radius:24px;background:var(--low);color:var(--ink);overflow-y:auto;overscroll-behavior:contain}
+.all::backdrop{background:rgba(22,19,26,.55)}html:has(.all[open]){overflow:hidden}
+.all .hd{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 32px;background:var(--low)}
+.all h2{margin:0;font:400 clamp(32px,3vw,42px)/1.1 "Instrument Serif",Georgia,serif;outline:0}
+.all .shut{flex:none;width:44px;height:44px;margin-right:-10px;border:0;background:none;color:inherit;cursor:pointer;display:grid;place-items:center}.all .shut svg{width:20px}
+.all .msgs{columns:2;column-gap:16px;padding:4px 32px 24px}.all .v{break-inside:avoid;box-shadow:none}
+@media(max-width:700px){.all{width:100%;max-width:none;height:calc(100dvh - 32px);max-height:none;margin:auto 0 0;border-radius:24px 24px 0 0}.all .hd{padding:12px 20px}.all .msgs{columns:1;padding:4px 20px 20px}}
 .voices h2{font:400 clamp(34px,4.4vw,60px)/1 "Instrument Serif",Georgia,serif;margin:0 0 12px}
-.vtop{display:flex;flex-wrap:wrap;gap:12px 40px;align-items:flex-end;justify-content:space-between;margin-bottom:clamp(24px,4vh,40px)}
-.more{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--mute);text-decoration:none;margin-top:4px}
-.more:hover{color:var(--ink)}
+.vtop{display:grid;grid-template-columns:1fr auto;gap:12px 32px;align-items:end;margin-bottom:clamp(24px,4vh,40px)}
+@media(max-width:600px){.vtop{grid-template-columns:1fr}.vtop .btn{grid-area:auto;margin-top:4px;justify-self:start;width:auto}}
 @media(prefers-reduced-motion:reduce){.wcol{animation:none}.wall{overflow-y:auto}}
-.count{margin:0;font-size:15px;color:var(--mute)}.count b{font-weight:600;color:var(--ink)}
 footer{background:var(--top);font-size:16px;color:var(--ink);padding:clamp(40px,5vw,60px) max(6vw,20px) 26px}
 .fcols{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:32px 48px}
 .fcols .logo{display:inline-block;font-size:clamp(34px,3.2vw,40px);text-decoration:none;color:var(--ink)}
@@ -94,17 +118,10 @@ footer{background:var(--top);font-size:16px;color:var(--ink);padding:clamp(40px,
 .flegal{margin:clamp(28px,3.5vw,44px) 0 0;padding-top:18px;border-top:1.5px dashed var(--rule,light-dark(#e3c3bc,#4a2c38));font-size:14px;color:var(--mute)}
 @media(max-width:700px){.fcols{grid-template-columns:1fr 1fr;gap:32px 20px}.fcols>div{grid-column:1/-1}}
 
-@media(max-width:600px){.hero{grid-template-rows:auto auto 1fr}.row{align-items:stretch}.acts,.btn{width:100%}.btn{justify-content:center}}
+@media(max-width:600px){.hero{grid-template-rows:auto auto 1fr}.btn{width:100%}.btn{justify-content:center}}
 @media(prefers-reduced-motion:reduce){.seam svg{animation:none}.btn{transition:none}}
-.um{position:relative}
-.um summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font:500 clamp(16px,1.3vw,18px) Inter,sans-serif;color:var(--ink)}
-.um summary::-webkit-details-marker{display:none}
-.um summary svg{width:14px;height:14px;transition:transform .2s}.um[open] summary svg{transform:rotate(180deg)}
-.um .av0{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--k2);color:#fff;font:600 12px Inter,sans-serif}
-.um ul{position:absolute;right:0;top:calc(100% + 10px);z-index:20;list-style:none;margin:0;padding:6px;min-width:180px;background:light-dark(#fff,#201a22);border-radius:14px;box-shadow:0 12px 32px rgba(40,10,20,.18);outline:1.5px dashed light-dark(rgba(194,33,63,.4),rgba(255,107,129,.4));outline-offset:-5px}
-.um li a,.um li button{display:block;width:100%;text-align:left;padding:10px 14px;border-radius:9px;font:500 15px Inter,sans-serif;color:var(--ink);background:none;border:0;cursor:pointer;text-decoration:none}
-.um li a:hover,.um li button:hover{background:light-dark(#f4d9d3,#2a1720);color:var(--ink)}
 </style>
+<link rel="stylesheet" href="./menu.css">
 </head>
 <body>
 
@@ -112,18 +129,17 @@ footer{background:var(--top);font-size:16px;color:var(--ink);padding:clamp(40px,
 <section class="top pad">
   <div class="bar">
     <span class="logo">Deviate Society</span>
-    <nav class="menu" aria-label="Main"><a href="./thinking-aloud.html">Thinking aloud</a>
-    <a id="acct" href="./account.html"><span class="wide">Patron login</span><span class="slim">Login</span></a>
-    <details class="um" id="um" hidden><summary><span class="av0" id="umI"></span><span id="umN"></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6l4 4 4-4"/></svg></summary><ul><li><a href="./account.html">My account</a></li><li><a href="./account.html#logout">Log out</a></li></ul></details></nav>
+    <nav class="menu" aria-label="Main"><a class="ring" href="./thinking-aloud.html">Thinking aloud<svg class="loop" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M62 3C30 0 3 7 2 20C1 34 32 39 58 37C84 35 99 28 98 18C97 7 70 1 34 5"/></svg><svg class="arr" viewBox="0 0 180 44" aria-hidden="true"><path d="M8 40C16 28 26 18 38 9M25 9C30 8 34 8 39 8C38 13 36 17 34 21M91 42C90 31 90 21 91 9M83 18C86 14 88 11 91 7C94 11 97 14 100 17M172 39C163 29 154 19 143 10M147 22C145 17 143 13 142 9C147 9 151 9 156 11"/></svg></a>
+    <a id="acct" href="./account.html"><span class="wide">Patron login</span><span class="slim">Login</span></a></nav>
   </div>
+  <script src="./menu.js"></script>
   <h1><span class="sr">Wearable art designed by artists, commissioned by commoners. Our first commission is fully subscribed.</span><span aria-hidden="true">
     <span class="ln"><em>Wearable</em> art</span>
     <span class="ln">designed by <span class="x">designers<svg viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M1 10C18 5 37 12 55 8S84 5 99 8C80 9 40 11 8 16C38 13 70 15 96 14"/></svg></span> <em>artists</em></span>
-    <span class="ln">commissioned by <span class="x">royals<svg viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M1 8C22 13 41 6 66 11S90 11 99 6"/></svg></span> <span class="x">billionaires<svg viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M2 14C20 7 33 13 52 8S80 10 98 4M3 10C34 17 68 10 99 14"/></svg></span> <em>commoners</em></span>
+    <span class="ln">commissioned by <span class="x">royals<svg viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M1 8C22 13 41 6 66 11S90 11 99 6"/></svg></span>/<span class="x">billionaires<svg viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M2 14C20 7 33 13 52 8S80 10 98 4M3 10C34 17 68 10 99 14"/></svg></span> <em>commoners</em></span>
     <svg class="rule" viewBox="0 0 100 8" preserveAspectRatio="none"><path d="M1 5C16 2 30 6 47 4S80 2 99 4"/></svg>
     <span class="ln sub">Our first commission is <span class="x">open<svg viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M0 13C30 6 62 12 100 5M6 6C36 11 68 9 97 14"/></svg></span> <em>fully subscribed!</em></span>
   </span></h1>
-  <p class="open">We are building this in public. <a href="./thinking-aloud.html">Read what Simeen is thinking about</a></p>
 </section>
 
 <div class="seam" aria-hidden="true">
@@ -131,31 +147,35 @@ footer{background:var(--top);font-size:16px;color:var(--ink);padding:clamp(40px,
 </div>
 
 <section class="low pad">
-  <div class="row">
-    <p>Deviate Society is an experiment orchestrated by Simeen Kaleem, where ordinary people come together to patronage an art. Patrons commit money upfront without knowing what the final designs in the collection would be. The artists get the time and resources to decide what gets made, and each patron, in return, gets an exquisite commissioned piece of art to wear. For our first commission, 250 patrons have put in ₹4,000 each to bring Daraz to life.</p>
-    <div class="acts">
-      <a class="btn" id="daraz" href="https://simeenkaleem.substack.com/p/what-can-we-commoners-do-for-the" target="_blank" rel="noopener">Explore our first commission <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-      <a class="btn solid" id="open" href="./waitlist.html">Join the waitlist</a>
-    </div>
-    <p class="count"><span id="count" hidden><b id="countN"></b> people are on the waitlist for the next commission</span></p>
+  <p class="intro">Deviate Society is an experiment orchestrated by Simeen Kaleem, where ordinary people come together to patronage an art. Patrons commit money upfront without knowing what the final designs in the collection will be. The artists get the time and resources to decide what gets made, and each patron gets, in return, an exquisite commissioned piece of art to wear. For our first commission, we opened 250 spots for patronage of the Daraz art form, which were fully subscribed within two weeks.</p>
+  <div class="paths">
+    <section><p>Curious?</p><h2>Think aloud with patrons</h2><p>The doubts, dilemmas and decisions behind Deviate Society, shared as they happen.</p><a class="btn solid" href="./thinking-aloud.html">Read our thoughts</a></section>
+    <section><p>New to Deviate Society?</p><h2>Explore our first commission</h2><p>Know about Daraz and the patronage structure.</p><a class="btn" id="daraz" href="./daraz.html">Explore Daraz</a></section>
+    <section><p>Want to be a patron?</p><h2>Be first for the next</h2><p id="count">Leave your details and we'll write to you when the next commission opens.</p><a class="btn" id="open" href="./waitlist.html">Join the waitlist</a></section>
   </div>
-  <a class="more" href="#voices">Read what patrons wrote <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3v10M4 9l4 4 4-4"/></svg></a>
 </section>
 </div>
 
 <section class="voices" id="voices">
   <div class="vtop pad">
-    <h2>In our patrons' words</h2>
-    <p class="wnote">Messages patrons sent Simeen on different social media platforms.</p>
+    <h2>Our patrons' words</h2>
+    <p class="wnote">Messages patrons sent Simeen on WhatsApp and Instagram.</p>
+    <button type="button" class="btn" id="readAll">Read all messages</button>
   </div>
   <div class="wall" id="wall" tabindex="0" aria-label="Messages from patrons. Hover or focus to pause."></div>
+  <p class="next pad"><a href="./thinking-aloud.html">See what we're thinking aloud right now</a></p>
 </section>
+
+<dialog class="all" id="all" aria-labelledby="allH">
+  <div class="hd"><h2 id="allH" tabindex="-1" autofocus>Our patrons' words</h2><button type="button" class="shut" id="allX" aria-label="Close"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg></button></div>
+  <div class="msgs" id="msgs"></div>
+</dialog>
 
 <footer>
   <div class="fcols">
     <div><a class="logo" href="./">Deviate Society</a><p class="ftag">Art commissioned by commoners.</p></div>
-    <nav aria-labelledby="fExplore"><p id="fExplore">Explore</p><a href="./">Home</a><a href="https://simeenkaleem.substack.com/p/what-can-we-commoners-do-for-the" target="_blank" rel="noopener">Daraz</a><a href="./waitlist.html">Join the waitlist</a><a id="fAcc" href="./account.html">Patron login</a></nav>
-    <nav aria-labelledby="fHello"><p id="fHello">Say hello</p><a href="mailto:simeenkaleem@gmail.com">Email Simeen</a><a href="https://simeenkaleem.substack.com/" target="_blank" rel="noopener">Simeen's Substack</a><a href="https://www.instagram.com/simeenkaleem/" target="_blank" rel="noopener">Simeen's Instagram</a></nav>
+    <nav aria-labelledby="fExplore"><p id="fExplore">Explore</p><a href="./">Home</a><a href="./thinking-aloud.html">Thinking aloud</a><a href="./daraz.html">Daraz</a><a href="./patrons.html">Know about patrons</a><a href="./waitlist.html">Join the waitlist</a><a id="fAcc" href="./account.html">Patron login</a></nav>
+    <nav aria-labelledby="fHello"><p id="fHello">Say hello</p><a href="mailto:simeen@deviatesociety.com">Email Simeen</a><a href="https://simeenkaleem.substack.com/" target="_blank" rel="noopener">Simeen's Substack</a><a href="https://www.instagram.com/simeenkaleem/" target="_blank" rel="noopener">Simeen's Instagram</a></nav>
   </div>
   <p class="flegal">© 2026 H3i Technologies Private Limited</p>
 </footer>
@@ -182,14 +202,37 @@ footer{background:var(--top);font-size:16px;color:var(--ink);padding:clamp(40px,
     via:'WhatsApp' | 'Instagram' | 'Email', p:'voices/face.jpg' (optional photo), img:'voices/file.jpg' (optional screenshot)}
    Only add messages patrons have agreed to share. */
 const V = [
-  {"t": "Helllllooo. I've made the payment. What a fantastic initiative and I'm so proud of the work you do to promote local artisans. It is not an easy journey and as your peers, being a part of this initiative is the least we can do on this journey you've undertaken to bring artisans their credit and worth", "via": "Instagram"},
-  {"t": "I know you already have a great following on Instagram and hopefully you will get the 250 people from there. If case if it helps, I can make an Admin of the Textile Notebook WA group if you want to post it there also.", "via": "WhatsApp"},
-  {"t": "I do not know much about Daraz work, neither did I bother researching much. It's just my trust in you that you will always find something meaningful for both the artist and the patron and also the thought that it is empowering as an individual who wants to collect heirloom pieces to not bow down to what certain brands have to offer but to be able to choose something nice and different for ourselves and have a say in it!\n\nMore power to you. Here's to making this a quarterly event where we all start collecting heirloom pieces that we are a part of ✨", "via": "Instagram"},
-  {"t": "I really want to see if this works. 🤗💜", "via": "Instagram"},
-  {"t": "What a wonderful and well thought idea; I'm sold!", "via": "Instagram"},
-  {"t": "Count me in as a daraz patron. I will sign up officially too.\nBut I want to feel more excited about Daraz as an art form. I see you have put it in text as to what it is, but I'm going to watch a video now to really see ki aisa kya hai daraz mein. From what it looks like, it's like you cut one piece in the shape of fish or whatever, and you sewed it on another piece of cloth. So I gotta know more to see what's so exciting about it", "via": "WhatsApp"},
-  {"t": "Me too.. i am feeling like this is my mission also now 🧿❤️", "via": "WhatsApp"},
-  {"t": "Hi Simeen, I admire your work and felt very happy after reading about project Deviate Society. Growing up my mom stitched all of my dresses, even for my engagement she stitched a half saree by shopping all the fabric and laces. That peice is my most favorite, because it came from our idea(and ofcourse available fabric in the market).\nBut recently everything is curated around what is selling, what influencers are promoting and if there is some kind of custom made then that will cost a fortune. I hope your idea of preordering and working directly with artisans will be a huge success and commoners like me could enjoy beautiful art."},
+  {"n": "Aashima", "t": "Helllllooo. I’ve made the payment. What a fantastic initiative and I’m so proud of the work you do to promote local artisans. It is not an easy journey and as your peers, being a part of this initiative is the least we can do on this journey you’ve undertaken to bring artisans their credit and worth", "via": "Instagram"},
+  {"n": "Sonata", "t": "I do not know much about Daraz work, neither did I bother researching much. It’s just my trust in you that you will always find something meaningful for both the the artist and the patron and also the thought that it is empowering as an individual who wants to collect heirloom pieces to not bow down to what certain brands have to offer but to be able to choose something nice and different for ourselves and have a say in it!\n\nMore power to you. Here’s to making this a quarterly event where we all start collecting heirloom pieces that we are a part of ✨", "via": "Instagram"},
+  {"n": "Sindhuja", "t": "Hi Simeen, I admire your work and felt very happy after reading about project Deviate Society. Growing up my mom stitched all of my dresses, even for my engagement she stitched a half saree by shopping all the fabric and laces. That piece is my most favorite, because it came from our idea(and ofcourse available fabric in the market).\n\nBut recently everything is curated around what is selling, what influencers are promoting and if there is some kind of custom made then that will cost a fortune. I hope your idea of preordering and working directly with artisans will be a huge success and commoners like me could enjoy beautiful art.\n\nI am a paglu who wants to wear indian handlooms without breaking my savings. Wishing you all the best and good luck.", "via": "Instagram"},
+  {"n": "Suki", "t": "Simeen, what a FANTASTIC project this is\n\nHuge props to you for setting this up - not just financing the kaarigars but finally giving them creative agency, as they were always meant to have!\n\nThis was a big big part of my book The Lehenga Games, so I’m so glad you’re doing this in real life", "via": "Instagram"},
+  {"n": "Suki", "t": "Just found the best Xmas gift for me and my spouse! 4k for custom fashion + supporting Indian kaarigars, fa la la la la 🎄\n\nI’m always so thrilled to put money directly into the pockets of kaarigars, and @simeenkaleem takes it one step further by guaranteeing their creative agency too.", "via": "Instagram"},
+  {"n": "Apoorva", "t": "I am so excited to see this project come together!\n\nIt resonates so deeply with what I felt during my own time working with cobblers- we would ask cobblers to showpictures from their past - hunt for shoe patterns that their fathers and grandfathers made- sometime ms we just showed them some interesting raw material and asked them what they would do with it. They had ideas, it always came with “ yeh thoda purana fashion hai lekin” and we didn’t care. We loved to see them get excited about what they are about to make and also feel so much pride when it all comes together.\n\nI love this, have always believed crazy communities are specialists of art, who are we to dumb it down with no experience and depth? And why does capitalism decide the fabric, the colour, the stitch and who is choosing something soooo personal for me!\n\nI am very excited and I am going to spread the word with my friends and family", "via": "WhatsApp"},
+  {"n": "Anjali", "t": "I am genuinely curious about the journey and where it takes you and everything you have to say about it. I want to experience it from the first row. Also, what you are doing just resonates with me. I want to be able to do the same thing for the dying languages and art forms. So this is a master class for me. My motives are purely selfish!", "via": "Instagram"},
+  {"n": "Nishi", "t": "My naunihal roots are from the beautiful Lucknow. So while I sort of understood… but not completely so .. when you wrote about Daraz.\n\nThe pic brought back sweet memories", "via": "Instagram"},
+  {"n": "Drishti", "t": "Joined and bringing two along!!! Very cool idea Simeen💜\n\n@simeenkaleem no better way to spend moneyy", "via": "Instagram"},
+  {"n": "Susana", "t": "Its a fantastic initiative! I really love it. Honoured to be part of your journey. Thank you ❤️", "via": "WhatsApp"},
+  {"n": "Kiran", "t": "This is a brilliant move 👏 I’m from Lucknow and this is the first time I heard about Daraz. Can’t wait to get my hands on it 😍", "via": "Instagram"},
+  {"n": "Vaishali", "t": "This is so wonderful, I wish this works well and turns into an ongoing process.\n\nAlready joined 😍", "via": "Instagram"},
+  {"n": "Aditya", "t": "This is too good! I’m getting mine as well. This is such a good !\n\nInitiative*", "via": "Instagram"},
+  {"n": "Aditi", "t": "Sending it to a few people! But count me in of course\n\nI’m a patron now!", "via": "Instagram"},
+  {"n": "Sushma", "t": "I’m so excited to be part of it ❤️", "via": "Instagram"},
+  {"n": "Deeksha", "t": "Hey Simeen ! Loved your initiative! I have joined your society !🤗", "via": "WhatsApp"},
+  {"n": "Upasana", "t": "i reached out to let you know that this sounds like a lovely way to crowdfund and support work that needs time", "via": "WhatsApp"},
+  {"n": "Hudson", "t": "Love this idea, just joined!", "via": "WhatsApp"},
+  {"n": "Avinash", "t": "Super cool, just joined as well :)", "via": "WhatsApp"},
+  {"n": "Shruti", "t": "I read the post and can’t help but be in awe of how beautiful you are, Simeen. Seeing the art through your eyes, your analogy is an experience. Break the industry! I will be for sure a patron :)", "via": "WhatsApp"},
+  {"n": "Sonata", "t": "Beautiful initiative, figuratively yet but I am sure literally too!", "via": "Instagram"},
+  {"n": "Saumya", "t": "Count me in as a daraz patron. I will sign up officially too.\n\nBut I want to feel more excited about Daraz as an art form. I see you have put it in text as to what it is, but I’m going to watch a video now to really see ki aisa kya hai daraz mein. From what it looks like, it’s like you cut one piece in the shape of fish or whatever, and you sewed it on another piece of cloth. So I gotta know more to see what’s so exciting about it", "via": "WhatsApp"},
+  {"n": "Kanya", "t": "I am feeling like this is my mission also now 🧿❤️", "via": "WhatsApp"},
+  {"n": "Suhasini", "t": "What appealed most to me about Deviate Society was the idea of reviving an almost extinct art form and the exclusivity of wearing a piece made using it.", "via": "WhatsApp"},
+  {"n": "Pritha", "t": "I know you already have a great following on Instagram and hopefully you will get the 250 people from there. If case if it helps, I can make an Admin of the Textile Notebook WA group if you want to post it there also.", "via": "WhatsApp"},
+  {"n": "Karishma", "t": "Deviate Society’s unique business model stood out for me. For artisans like a GoFund me project with a lot of creative freedom. For the art patrons (commoners) an accessible pricing to support the work and yet have a one of a kind piece of art.", "via": "WhatsApp"},
+  {"n": "Virkein", "t": "It only takes a few people with conviction to change things! This is a beginning to find new ways of consumption and support for all that is handmade. It's not fashion, it's art you're able to wear, adorn, live in and inherit 💜", "via": "Instagram"},
+  {"n": "eye_of_a_shrink", "t": "This is such a great initiative...do more such activities, in a way that we can SIP for handmade crafts!", "via": "Instagram"},
+  {"n": "Sharon", "t": "Signed up! So cool Simeen. My mom is figuring out the space herself with her little venture. Love that so many people see the value of appreciating the craft and legacy our artisans hold. More power to you. Big big love ❤️", "via": "Instagram"},
+  {"n": "Rashmi", "t": "What appealed to me about Deviate Society is that the artisans will have the freedom to design and will be paid what they deserve.", "via": "WhatsApp"},
+  {"n": "speakercitygurgaon", "t": "God bless! Wish you loads of success in this not-easy-at-all endeavor ❤️", "via": "Instagram"},
 ];
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
@@ -220,16 +263,28 @@ const draw = () => {
   // Until there are enough real messages, empty placeholder cards follow them.
   const items = order.map(card);
   for (let k = 0; items.length < 24; k++) items.push(ghost(k));
-  wall.innerHTML = Array.from({length:n}, (_, c) => {
-    const mine = items.filter((_, k) => k % n === c);
-    return `<div class="wcol${c % 2 ? ' down' : ''}" style="--d:${Math.max(40, mine.length * 9)}s">${mine.join('')}${mine.join('')}</div>`;
-  }).join('');
+  // Comments vary a lot in length, so each card goes to the shortest column so far (estimated from its text).
+  const cols = Array.from({length:n}, () => ({h: 0, cards: []}));
+  items.forEach((html, k) => {
+    const c = cols.reduce((a, b) => b.h < a.h ? b : a);
+    c.cards.push(html); c.h += 130 + (order[k]?.t || '').length * .75;
+  });
+  wall.innerHTML = cols.map((c, i) => `<div class="wcol${i % 2 ? ' down' : ''}">${c.cards.join('')}${c.cards.join('')}</div>`).join('');
+  // Same drifting speed in every column, whatever its height.
+  wall.querySelectorAll('.wcol').forEach(c => c.style.setProperty('--d', Math.max(40, Math.round(c.offsetHeight / 2 / 28)) + 's'));
   if (V.length) {
     order.slice(0, n * 3).forEach(v => seen.add(key(v)));
     try { localStorage.setItem(SEEN, JSON.stringify([...seen])); } catch (x) {}
   }
 };
 draw();
+// The pop-up with every message, in the order of the list above.
+{
+  const all = document.getElementById('all');
+  document.getElementById('readAll').onclick = () => { const m = document.getElementById('msgs'); if (!m.children.length) m.innerHTML = V.map(card).join(''); all.showModal(); all.scrollTop = 0; };
+  document.getElementById('allX').onclick = () => all.close();
+  all.addEventListener('click', e => { if (e.target === all) all.close(); }); // the dark area around it
+}
 let lastN = innerWidth >= 1100 ? 4 : innerWidth >= 800 ? 3 : innerWidth >= 520 ? 2 : 1;
 addEventListener('resize', () => { const n = innerWidth >= 1100 ? 4 : innerWidth >= 800 ? 3 : innerWidth >= 520 ? 2 : 1; if (n !== lastN) { lastN = n; draw(); } });
 
@@ -245,8 +300,7 @@ function showCount() {
   rpc('waitlist_count').then(r => r.ok ? r.json() : null).then(n => {
     n = Number(n);
     if (n > 0) {
-      document.getElementById('countN').textContent = n.toLocaleString('en-IN');
-      document.getElementById('count').hidden = false;
+      document.getElementById('count').textContent = `${n.toLocaleString('en-IN')} ${n === 1 ? 'person is' : 'people are'} already waiting for the next commission.`;
     }
   }).catch(() => {});
 }
@@ -254,9 +308,5 @@ showCount();
 
 }
 </script>
-<script>try{if(localStorage.getItem('sb-akekeyjspwqulnjrsopk-auth-token')&&localStorage.getItem('ds-name')){document.getElementById('fAcc').textContent='My account';const n=localStorage.getItem('ds-name');
-document.getElementById('acct').hidden=true;const u=document.getElementById('um');u.hidden=false;
-document.getElementById('umN').textContent=n;document.getElementById('umI').textContent=n.trim()[0]?.toUpperCase()||'';
-document.addEventListener('click',e=>{if(!u.contains(e.target))u.open=false})}}catch(e){}</script>
 </body>
 </html>
