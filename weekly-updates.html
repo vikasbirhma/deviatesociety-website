@@ -47,7 +47,7 @@
   <p class="flegal">© 2026 H3i Technologies Private Limited</p>
 </footer>
 <script type="module">
-// Opened from the link at the bottom of our weekly emails, for patrons and the waitlist: weekly-updates.html?key=... Needs supabase/12_email_notifications_permission.sql.
+// Opened from the link at the bottom of our weekly emails, for patrons and the waitlist: weekly-updates.html?key=... Needs supabase/12_weekly_emails_on_off.sql.
 // It waits for a press, because some mail programs open every link in an email by themselves.
 import { sb } from './thinking.js';
 const $ = id => document.getElementById(id), key = new URLSearchParams(location.search).get('key'), mail = 'simeen@deviatesociety.com';
@@ -56,7 +56,7 @@ const say = (h, p) => { $('h').textContent = h; $('p').textContent = p; };
 if (!/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(key || '')) { say('This link is incomplete', `Please open the link in the email again, or write to ${mail} and we'll stop the weekly emails for you.`); $('b').hidden = true; }
 $('b').addEventListener('click', async () => {
   $('b').disabled = true;
-  const { data, error } = await sb.rpc('set_email_permission', { p_key: key, p_allowed: on });
+  const { data, error } = await sb.rpc('set_weekly_emails', { p_key: key, p_on: on });
   $('b').disabled = false;
   if (error || !data) return say("That didn't work", `Please try again, or write to ${mail} and we'll do it for you.`);
   if (on) say('The weekly emails are back on', "You'll hear from us once a week.");
