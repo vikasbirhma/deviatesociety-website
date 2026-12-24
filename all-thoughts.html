@@ -18,14 +18,15 @@
     <a id="acct" href="./account.html"><span class="wide">Patron login</span><span class="slim">Login</span></a></nav>
   </div>
   <script src="./menu.js"></script>
+  <script src="./loading.js"></script>
   <div class="title"><h1>All <em>thoughts</em></h1></div>
   <div class="tabs" id="tabs" role="group" aria-label="Whose thoughts to show"><button type="button" data-who="all">Everyone</button><button type="button" data-who="simeen">Simeen</button></div>
 </section>
 <main class="low pad">
   <!-- Opens a pop-up from post.js: to write in for patrons, or a way to log in for visitors. -->
-  <section class="ask" id="ask" hidden><h2></h2><button type="button" class="btn" id="post" disabled>Post your thought</button></section>
-  <div id="months"></div>
-  <p class="none" id="none" role="status">Loading…</p>
+  <section class="ask" id="ask"><h2>What's on your mind?</h2><button type="button" class="btn" id="post" disabled>Post your thought</button></section>
+  <div id="months"><script>shapes('rows')</script></div>
+  <p class="none" id="none" role="status"><span class="sr">Loading…</span></p>
   <button type="button" class="btn more" id="older" hidden>Show older thoughts</button>
   <div class="foot" id="foot">
     <p>Anyone can read. Patrons can write and comment. Join the waitlist to become one when the next commission opens.</p>

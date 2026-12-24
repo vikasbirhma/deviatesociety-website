@@ -20,6 +20,7 @@
   window.patronMenu = () => build(PATRONS);
   let known = false;
   try { known = localStorage.getItem('sb-akekeyjspwqulnjrsopk-auth-token') && localStorage.getItem('ds-name'); } catch {}
+  window.patronKnown = !!known; // for loading.js
   if (document.querySelector('.bar nav')) {
     if (known) {
       build(PATRONS);

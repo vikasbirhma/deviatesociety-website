@@ -86,6 +86,12 @@ footer{background:var(--top);font-size:16px;color:var(--ink);padding:clamp(40px,
 button.btn{cursor:pointer}
 .msg{margin:0;font-size:15px;color:var(--k1)}.msg:empty{display:none}
 .more{margin-top:20px}
+/* Grey shapes while the words are on their way, from loading.js. They wait a moment, so a fast connection never flashes them. */
+.sk{display:block;border-radius:8px;background:linear-gradient(100deg,var(--g) 38%,var(--g2) 50%,var(--g) 62%) 0 0/300% 100%;--g:light-dark(#e6e4e7,#322b35);--g2:light-dark(#f6f5f7,#463d4a);animation:sk 1.5s linear infinite,sk-in .2s .15s both}
+.tile .ft>.sk{min-height:0}
+@keyframes sk{from{background-position:100% 0}to{background-position:-50% 0}}
+@keyframes sk-in{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.sk{animation:none}}
 /* White boxes on the light pink: big, small, or a full-width row */
 .ask{background:var(--card);border-radius:20px;padding:20px clamp(20px,2.8vw,36px);margin:0 0 clamp(18px,3vh,28px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 32px}
 .ask h2{margin:0;font:400 clamp(28px,2.6vw,36px)/1.12 var(--s);overflow-wrap:anywhere}

@@ -32,7 +32,8 @@
     <a id="acct" href="./account.html"><span class="wide">Patron login</span><span class="slim">Login</span></a></nav>
   </div>
   <script src="./menu.js"></script>
-  <div class="col"><p class="meta" id="wait">Loading…</p>
+  <script src="./loading.js"></script>
+  <div class="col"><div class="meta" id="wait" role="status"><span class="sr">Loading…</span><script>shapes('form')</script></div>
   <div id="login" hidden><h1 style="font:400 48px/1.05 var(--s);margin:0 0 16px">Please log in to write</h1><p>Only Simeen and patrons can write here.</p><a class="btn" id="go" href="./account.html">Log in</a></div>
   <form class="write" id="f" hidden>
     <h1 id="h"></h1>
