@@ -31,7 +31,7 @@
       <h2>Think aloud on Sundays</h2>
       <p class="say">An open call with Simeen and other patrons. Bring an idea, or just listen.</p>
       <p class="at"><b id="next">Every Sunday</b><br>11:30am to 12:30pm, India time</p>
-      <a class="btn" target="_blank" rel="noopener" aria-disabled="true">Join on Google Meet</a>
+      <div class="go"><a class="btn" target="_blank" rel="noopener" aria-disabled="true">Join on Google Meet</a><details class="cal"><summary>Add to calendar</summary><div><a id="gcal" target="_blank" rel="noopener">Google Calendar</a><a id="ics" download="sunday-call-with-simeen.ics">Apple or Outlook</a></div></details></div>
       </div>
     </section>
     <section class="way half talk" id="one-to-one">
@@ -148,20 +148,34 @@ async function showAll() {
 }
 
 // Simeen's Sunday call and one-to-one bookings. The links are kept in the database, because the code of this page is public.
-const nextCall = () => { // the next Sunday in India, or today until the call ends
+// The next call as [day in India, whether it is today]. Today counts until the call ends at 12:30pm.
+function nextCall() {
   const now = new Date(Date.now() + 5.5 * 36e5), add = (7 - now.getUTCDay()) % 7;
   const over = !add && now.getUTCHours() * 60 + now.getUTCMinutes() >= 750;
-  if (!add && !over) return 'Today';
   now.setUTCDate(now.getUTCDate() + (over ? 7 : add));
-  return 'Next call: ' + now.toLocaleDateString('en-IN', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long' });
-};
+  return [now, !add && !over];
+}
+// The call repeats every Sunday in the patron's own calendar. 11:30am in India is 06:00 UTC all year.
+function addToCalendar(day, url) {
+  const d = day.toISOString().slice(0, 10).replaceAll('-', ''), from = d + 'T060000Z', to = d + 'T070000Z';
+  const title = 'Think aloud with Simeen (Deviate Society)', rule = 'RRULE:FREQ=WEEKLY;BYDAY=SU', about = 'An open call with Simeen and other patrons. Bring an idea, or just listen.';
+  $('gcal').href = 'https://calendar.google.com/calendar/render?' + new URLSearchParams({ action: 'TEMPLATE', text: title, dates: `${from}/${to}`, ctz: 'Asia/Kolkata', recur: rule, location: url, details: about });
+  const file = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Deviate Society//Sunday call//EN', 'BEGIN:VEVENT', 'UID:sunday-call@deviatesociety.com',
+    `DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d+/g, '')}`, `DTSTART:${from}`, `DTEND:${to}`, rule, `SUMMARY:${title}`, `LOCATION:${url}`, `DESCRIPTION:${about.replaceAll(',', '\\,')}`,
+    'END:VEVENT', 'END:VCALENDAR', ''].join('\r\n');
+  $('ics').href = URL.createObjectURL(new Blob([file], { type: 'text/calendar' }));
+}
+// The little calendar menu closes after a choice, or a click anywhere else.
+document.addEventListener('click', e => { const c = document.querySelector('.cal'); if (!e.target.closest('.cal summary')) c.open = false; });
 async function showTalk() {
   const { data } = await sb.rpc('list_talk_links');
-  $('next').textContent = nextCall();
+  const [day, today] = nextCall();
+  $('next').textContent = today ? 'Today' : 'Next call: ' + day.toLocaleDateString('en-IN', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long' });
   for (const kind of ['sunday', 'one-to-one']) {
     const url = data?.find(r => r.kind === kind)?.url, link = $(kind).querySelector('.btn');
     $(kind).hidden = !url;
     if (url) { link.href = url; link.removeAttribute('aria-disabled'); }
+    if (url && kind === 'sunday') addToCalendar(day, url);
   }
 }
 
