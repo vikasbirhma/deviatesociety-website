@@ -1,29 +1,9 @@
--- Deviate Society: the numbers on dashboard.html
+-- Deviate Society: the numbers on dashboard.html ("Our numbers")
 -- Run once in Supabase: SQL Editor > New query > paste > Run. Safe to re-run.
 -- Needs 06_thinking_aloud.sql, 08_introductions.sql and 09_opportunities.sql. If 06 is ever run again, run this again after it.
 --
--- It also keeps the monthly visitor totals that the team adds from Umami on that page.
--- Every logged-in patron can see the numbers. Only the team can add visitor numbers: admins, and anyone with
--- sees_dashboard = true on their row in "patrons". It gives nothing else: no pinning, no removing, and their posts
--- are not shown as Simeen's.
--- The website gets totals only, never names or emails. Months follow Indian time.
-
-alter table public.patrons add column if not exists sees_dashboard boolean not null default false;
-
--- BEFORE YOU RUN THIS: put the email you log in to the website with between the quotes.
-do $$
-declare v_email text := 'YOUR-LOGIN-EMAIL';
-begin
-  update public.patrons set sees_dashboard = true where email = trim(v_email)::citext;
-  if not found then raise exception 'No patron has the email "%". Put the email you log in with in this script, then run it again.', v_email; end if;
-  perform 1 from auth.users limit 1;     -- stops here if the script isn't allowed to read logins
-  perform 1 from auth.sessions limit 1;
-end $$;
-
-create or replace function public.sees_dashboard() returns boolean
-language sql stable security definer set search_path = public as $$
-  select exists (select 1 from patrons where id = my_patron_id() and (is_admin or sees_dashboard))
-$$;
+-- Every logged-in patron can see the numbers. The website gets totals only, never names or emails. Months follow Indian time.
+-- Visits and spending are added here in Supabase, in the tables umami_visits and passbook.
 
 -- ---------- Patrons who logged in ----------
 -- One row for each patron in each month they used the site while logged in, however often they came.
@@ -36,12 +16,11 @@ create table if not exists public.patron_months (
 alter table public.patron_months enable row level security;
 revoke all on public.patron_months from anon, authenticated;
 
--- What Supabase still knows about the time before this script.
+-- Everyone who logged in before this script. Logins began in December 2026, so the latest login is all we need.
 insert into public.patron_months (patron_id, month)
-select distinct p.id, date_trunc('month', x.at at time zone 'Asia/Kolkata')::date
+select p.id, date_trunc('month', u.last_sign_in_at at time zone 'Asia/Kolkata')::date
 from public.patrons p join auth.users u on u.email = lower(p.email::text)
-cross join lateral (select u.last_sign_in_at as at union all select s.refreshed_at at time zone 'UTC' from auth.sessions s where s.user_id = u.id) x
-where x.at is not null
+where u.last_sign_in_at is not null
 on conflict do nothing;
 
 -- The same function as in 06_thinking_aloud.sql, which the website calls whenever a signed-in patron opens Thinking aloud
@@ -56,35 +35,64 @@ begin
 end $$;
 
 -- ---------- Visitors ----------
--- One row a month, added up in the browser from a file exported from Umami (see umami.js). Totals only.
-create table if not exists public.visitor_months (
-  month        date primary key,              -- the first day of the month
-  visitors     int not null,
-  views        int not null,
-  sources      jsonb not null,                -- { "Instagram": 12 }, in visitors
-  pages        jsonb not null,                -- { "/daraz.html": 30 }, in visitors
-  clicks       jsonb not null,                -- { "Explore Daraz": 4 }, in presses
-  until        timestamptz not null,          -- the latest visit in the file
-  uploaded_at  timestamptz not null default now()
+-- Umami's own file goes in here. Each month: in Umami, Settings > Data > Export. Then in Supabase,
+-- Table Editor > umami_visits > Insert > Import data from CSV, and choose website_event.csv.
+-- The columns have the same names as in the file.
+create table if not exists public.umami_visits (
+  website_id text, session_id text, visit_id text, event_id text primary key, hostname text, browser text,
+  os text, device text, screen text, language text, country text, region text,
+  city text, url_path text, url_query text, utm_source text, utm_medium text, utm_campaign text,
+  utm_content text, utm_term text, referrer_path text, referrer_query text, referrer_domain text, page_title text,
+  gclid text, fbclid text, msclkid text, ttclid text, li_fat_id text, twclid text,
+  lcp text, inp text, cls text, fcp text, ttfb text, event_type text,
+  event_name text, tag text, distinct_id text, created_at text, job_id text
 );
-alter table public.visitor_months enable row level security;
-revoke all on public.visitor_months from anon, authenticated;
+alter table public.umami_visits enable row level security;
+revoke all on public.umami_visits from anon, authenticated;
 
--- Saves the months in a file. A month that is already here is replaced, unless the file has fewer visits for it:
--- Umami deletes visits after six months, so an old month slowly empties there and must not empty here.
-create or replace function public.save_visitor_months(p_months jsonb) returns void
-language plpgsql security definer set search_path = public as $$
+-- The file always holds every visit Umami still has, so most of it is here already. This skips those, and the test visit
+-- from the day counting began. It keeps only what the numbers need: no city, browser or device.
+create or replace function public.tidy_umami_visit() returns trigger
+language plpgsql set search_path = public as $$
 begin
-  if not sees_dashboard() then raise exception 'Only the team can add numbers'; end if;
-  if jsonb_typeof(p_months) is distinct from 'array' or jsonb_array_length(p_months) > 60 or length(p_months::text) > 200000
-    then raise exception 'These numbers could not be read'; end if;
-  insert into visitor_months as v (month, visitors, views, sources, pages, clicks, until)
-  select (x->>'month' || '-01')::date, (x->>'visitors')::int, (x->>'views')::int, x->'sources', x->'pages', x->'clicks', (x->>'until')::timestamptz
-  from jsonb_array_elements(p_months) x
-  on conflict (month) do update set visitors = excluded.visitors, views = excluded.views, sources = excluded.sources,
-    pages = excluded.pages, clicks = excluded.clicks, until = excluded.until, uploaded_at = now()
-  where excluded.views >= v.views;
+  if new.website_id is distinct from '9db4a1d6-e41a-43c8-b4b2-20f673e0765c' then raise exception 'This file is from another website in Umami'; end if;
+  if new.utm_source = 'setup-test' or exists (select 1 from umami_visits where event_id = new.event_id) then return null; end if;
+  perform new.created_at::timestamp;  -- stops the import if the date can't be read
+  return jsonb_populate_record(null::umami_visits, jsonb_build_object('website_id', new.website_id, 'session_id', new.session_id, 'event_id', new.event_id, 'url_path', new.url_path, 'utm_source', new.utm_source, 'referrer_domain', new.referrer_domain, 'event_type', new.event_type, 'event_name', new.event_name, 'created_at', new.created_at));
 end $$;
+drop trigger if exists tidy_umami_visit on public.umami_visits;
+create trigger tidy_umami_visit before insert on public.umami_visits for each row execute function public.tidy_umami_visit();
+
+-- The visits added up, one row a month. A visitor is one person's device in one month, as Umami counts it.
+-- Sources and pages count visitors; clicks count presses of the buttons on the home page.
+create or replace view public.visitor_totals with (security_invoker = true) as
+with visits as (
+  select date_trunc('month', created_at::timestamp at time zone 'UTC' at time zone 'Asia/Kolkata')::date as month,
+    created_at::timestamp at time zone 'UTC' as at, session_id as who, event_type = '1' as opened, left(url_path, 80) as page, substr(event_name, 7) as click,
+    nullif(regexp_replace(lower(coalesce(nullif(utm_source, ''),
+      case when referrer_domain !~ '(^|\.)deviatesociety\.com$|^vikasbirhma\.github\.io$' then referrer_domain end)), '^www\.', ''), '') as came
+  from umami_visits
+  where event_type = '1' or (event_type = '2' and event_name like 'Home: %')
+),
+people as (  -- each visitor once a month, with the first place we know they came from
+  select month, who, (array_agg(came order by at) filter (where came is not null))[1] as came from visits group by month, who
+),
+counted as (
+  select month, 'sources' as what, case when came is null then 'Direct or unknown'
+      when came ~ 'instagram' then 'Instagram' when came ~ 'substack' then 'Substack' when came ~ 'whatsapp|^wa\.me$' then 'WhatsApp'
+      when came ~ '(^|\.)google\.' then 'Google' when came ~ 'facebook|^fb$' then 'Facebook' when came ~ 'linkedin|^lnkd\.in$' then 'LinkedIn'
+      else left(came, 40) end as name, count(*) as n
+    from people group by month, name
+  union all select month, 'pages', page, count(distinct who) from visits where opened group by month, page
+  union all select month, 'clicks', click, count(*) from visits where not opened group by month, click
+),
+lists as (select month, what, jsonb_object_agg(name, n) as list from counted group by month, what)
+select month, count(distinct who) as visitors, count(*) filter (where opened) as views, max(at) as until,
+  coalesce((select list from lists l where l.month = v.month and what = 'sources'), '{}') as sources,
+  coalesce((select list from lists l where l.month = v.month and what = 'pages'), '{}') as pages,
+  coalesce((select list from lists l where l.month = v.month and what = 'clicks'), '{}') as clicks
+from visits v group by month;
+revoke all on public.visitor_totals from anon, authenticated;
 
 -- ---------- The passbook ----------
 -- One row for each time money leaves the corpus. What came in is added up from commission_payments.
@@ -108,8 +116,7 @@ begin
   if my_patron_id() is null then return null; end if;
   return (
     with payers as (  -- everyone who has paid, one row per email
-      select p.id, p.email, p.is_admin, min(c.payment_date) as since
-      from patrons p join commission_payments c on c.patron_id = p.id group by p.id
+      select p.id, p.is_admin from patrons p where exists (select 1 from commission_payments c where c.patron_id = p.id)
     ),
     names as (  -- one row per patron, counted by the name on each payment, because some people paid for others with their own email
       -- The same name under the same email counts once. Capitals and extra spaces make no difference.
@@ -130,14 +137,12 @@ begin
       from generate_series(greatest(v_month - interval '11 months', timestamp '2026-12-01'), v_month, interval '1 month') m
     )
     select jsonb_build_object(
-      'team', sees_dashboard(),  -- the page shows them how to add numbers
       'patrons', (select count(*) from names),
       -- Every day from the first payment to the last, by each patron's first payment, so the days add up to the patrons.
       'patron_days', (select coalesce(jsonb_agg(jsonb_build_object('day', g::date, 'joined', (select count(*) from names where joined_on = g::date)) order by g), '[]'::jsonb)
         from (select min(joined_on) as a, max(joined_on) as b from names) r, generate_series(r.a::timestamp, r.b::timestamp, interval '1 day') g),
       'emails', (select count(*) from payers),
       'waitlist', (select count(*) from waitlist),
-      'became_patrons', case when sees_dashboard() then (select count(*) from waitlist w join payers y on y.email = w.email and y.since > w.joined_at) end,
       -- Since the start, each patron once.
       'logged_in', (select count(distinct l.patron_id) from patron_months l join payers y on y.id = l.patron_id where not y.is_admin),
       'took_part', (select count(distinct patron_id) from did),
@@ -163,12 +168,12 @@ begin
           -- Sign-ups while visits were being counted, so that the two can be compared. Counting began on 24 December 2026.
           'joined', (select count(*) from waitlist w where w.joined_at <= v.until
             and w.joined_at >= greatest(v.month::timestamp at time zone 'Asia/Kolkata', timestamptz '2026-12-24 15:28+00'))
-        ) order by v.month desc), '[]'::jsonb) from visitor_months v)
+        ) order by v.month desc), '[]'::jsonb) from visitor_totals v)
     )
   );
 end $$;
 
-revoke all on function public.sees_dashboard(), public.dashboard(), public.save_visitor_months(jsonb) from public, anon, authenticated;
-grant execute on function public.dashboard(), public.save_visitor_months(jsonb) to authenticated;
+revoke all on function public.dashboard(), public.tidy_umami_visit() from public, anon, authenticated;
+grant execute on function public.dashboard() to authenticated;
 
 notify pgrst, 'reload schema';

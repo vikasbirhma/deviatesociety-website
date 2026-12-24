@@ -29,8 +29,6 @@
 .days{margin:14px 0 0;padding:0;list-style:none;display:flex;gap:4px;overflow-x:auto;font-variant-numeric:tabular-nums}
 .nums .days li{flex:1 0 17px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:0;border-radius:0;background:none;font-size:var(--t-note);line-height:1.4}
 .days b{font-weight:600}.days i{width:100%;max-width:24px;margin:4px 0 6px;border-radius:4px 4px 0 0;background:var(--k1)}.days span{color:var(--mute)}
-.how{margin:14px 0 0;font-size:var(--t-text);color:var(--mute);max-width:44em}.how a{color:var(--ink);text-underline-offset:4px}
-#said{margin:14px 0 0;font-weight:500}#said:empty{display:none}
 .tbl{margin-top:18px;background:var(--card);border-radius:20px;padding:8px clamp(20px,2.4vw,30px);overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:var(--t-text);font-variant-numeric:tabular-nums}
 th,td{padding:14px 0 14px 20px;text-align:right;vertical-align:bottom}th:first-child{padding-left:0;text-align:left;white-space:nowrap}
@@ -63,8 +61,7 @@ thead th{font-weight:500;color:var(--mute)}tbody th{font-weight:600}tbody tr{bor
     <ul class="nums" id="shapes"><script>shapes('numbers')</script></ul>
     <div class="by" id="money" hidden><h2>Where the money goes</h2>
       <p class="about">What patrons paid in, what it was spent on, and what is left.</p>
-      <div class="tbl book"><table><thead><tr><th scope="col">Money in and out</th><th scope="col">Amount</th><th scope="col">Balance</th></tr></thead><tbody id="book"></tbody></table></div>
-      <p class="how" data-team>To add a line when money is spent, open Supabase, go to Table Editor, <b>passbook</b>, and choose Insert row.</p></div>
+      <div class="tbl book"><table><thead><tr><th scope="col">Money in and out</th><th scope="col">Amount</th><th scope="col">Balance</th></tr></thead><tbody id="book"></tbody></table></div></div>
     <div class="by" id="people" hidden><h2>Who is with us</h2>
       <p class="about">Patrons have paid for a commission. People on the waitlist want to join the next one.</p>
       <ul class="nums" id="nums"></ul></div>
@@ -72,11 +69,9 @@ thead th{font-weight:500;color:var(--mute)}tbody th{font-weight:600}tbody tr{bor
       <p class="about">The big number is all time. The months are below it.</p>
       <ul class="nums" id="doing"></ul></div>
     <div class="seen" id="seen" hidden>
-      <div class="side"><h2>Visitors on the website</h2><div class="acts"><select id="which" aria-label="Month" hidden></select><button type="button" class="btn" id="add" data-team>Add Umami numbers</button><input type="file" id="file" accept=".csv,.gz" multiple hidden></div></div>
+      <div class="side"><h2>Visitors on the website</h2><div class="acts"><select id="which" aria-label="Month" hidden></select></div></div>
       <p class="about">How many people came in a month, and how they found us.</p>
-      <p id="said" role="status"></p>
       <ul class="nums" id="visits"></ul>
-      <p class="how" data-team>On the 1st of each month, open <a href="https://cloud.umami.is" target="_blank" rel="noopener">Umami</a>, go to Settings, Data, Export, and choose <b>website_event.csv</b> here. The file is added up on your device, and only the totals are saved.</p>
     </div>
   </section>
 </main>
@@ -90,34 +85,12 @@ const month = (m, how) => new Date(m + '-15').toLocaleDateString('en-IN', { mont
 const PAGES = { '/': 'Home', '/daraz.html': 'Daraz', '/thinking-aloud.html': 'Thinking aloud', '/all-thoughts.html': 'All thoughts', '/thought.html': 'Single thoughts', '/waitlist.html': 'Waitlist' };
 const rate = v => v?.visitors ? (100 * v.joined / v.visitors).toLocaleString('en-IN', { maximumFractionDigits: 1 }) + '%' : '–';
 await enter();
-// The database sends only totals, and only to patrons. d.team is true for those who can add visitor numbers.
+// The database sends only totals, and only to patrons.
 const { data: d, error } = await sb.rpc('dashboard');
 if (error) fail();
 else if (!d) fail('This page is only for patrons.');
 else {
-  if (!d.team) document.querySelectorAll('[data-team]').forEach(e => e.remove());
-  draw(d); $('seen').hidden = !d.team && !d.visitors.length; ready();
-  if (d.team) {
-    $('add').onclick = () => $('file').click();
-    $('file').onchange = async () => {
-      const files = [...$('file').files]; $('file').value = '';
-      if (!files.length) return;
-      $('add').disabled = true; $('said').textContent = 'Adding up the visits…';
-      try {
-        const { addUp } = await import('./umami.js?v=5');
-        const months = await addUp(files);
-        const saved = await sb.rpc('save_visitor_months', { p_months: months });
-        if (saved.error) throw new Error("The numbers didn't save. Please try again.");
-        const fresh = await sb.rpc('dashboard');
-        if (fresh.data) draw(fresh.data);
-        const names = l => l.map(m => month(m.month, 'long')).join(', ');
-        // The database keeps what it has when the file holds fewer visits for a month.
-        const kept = months.filter(m => fresh.data?.visitors.find(v => v.month === m.month)?.views > m.views), done = months.filter(m => !kept.includes(m));
-        $('said').textContent = [done.length && `Saved ${names(done)}.`, kept.length && `Kept the earlier numbers for ${names(kept)}, because this file has fewer visits for it.`].filter(Boolean).join(' ');
-      } catch (e) { $('said').textContent = e.message; }
-      $('add').disabled = false;
-    };
-  }
+  draw(d); $('seen').hidden = !d.visitors.length; ready();
 }
 
 function draw(d) {
@@ -141,7 +114,6 @@ function draw(d) {
   $('nums').replaceChildren(
     patrons,
     monthly(box('On the waitlist', d.waitlist, 'All time, and how many joined each month'), m => m.waitlist));
-    // d.became_patrons (joined the waitlist, then paid) is ready for when the next commission opens.
   $('doing').replaceChildren(
     monthly(box('Patrons who logged in', d.logged_in, 'Each patron counted once', d.emails), m => m.logged_in),
     monthly(box('Patrons who took part', d.took_part, 'Posted, commented, introduced themselves or offered help', d.emails), m => m.took_part),
