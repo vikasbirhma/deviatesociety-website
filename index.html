@@ -88,7 +88,9 @@ h1{margin:clamp(36px,6vh,96px) 0 0;text-align:center;font:400 clamp(28px,min(5vw
  -webkit-mask-image:linear-gradient(transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(transparent,#000 9%,#000 91%,transparent)}
 .wcol{animation:rise var(--d,300s) linear infinite}
 .wcol.down{animation-direction:reverse}
-.wall:hover .wcol,.wall:focus-within .wcol{animation-play-state:paused}
+/* A mouse or the keyboard can pause them to read. A finger can't: after a touch, phones keep :hover and focus on, and the comments stood still. */
+@media(hover:hover) and (pointer:fine){.wall:hover .wcol{animation-play-state:paused}}
+.wall:focus-visible .wcol{animation-play-state:paused}
 @keyframes rise{to{transform:translateY(-50%)}}
 .v{outline:1.5px dashed light-dark(rgba(176,28,56,.45),rgba(255,107,129,.45));outline-offset:-9px;margin:0 0 16px;background:light-dark(#fff,#201a22);border-radius:20px;padding:22px 24px;box-shadow:0 1px 2px rgba(40,10,20,.06),0 12px 32px rgba(40,10,20,.08);display:flex;flex-direction:column;gap:14px}
 .v q{quotes:none;white-space:pre-line;font:400 20px/1.28 "Instrument Serif",Georgia,serif;color:var(--ink)}

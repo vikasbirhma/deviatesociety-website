@@ -103,6 +103,8 @@ button.btn{cursor:pointer}
 .tile p{margin:0}.tile .when{font-size:var(--t-note);color:var(--mute)}
 .tile h3{margin:8px 0 0;font:500 var(--t-read)/1.38 var(--f)}.tile.big h3{font:400 var(--h-section)/1.1 var(--s);margin-top:10px}
 .tile h3 a{text-decoration:none}.tile h3 a:hover{color:var(--k1)}
+/* The title's link covers the whole box, so a tap anywhere opens the thought. The comment links stay on top of it. */
+.tile h3 a::after{content:"";position:absolute;inset:0;border-radius:20px}.tile .ft a{position:relative;z-index:1}
 .tile .bit{margin:8px 0 14px;color:var(--mute);text-wrap:pretty}.tile.big .bit{margin:16px 0 18px;font-size:var(--t-lead);line-height:1.6}
 .tile .bit{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden}.tile.row .bit{-webkit-line-clamp:3}
 .tile .ft{margin-top:auto;border-top:1.5px dashed var(--rule);padding-top:4px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 20px;font-size:var(--t-text);color:var(--mute)}
