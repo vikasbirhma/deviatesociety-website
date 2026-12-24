@@ -3,8 +3,9 @@
 -- Needs 06_thinking_aloud.sql, 08_introductions.sql and 09_opportunities.sql. If 06 is ever run again, run this again after it.
 --
 -- It also keeps the monthly visitor totals that the team adds from Umami on that page.
--- Admins can open the dashboard, and so can anyone with sees_dashboard = true on their row in "patrons".
--- sees_dashboard gives nothing else: no pinning, no removing, and their posts are not shown as Simeen's.
+-- Every logged-in patron can see the numbers. Only the team can add visitor numbers: admins, and anyone with
+-- sees_dashboard = true on their row in "patrons". It gives nothing else: no pinning, no removing, and their posts
+-- are not shown as Simeen's.
 -- The website gets totals only, never names or emails. Months follow Indian time.
 
 alter table public.patrons add column if not exists sees_dashboard boolean not null default false;
@@ -98,13 +99,13 @@ create table if not exists public.passbook (
 alter table public.passbook enable row level security;
 revoke all on public.passbook from anon, authenticated;
 
--- All the totals, or null for anyone who may not see them.
+-- All the totals, for patrons. Anyone else gets null.
 create or replace function public.dashboard() returns jsonb
 language plpgsql stable security definer set search_path = public as $$
 declare
   v_month timestamp := date_trunc('month', now() at time zone 'Asia/Kolkata');
 begin
-  if not sees_dashboard() then return null; end if;
+  if my_patron_id() is null then return null; end if;
   return (
     with payers as (  -- everyone who has paid, one row per email
       select p.id, p.email, p.is_admin, min(c.payment_date) as since
@@ -129,13 +130,14 @@ begin
       from generate_series(greatest(v_month - interval '11 months', timestamp '2026-12-01'), v_month, interval '1 month') m
     )
     select jsonb_build_object(
+      'team', sees_dashboard(),  -- the page shows them how to add numbers
       'patrons', (select count(*) from names),
       -- Every day from the first payment to the last, by each patron's first payment, so the days add up to the patrons.
       'patron_days', (select coalesce(jsonb_agg(jsonb_build_object('day', g::date, 'joined', (select count(*) from names where joined_on = g::date)) order by g), '[]'::jsonb)
         from (select min(joined_on) as a, max(joined_on) as b from names) r, generate_series(r.a::timestamp, r.b::timestamp, interval '1 day') g),
       'emails', (select count(*) from payers),
       'waitlist', (select count(*) from waitlist),
-      'became_patrons', (select count(*) from waitlist w join payers y on y.email = w.email and y.since > w.joined_at),
+      'became_patrons', case when sees_dashboard() then (select count(*) from waitlist w join payers y on y.email = w.email and y.since > w.joined_at) end,
       -- Since the start, each patron once.
       'logged_in', (select count(distinct l.patron_id) from patron_months l join payers y on y.id = l.patron_id where not y.is_admin),
       'took_part', (select count(distinct patron_id) from did),

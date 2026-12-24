@@ -56,7 +56,7 @@ thead th{font-weight:500;color:var(--mute)}tbody th{font-weight:600}tbody tr{bor
 <main id="page">
   <section class="up pad"><div class="side">
     <h1>Our <em>numbers</em></h1>
-    <p class="sub">Only the Deviate Society team can open this page.</p>
+    <p class="sub">How we are doing, together. Only patrons can open this page.</p>
   </div></section>
   <div class="seam" aria-hidden="true"><svg><rect width="100%" height="100%" fill="url(#kantha)"/></svg></div>
   <section class="under pad">
@@ -64,7 +64,7 @@ thead th{font-weight:500;color:var(--mute)}tbody th{font-weight:600}tbody tr{bor
     <div class="by" id="money" hidden><h2>Where the money goes</h2>
       <p class="about">What patrons paid in, what it was spent on, and what is left.</p>
       <div class="tbl book"><table><thead><tr><th scope="col">Money in and out</th><th scope="col">Amount</th><th scope="col">Balance</th></tr></thead><tbody id="book"></tbody></table></div>
-      <p class="how">To add a line when money is spent, open Supabase, go to Table Editor, <b>passbook</b>, and choose Insert row.</p></div>
+      <p class="how" data-team>To add a line when money is spent, open Supabase, go to Table Editor, <b>passbook</b>, and choose Insert row.</p></div>
     <div class="by" id="people" hidden><h2>Who is with us</h2>
       <p class="about">Patrons have paid for a commission. People on the waitlist want to join the next one.</p>
       <ul class="nums" id="nums"></ul></div>
@@ -72,11 +72,11 @@ thead th{font-weight:500;color:var(--mute)}tbody th{font-weight:600}tbody tr{bor
       <p class="about">The big number is all time. The months are below it.</p>
       <ul class="nums" id="doing"></ul></div>
     <div class="seen" id="seen" hidden>
-      <div class="side"><h2>Visitors on the website</h2><div class="acts"><select id="which" aria-label="Month" hidden></select><button type="button" class="btn" id="add">Add Umami numbers</button><input type="file" id="file" accept=".csv,.gz" multiple hidden></div></div>
+      <div class="side"><h2>Visitors on the website</h2><div class="acts"><select id="which" aria-label="Month" hidden></select><button type="button" class="btn" id="add" data-team>Add Umami numbers</button><input type="file" id="file" accept=".csv,.gz" multiple hidden></div></div>
       <p class="about">How many people came in a month, and how they found us.</p>
       <p id="said" role="status"></p>
       <ul class="nums" id="visits"></ul>
-      <p class="how">On the 1st of each month, open <a href="https://cloud.umami.is" target="_blank" rel="noopener">Umami</a>, go to Settings, Data, Export, and choose <b>website_event.csv</b> here. The file is added up on your device, and only the totals are saved.</p>
+      <p class="how" data-team>On the 1st of each month, open <a href="https://cloud.umami.is" target="_blank" rel="noopener">Umami</a>, go to Settings, Data, Export, and choose <b>website_event.csv</b> here. The file is added up on your device, and only the totals are saved.</p>
     </div>
   </section>
 </main>
@@ -84,38 +84,40 @@ thead th{font-weight:500;color:var(--mute)}tbody th{font-weight:600}tbody tr{bor
 <script type="module">
 import { sb, el } from './thinking.js';
 import { enter, ready, fail } from './patrons.js';
-import { addUp } from './umami.js?v=5';
 const $ = id => document.getElementById(id);
 const n = x => Number(x).toLocaleString('en-IN');
 const month = (m, how) => new Date(m + '-15').toLocaleDateString('en-IN', { month: how, year: 'numeric' });
 const PAGES = { '/': 'Home', '/daraz.html': 'Daraz', '/thinking-aloud.html': 'Thinking aloud', '/all-thoughts.html': 'All thoughts', '/thought.html': 'Single thoughts', '/waitlist.html': 'Waitlist' };
 const rate = v => v?.visitors ? (100 * v.joined / v.visitors).toLocaleString('en-IN', { maximumFractionDigits: 1 }) + '%' : '–';
 await enter();
-// The database sends only totals, and sends nothing to anyone who may not see them.
+// The database sends only totals, and only to patrons. d.team is true for those who can add visitor numbers.
 const { data: d, error } = await sb.rpc('dashboard');
-try { if (d) localStorage.setItem('ds-dashboard', '1'); else if (!error) localStorage.removeItem('ds-dashboard'); } catch {} // menu.js shows the link to those who can open it
 if (error) fail();
-else if (!d) fail('This page is only for the Deviate Society team.');
+else if (!d) fail('This page is only for patrons.');
 else {
-  draw(d); $('seen').hidden = false; ready();
-  $('add').onclick = () => $('file').click();
-  $('file').onchange = async () => {
-    const files = [...$('file').files]; $('file').value = '';
-    if (!files.length) return;
-    $('add').disabled = true; $('said').textContent = 'Adding up the visits…';
-    try {
-      const months = await addUp(files);
-      const saved = await sb.rpc('save_visitor_months', { p_months: months });
-      if (saved.error) throw new Error("The numbers didn't save. Please try again.");
-      const fresh = await sb.rpc('dashboard');
-      if (fresh.data) draw(fresh.data);
-      const names = l => l.map(m => month(m.month, 'long')).join(', ');
-      // The database keeps what it has when the file holds fewer visits for a month.
-      const kept = months.filter(m => fresh.data?.visitors.find(v => v.month === m.month)?.views > m.views), done = months.filter(m => !kept.includes(m));
-      $('said').textContent = [done.length && `Saved ${names(done)}.`, kept.length && `Kept the earlier numbers for ${names(kept)}, because this file has fewer visits for it.`].filter(Boolean).join(' ');
-    } catch (e) { $('said').textContent = e.message; }
-    $('add').disabled = false;
-  };
+  if (!d.team) document.querySelectorAll('[data-team]').forEach(e => e.remove());
+  draw(d); $('seen').hidden = !d.team && !d.visitors.length; ready();
+  if (d.team) {
+    $('add').onclick = () => $('file').click();
+    $('file').onchange = async () => {
+      const files = [...$('file').files]; $('file').value = '';
+      if (!files.length) return;
+      $('add').disabled = true; $('said').textContent = 'Adding up the visits…';
+      try {
+        const { addUp } = await import('./umami.js?v=5');
+        const months = await addUp(files);
+        const saved = await sb.rpc('save_visitor_months', { p_months: months });
+        if (saved.error) throw new Error("The numbers didn't save. Please try again.");
+        const fresh = await sb.rpc('dashboard');
+        if (fresh.data) draw(fresh.data);
+        const names = l => l.map(m => month(m.month, 'long')).join(', ');
+        // The database keeps what it has when the file holds fewer visits for a month.
+        const kept = months.filter(m => fresh.data?.visitors.find(v => v.month === m.month)?.views > m.views), done = months.filter(m => !kept.includes(m));
+        $('said').textContent = [done.length && `Saved ${names(done)}.`, kept.length && `Kept the earlier numbers for ${names(kept)}, because this file has fewer visits for it.`].filter(Boolean).join(' ');
+      } catch (e) { $('said').textContent = e.message; }
+      $('add').disabled = false;
+    };
+  }
 }
 
 function draw(d) {

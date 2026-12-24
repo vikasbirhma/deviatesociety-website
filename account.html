@@ -323,7 +323,7 @@ async function loadAccount() {
   localStorage.setItem('ds-name', pat.full_name.trim().split(/\s+/)[0]);
   location.replace('./' + next);
 }
-if (location.hash === '#logout') { history.replaceState(null, '', location.pathname); sb.auth.signOut().then(() => { localStorage.removeItem('ds-name'); localStorage.removeItem('ds-dashboard'); location.href = './'; }); }
+if (location.hash === '#logout') { history.replaceState(null, '', location.pathname); sb.auth.signOut().then(() => { localStorage.removeItem('ds-name'); location.href = './'; }); }
 else { sb.auth.onAuthStateChange((ev) => { if (ev === 'SIGNED_IN') setTimeout(load, 0); }); load(); }
 </script>
 </body>
