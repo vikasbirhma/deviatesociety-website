@@ -4,6 +4,7 @@
 --k1:light-dark(#b01c38,#ff6b81);--k2:light-dark(#26357a,#9fb0ff);--k3:light-dark(#d9961a,#f2b84b);
 --accent:#b01c38;--field:light-dark(#fff,#1c1419);--rule:light-dark(#e3c3bc,#4a2c38);--card:light-dark(#fff,#201a22);--line:light-dark(#8d7f86,#8b7580)}
 *{box-sizing:border-box;min-width:0}
+html{background:var(--top)}
 body{margin:0;color:var(--ink);font:var(--t-text)/1.55 var(--f);background:var(--low);overflow-x:clip}
 a{color:inherit}
 .pad{padding-inline:max(6vw,20px)}
@@ -113,7 +114,7 @@ button.btn{cursor:pointer}
 .tile.row>*{grid-column:2}.tile.row .when{grid-column:1;padding-top:3px}.tile.row h3{margin:0}.tile.row .bit{margin:6px 0 2px;max-width:46em;font-size:var(--t-lead)}
 .tile.row .ft{border:0;padding:0;margin:0;justify-content:flex-start;gap:0 26px}
 .tiles+.none{margin-top:18px}a.more,button.btn.more{margin-top:28px}
-.page.allhead{padding-bottom:18px}.page.allhead .bar{margin-bottom:clamp(18px,3.4vh,32px)}
+.page.allhead{padding-bottom:18px}
 .title{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 32px;margin-bottom:10px}
 .title h1{margin:0;font:400 var(--h-title)/1.05 var(--s)}.title em{color:var(--k1)}
 .allhead .tabs{margin:0}
@@ -134,7 +135,7 @@ button.btn{cursor:pointer}
 
 .page{background:var(--top);padding-block:28px clamp(48px,8vh,88px)}
 .col{max-width:720px;margin:0 auto}
-.page .bar{margin-bottom:clamp(20px,5vh,48px)}
+.page .bar{margin-bottom:clamp(28px,5vh,48px)}
 .thought h1{margin:8px 0 0;font:400 var(--h-title)/1.04 var(--s);letter-spacing:-.005em;text-wrap:balance;overflow-wrap:anywhere}
 .thought .short{margin:8px 0 0;font:400 var(--h-part)/1.22 var(--s);white-space:pre-line;overflow-wrap:anywhere}
 .meta{margin:16px 0 0;color:var(--mute)}
@@ -163,3 +164,5 @@ textarea:focus,input:focus{outline:2px solid var(--ink);outline-offset:1px}
 .write{display:grid;gap:22px}.write h1{margin:0;font:400 var(--h-title)/1.05 var(--s)}
 .write textarea{min-height:46vh;font-size:var(--t-lead)}.write #title{font:400 var(--h-box)/1.2 var(--s)}
 @media(max-width:600px){.list .row{grid-template-columns:1fr}}
+/* On phones the site name sits at the same height on every page */
+@media(max-width:600px){.page{padding-top:14px}}
