@@ -85,6 +85,19 @@ begin
   where excluded.views >= v.views;
 end $$;
 
+-- ---------- The passbook ----------
+-- One row for each time money leaves the corpus. What came in is added up from commission_payments.
+-- To add a line: Table Editor > passbook > Insert row. The amount is what was spent, without a minus sign.
+create table if not exists public.passbook (
+  id          bigint generated always as identity primary key,
+  spent_on    date not null,                 -- the page shows the month
+  paid_to     text not null,                 -- e.g. 'Razorpay'
+  what_for    text not null,
+  amount_inr  numeric(12,2) not null check (amount_inr > 0)
+);
+alter table public.passbook enable row level security;
+revoke all on public.passbook from anon, authenticated;
+
 -- All the totals, or null for anyone who may not see them.
 create or replace function public.dashboard() returns jsonb
 language plpgsql stable security definer set search_path = public as $$
@@ -132,6 +145,10 @@ begin
           'introductions', (select count(*) from did where what = 'introductions' and at >= a and at < b),
           'offers', (select count(*) from did where what = 'offers' and at >= a and at < b)
         ) order by m desc) from months),
+      'money_in', (select jsonb_build_object('amount', coalesce(sum(amount_inr), 0), 'payments', count(*),
+          'since', min(payment_date), 'until', max(payment_date)) from commission_payments),
+      'money_out', (select coalesce(jsonb_agg(jsonb_build_object(
+          'on', spent_on, 'to', paid_to, 'for', what_for, 'amount', amount_inr) order by spent_on, id), '[]'::jsonb) from passbook),
       'visitors', (select coalesce(jsonb_agg(jsonb_build_object(
           'month', to_char(v.month, 'YYYY-MM'), 'visitors', v.visitors, 'views', v.views,
           'sources', v.sources, 'pages', v.pages, 'clicks', v.clicks, 'until', v.until,
