@@ -40,10 +40,9 @@ fieldset.social{margin:0;padding:0;border:0;display:grid;grid-template-columns:r
 .tall .btn{margin-top:28px}
 @media(min-width:761px){.tall{padding-block:clamp(56px,10.5vh,112px) clamp(20px,3vh,32px)}}
 .tell{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px clamp(32px,5vw,72px);align-items:start}
-#interest,#who{scroll-margin-top:20px;outline:0}#mine h3{margin:28px 0 0;font:600 17px/1.4 var(--f)}
+#interest{scroll-margin-top:20px;outline:0}#mine h3{margin:28px 0 0;font:600 17px/1.4 var(--f)}
 .tell form{display:grid;gap:18px}.tell label{display:grid;gap:8px;font-size:15px;font-weight:500}
 .tell select,.tell textarea{width:100%;min-height:52px;padding:13px 16px;border:1.5px solid var(--line);border-radius:14px;background:var(--field);color:var(--ink);font:17px/1.5 var(--f)}
-.tell select{appearance:none;-webkit-appearance:none;padding-right:44px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%238d7f86' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;background-size:12px} /* without this Safari draws its own small grey box */
 .tell textarea{min-height:130px;resize:vertical}.tell .acts{margin:0}.said{margin:0;font-weight:500}.said:empty{display:none}
 .ways{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}
 .way{grid-column:span 2;background:var(--card);border-radius:20px;padding:clamp(20px,2vw,28px)}.way.half{grid-column:span 3;padding:clamp(22px,3vw,40px)}.way.full{grid-column:1/-1;padding:clamp(22px,3vw,40px)}
