@@ -33,7 +33,7 @@ export const day = d => {
 export const plural = (n, w) => `${Number(n).toLocaleString('en-IN')} ${w}${Number(n) === 1 ? '' : 's'}`;
 export const photoUrl = p => `${SUPABASE_URL}/storage/v1/object/public/thoughts/${encodeURIComponent(p)}`;
 export const problem = e => e?.code === 'P0001' ? e.message : 'Something went wrong. Please try again.';
-export const loginLink = () => './account.html?next=' + encodeURIComponent(location.pathname.split('/').pop() + location.search);
+export const loginLink = (hash = '') => './account.html?next=' + encodeURIComponent(location.pathname.split('/').pop() + location.search + hash);
 
 
 export const short = (s, n = 140) => { s = s.replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n).replace(/\s+\S*$/, '') + '…' : s; };

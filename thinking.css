@@ -146,8 +146,9 @@ button.btn{cursor:pointer}
 .c .acts{gap:0 20px}.c .lk{font-size:15px}
 .end{margin:36px 0 0;padding-top:20px;border-top:1.5px dashed var(--k1)}
 .end .meta{margin:0;font-size:15px}.end .next{display:block;margin:6px 0;font-weight:500;font-size:clamp(18px,1.5vw,21px);line-height:1.4;text-underline-offset:4px;overflow-wrap:anywhere}.end .next:hover{color:var(--k1)}
-form.say{display:grid;gap:12px;margin-top:12px}
-form.card{background:var(--card);border-radius:20px;padding:clamp(20px,2.6vw,32px);margin:0 0 36px;gap:14px}form.card textarea{min-height:96px}
+form.say,section.say{display:grid;gap:12px;margin-top:12px}
+.say.card{background:var(--card);border-radius:20px;padding:clamp(20px,2.6vw,32px);margin:0 0 36px;gap:14px}.say.card textarea,.field{min-height:96px}
+section.say{cursor:pointer}.talk .say h2{margin:0}.field{width:100%;padding:14px 16px;border:1.5px solid var(--line);border-radius:14px;background:var(--field);color:var(--mute);font:17px/1.6 var(--f);text-align:left;display:flex;align-items:flex-start;cursor:pointer}
 .say .big{font:400 clamp(28px,2.6vw,36px)/1.12 var(--s);overflow-wrap:anywhere}
 .join{border-top:1.5px dashed var(--k1);padding-top:24px;margin-top:8px}.join p{margin:0 0 16px;font-size:17px}
 label{display:grid;gap:7px;font-size:15px;font-weight:500}
