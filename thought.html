@@ -51,11 +51,12 @@
   <p class="flegal">© 2026 H3i Technologies Private Limited</p>
 </footer>
 <script type="module">
-import { sb, getMe, el, linked, day, plural, photoUrl, problem, loginLink, short } from './thinking.js';
-import { postBox } from './post.js';
+import { sb, getMe, el, linked, day, plural, photoUrl, problem, short } from './thinking.js';
+import { postBox, patronsOnly } from './post.js';
 const $ = id => document.getElementById(id);
 const id = Number(new URLSearchParams(location.search).get('id'));
-let me = { role: null }, t;
+const HINT = 'Agree, disagree, or ask something back';
+let me = { role: null }, t, askLogin;
 
 const back = () => el('a', { className: 'lk', href: './all-thoughts.html' }, 'Back to all thoughts');
 const words = s => s.split(/\n\s*\n/).map(p => el('p', {}, linked(p)));
@@ -143,10 +144,12 @@ function drawComments() {
   $('talk').hidden = !t.published_at;
   const live = t.comments.filter(c => !c.removed).length;
   $('count').textContent = live ? plural(live, 'comment') : 'No comments yet';
-  // Patrons get the box to write in first. Visitors read first, and are invited after the last comment.
-  $('box').replaceChildren(...me.role ? [form({ label: `What do you think, ${me.name}?`, hint: 'Agree, disagree, or ask something back', button: 'Post comment', card: true, save: b => sb.rpc('add_comment', { p_thought: id, p_body: b }) })] : []);
-  $('join').replaceChildren(...me.role ? [] : [el('div', { className: 'join' }, el('p', {}, 'Patrons can comment. Join the waitlist to become one when the next commission opens.'),
-    el('div', { className: 'acts' }, el('a', { className: 'btn', href: './waitlist.html' }, 'Join the waitlist'), el('a', { className: 'btn', href: loginLink() }, 'Patron login')))]);
+  // Visitors see the same box, and a press on it tells them how to become able to write in it.
+  $('box').replaceChildren(me.role ? form({ label: `What do you think, ${me.name}?`, hint: HINT, button: 'Post comment', card: true, save: b => sb.rpc('add_comment', { p_thought: id, p_body: b }) })
+    : el('section', { className: 'say card', onclick: askLogin ||= patronsOnly(true) }, el('h2', { className: 'big' }, 'What do you think?'),
+      el('button', { type: 'button', className: 'field' }, HINT), el('div', { className: 'acts' }, el('button', { type: 'button', className: 'btn' }, 'Post comment'))));
+  $('join').replaceChildren(...me.role ? [] : [el('div', { className: 'join' }, el('p', {}, 'Only patrons can comment. Join the waitlist to become one when the next commission opens.'),
+    el('a', { className: 'btn', href: './waitlist.html' }, 'Join the waitlist'))]);
   $('comments').replaceChildren(...t.comments.filter(c => !c.parent_id).map(c => comment(c, t.comments.filter(r => r.parent_id === c.id && !r.removed))));
 }
 

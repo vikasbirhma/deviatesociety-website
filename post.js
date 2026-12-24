@@ -18,12 +18,12 @@ function popUp(content, heading) {
   return box;
 }
 
-// For visitors: explains that only patrons can post, with a way to log in. Returns the function that opens it.
-export function patronsOnly() {
+// For visitors: explains that only patrons can post or comment, with a way to log in. Returns the function that opens it.
+export function patronsOnly(toComment = false) {
   const box = popUp(el('div', { className: 'in' },
-    el('div', { className: 'hd' }, el('h2', { id: 'onlyH', tabIndex: -1, autofocus: true }, 'Only patrons can post'), shutButton(() => box.close())),
-    el('p', {}, 'Log in with the email you used to pay, and you can post your thought. Everyone else is welcome to read.'),
-    el('div', { className: 'acts' }, el('a', { className: 'btn', href: loginLink() }, 'Patron login'), el('button', { type: 'button', className: 'btn line', onclick: () => box.close() }, 'Go back')),
+    el('div', { className: 'hd' }, el('h2', { id: 'onlyH', tabIndex: -1, autofocus: true }, `Only patrons can ${toComment ? 'comment' : 'post'}`), shutButton(() => box.close())),
+    el('p', {}, `Log in with the email you used to pay, and you can ${toComment ? 'add your comment' : 'post your thought'}. Everyone else is welcome to read.`),
+    el('div', { className: 'acts' }, el('a', { className: 'btn', href: loginLink(toComment ? '#comment' : '') }, 'Patron login'), el('button', { type: 'button', className: 'btn line', onclick: () => box.close() }, 'Go back')),
     el('p', { className: 'meta' }, 'Not a patron yet? ', el('a', { href: './waitlist.html' }, 'Join the waitlist'))), 'onlyH');
   return () => box.showModal();
 }
