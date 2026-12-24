@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy · Deviate Society</title>
+<meta name="description" content="What Deviate Society knows about you, who can see it, and how to change or delete it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="./thinking.css?v=5">
+<style>
+/* Only what this page adds to thinking.css */
+.top h1{font-size:var(--h-title)}
+.plain section{display:grid;grid-template-columns:clamp(180px,24vw,340px) minmax(0,42em);gap:8px 24px;padding:clamp(22px,3.4vh,32px) 0;border-top:1.5px dashed var(--k1)}
+.plain section:first-child{border-top:0}
+.plain h2{margin:0;font:400 var(--h-small)/1.2 var(--s);color:var(--k1)}
+.plain p{margin:0;font-size:var(--t-lead);line-height:1.6}.plain p+p{margin-top:12px}
+.plain b{font-weight:600}.plain a{text-underline-offset:4px;overflow-wrap:anywhere}
+.plain .date{padding-top:20px;border-top:1.5px dashed var(--k1);font-size:var(--t-note);color:var(--mute)}
+@media(max-width:700px){.plain section{grid-template-columns:minmax(0,1fr)}}
+</style>
+<link rel="stylesheet" href="./menu.css?v=5">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <pattern id="kantha" width="240" height="72" patternUnits="userSpaceOnUse">
+    <g fill="none" stroke-width="2.2" stroke-linecap="round">
+      <path d="M0 10q30 5 60 0t60 0t60 0t60 0" stroke="var(--k1)" stroke-dasharray="8 6" stroke-dashoffset="0"/>
+      <path d="M0 22q30 -5 60 0t60 0t60 0t60 0" stroke="var(--k2)" stroke-dasharray="8 6" stroke-dashoffset="4"/>
+      <path d="M0 36q30 5 60 0t60 0t60 0t60 0" stroke="var(--k3)" stroke-dasharray="8 6" stroke-dashoffset="8"/>
+      <path d="M0 50q30 -5 60 0t60 0t60 0t60 0" stroke="var(--k2)" stroke-dasharray="8 6" stroke-dashoffset="12"/>
+      <path d="M0 62q30 5 60 0t60 0t60 0t60 0" stroke="var(--k1)" stroke-dasharray="8 6" stroke-dashoffset="16"/>
+    </g>
+  </pattern>
+  <filter id="pencil" x="-3%" y="-8%" width="106%" height="116%"><feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="2" seed="3" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="2.6" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="3" seed="8"/><feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -4.2 3.5" result="m"/><feComposite in="d" in2="m" operator="in"/></filter>
+</defs></svg>
+
+<!-- Keep this page true: update it whenever the site starts to collect, show or send something new, or uses a new service. -->
+<section class="top pad">
+  <div class="bar">
+    <a class="logo" href="./">Deviate Society</a>
+    <nav class="menu" aria-label="Main"><a href="./thinking-aloud.html">Thinking aloud</a>
+    <a id="acct" href="./account.html"><span class="wide">Patron login</span><span class="slim">Login</span></a></nav>
+  </div>
+  <script src="./menu.js?v=5"></script>
+  <h1>Your <em>privacy</em></h1>
+  <p class="lede">What we know about you, who can see it, and how to change it.</p>
+</section>
+<div class="seam" aria-hidden="true"><svg><rect width="100%" height="100%" fill="url(#kantha)"/></svg></div>
+
+<main class="low pad plain">
+  <section><h2>What we keep</h2><div><p><b>On the waitlist:</b> your name and email, and your WhatsApp number and favourite art forms if you share them.</p><p><b>As a patron:</b> your name, email, phone number and payments. Razorpay handles the payment itself. Your card and bank details are not in our records.</p><p><b>What you add yourself:</b> your thoughts, comments, introduction and offers to help.</p></div></section>
+  <section><h2>Why we keep it</h2><div><p>To log you in, keep track of your credit and write to you about our commissions. Any weekly email will have a link to stop it.</p><p>We don't sell your details or use them for advertising.</p></div></section>
+  <section><h2>Who can see it</h2><div><p><b>Everyone:</b> what you post on Thinking aloud, and the patron messages on our home page. Both show only a first name.</p><p><b>Other patrons:</b> your introduction, and your first name beside what you offered to help with.</p><p><b>Only our team:</b> your email, phone number, payments, and any note you send with an offer to help.</p></div></section>
+  <section><h2>Who helps us</h2><div><p>Supabase stores the details, Brevo sends our emails and Razorpay takes payments. GitHub, Google Fonts and jsDelivr help show you these pages. Like any website's providers, they can see your device's internet (IP) address.</p></div></section>
+  <section><h2>On your device</h2><div><p>Your browser remembers small things, such as your login and a draft you haven't posted. We don't use advertising cookies.</p></div></section>
+  <section><h2>Change or delete it</h2><div><p>You can edit or remove what you've posted. It leaves the site straight away, but we keep a private copy of the words.</p><p>To see, correct or delete what we hold about you, that copy included, write to <a href="mailto:simeen@deviatesociety.com">simeen@deviatesociety.com</a>. We may have to keep payment records for our accounts.</p></div></section>
+  <p class="date">Deviate Society is run by H3i Technologies Private Limited. Last updated 24 December 2026.</p>
+</main>
+
+<footer>
+  <div class="fcols">
+    <div><a class="logo" href="./">Deviate Society</a><p class="ftag">Art commissioned by commoners.</p></div>
+    <nav aria-labelledby="fExplore"><p id="fExplore">Explore</p><a href="./">Home</a><a href="./daraz.html">Daraz</a><a href="./thinking-aloud.html">Thinking aloud</a></nav>
+    <nav aria-labelledby="fPatron"><p id="fPatron">Patron space</p><a href="./patrons.html">Know about patrons</a><a href="./participate.html">Participate</a><a href="./credits.html">Credits</a></nav>
+    <nav aria-labelledby="fHello"><p id="fHello">Say hello</p><a href="mailto:simeen@deviatesociety.com">Email</a><a href="https://simeenkaleem.substack.com/" target="_blank" rel="noopener">Substack</a><a href="https://www.instagram.com/simeenkaleem/" target="_blank" rel="noopener">Instagram</a></nav>
+  </div>
+  <p class="flegal">© 2026 H3i Technologies Private Limited · <a href="./privacy.html">Privacy</a></p>
+</footer>
+</body>
+</html>
