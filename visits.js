@@ -1,7 +1,7 @@
 // Counts visits with Umami (cloud.umami.is). Only the pages anyone can read load this file: home, daraz, thinking-aloud, all-thoughts, thought, waitlist.
 // Never add it to weekly-updates.html (its address holds a personal key), account.html, write.html or the patrons' pages. Update privacy.html if what is sent changes.
 {
-  const WEBSITE = ''; // the website ID from Umami. Nothing is loaded or sent while this is empty.
+  const WEBSITE = '9db4a1d6-e41a-43c8-b4b2-20f673e0765c'; // the website ID from Umami. Leave it empty to stop counting.
   const SITES = 'vikasbirhma.github.io,deviatesociety.com,www.deviatesociety.com'; // copies opened anywhere else are not counted
 
   // A tagged link such as ?utm_source=instagram says where a visitor came from. Keep the tag for the count and take it
