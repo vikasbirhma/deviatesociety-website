@@ -12,18 +12,18 @@
 :root{color-scheme:light dark;
 --top:light-dark(#ffffff,#121015);--low:light-dark(#f4d9d3,#2a1720);
 --ink:light-dark(#16131a,#f4eef2);--mute:light-dark(#5f5866,#bdb2ba);
---k1:light-dark(#c2213f,#ff6b81);--k2:light-dark(#26357a,#9fb0ff);--k3:light-dark(#d9961a,#f2b84b);--accent:#c2213f;--field:light-dark(#fff,#1c1419);--rule:light-dark(#e3c3bc,#4a2c38)}
+--k1:light-dark(#b01c38,#ff6b81);--k2:light-dark(#26357a,#9fb0ff);--k3:light-dark(#d9961a,#f2b84b);--accent:#b01c38;--field:light-dark(#fff,#1c1419);--rule:light-dark(#e3c3bc,#4a2c38)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;background:var(--low);
+body{margin:0;color:var(--ink);font:var(--t-text)/1.55 Inter,system-ui,sans-serif;overflow-x:clip;background:var(--low);
  }
 .hero{display:grid;grid-template-rows:1fr auto auto;min-height:100vh;min-height:100svh}
 a{color:inherit}
 .pad{padding-inline:max(6vw,20px)}
 .top{background:var(--top);display:flex;flex-direction:column;justify-content:space-between;min-height:0;padding-block:28px clamp(22px,3.4vh,40px)}
 .bar{display:flex;justify-content:space-between;align-items:center;gap:16px}
-.logo{font:400 clamp(30px,3vw,40px)/1 "Instrument Serif",Georgia,serif;letter-spacing:.01em}
-.bar a{font-size:clamp(16px,1.3vw,18px);font-weight:500;text-decoration:none;color:var(--mute)}.bar a:hover{color:var(--ink)}
+.logo{font:400 var(--h-logo)/1 "Instrument Serif",Georgia,serif;letter-spacing:.01em}
+.bar a{font-size:var(--t-lead);font-weight:500;text-decoration:none;color:var(--mute)}.bar a:hover{color:var(--ink)}
 /* Corrected headline: words struck out by hand, corrections in red italics. No animation.
    #pencil gives the strikes and the short line a pencil edge. */
 h1{margin:clamp(36px,6vh,96px) 0 0;text-align:center;font:400 clamp(28px,min(5vw,8.2vh),94px)/1.08 "Instrument Serif",Georgia,serif;letter-spacing:-.01em}
@@ -44,28 +44,28 @@ h1{margin:clamp(36px,6vh,96px) 0 0;text-align:center;font:400 clamp(28px,min(5vw
 .ring path{fill:none;stroke:var(--k1);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 .ring .loop{left:-16px;top:0;width:calc(100% + 32px);height:100%}
 .ring .arr{left:calc(50% - 90px);top:46px;width:180px;height:44px}
-@media(max-width:600px){.bar .logo{font-size:26px}.bar .menu a{font-size:15px}.ring .arr{display:none}.ring path{stroke-width:1.8}.ring .loop{left:-8px;top:3px;width:calc(100% + 16px);height:38px}}
+@media(max-width:600px){.ring .arr{display:none}.ring path{stroke-width:1.8}.ring .loop{left:-8px;top:3px;width:calc(100% + 16px);height:38px}}
 @media(max-width:600px){.wide{display:none}.slim{display:inline}}
-@media(max-width:374px){.bar{gap:10px}.bar .logo{font-size:23px}.menu{gap:12px}.bar .menu a{font-size:14px}}
+@media(max-width:374px){.bar{gap:10px}.bar .logo{font-size:23px}.menu{gap:12px}.bar .menu a{font-size:var(--t-note)}}
 @media(max-width:600px){h1{font-size:8vw;margin-top:28px}.sub{font-size:.72em}.x path,.rule path{stroke-width:1.4}.ln{line-height:1.08}.hero .low{padding-top:18px}.hero .top{padding-block:14px 14px}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .seam{height:72px;position:relative;background:linear-gradient(var(--top) 50%,var(--low) 50%);overflow:hidden}
 .seam svg{position:absolute;top:0;left:0;height:72px;width:calc(100% + 240px);animation:stitch 40s linear infinite}
 @keyframes stitch{to{transform:translateX(-240px)}}
 .low{padding-block:clamp(20px,3vh,40px) clamp(40px,7vh,72px);display:flex;flex-direction:column;gap:clamp(32px,5vh,52px)}
-.intro{margin:0;font-size:clamp(16px,1.36vw,21px);line-height:1.5;color:var(--mute)}
+.intro{margin:0;font-size:var(--t-lead);line-height:1.5;color:var(--mute)}
 /* Three ways on, as on the Daraz page. Only Thinking aloud has the solid button. */
 .paths{display:grid;grid-template-columns:repeat(3,1fr)}
 .paths section{display:flex;flex-direction:column;align-items:flex-start;padding-inline:clamp(20px,2.6vw,40px)}
 .paths section:first-child{padding-left:0}.paths section:last-child{padding-right:0}
 .paths section+section{border-left:1.5px dashed var(--k1)}
 .paths p{margin:0;color:var(--mute)}
-.paths h2{margin:4px 0 8px;font:400 clamp(28px,2.6vw,40px)/1.1 "Instrument Serif",Georgia,serif}
+.paths h2{margin:4px 0 8px;font:400 var(--h-box)/1.1 "Instrument Serif",Georgia,serif}
 .paths h2+p{margin-bottom:20px;max-width:26em}.paths .btn{margin-top:auto}
 @media(max-width:800px){.paths{grid-template-columns:1fr}.paths section,.paths section:first-child,.paths section:last-child{padding:26px 0}
 .paths section:first-child{padding-top:0}.paths section:last-child{padding-bottom:0}
 .paths section+section{border-left:0;border-top:1.5px dashed var(--k1)}}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font:500 16px Inter,sans-serif;text-decoration:none;cursor:pointer;border:1.5px solid var(--ink);background:transparent;color:var(--ink);transition:background .2s,color .2s}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font:500 var(--t-text) Inter,sans-serif;text-decoration:none;cursor:pointer;border:1.5px solid var(--ink);background:transparent;color:var(--ink);transition:background .2s,color .2s}
 .btn.solid{background:var(--ink);color:var(--top)}
 .btn:hover{background:var(--accent);border-color:var(--accent);color:#fff}
 .btn svg{width:16px;height:16px}
@@ -77,51 +77,53 @@ h1{margin:clamp(36px,6vh,96px) 0 0;text-align:center;font:400 clamp(28px,min(5vw
 .wcol.down{animation-direction:reverse}
 .wall:hover .wcol,.wall:focus-within .wcol{animation-play-state:paused}
 @keyframes rise{to{transform:translateY(-50%)}}
-.v{outline:1.5px dashed light-dark(rgba(194,33,63,.45),rgba(255,107,129,.45));outline-offset:-9px;margin:0 0 16px;background:light-dark(#fff,#201a22);border-radius:20px;padding:22px 24px;box-shadow:0 1px 2px rgba(40,10,20,.06),0 12px 32px rgba(40,10,20,.08);display:flex;flex-direction:column;gap:14px}
-.v q{quotes:none;white-space:pre-line;font:400 clamp(19px,1.5vw,23px)/1.28 "Instrument Serif",Georgia,serif;color:var(--ink)}
+.v{outline:1.5px dashed light-dark(rgba(176,28,56,.45),rgba(255,107,129,.45));outline-offset:-9px;margin:0 0 16px;background:light-dark(#fff,#201a22);border-radius:20px;padding:22px 24px;box-shadow:0 1px 2px rgba(40,10,20,.06),0 12px 32px rgba(40,10,20,.08);display:flex;flex-direction:column;gap:14px}
+.v q{quotes:none;white-space:pre-line;font:400 20px/1.28 "Instrument Serif",Georgia,serif;color:var(--ink)}
 .v figcaption{display:flex;align-items:center;gap:12px}
-.av{flex:none;width:36px;height:36px;border-radius:50%;object-fit:cover;display:grid;place-items:center;font:600 13px Inter,sans-serif;color:#fff;background:var(--t,var(--k2))}
+.av{flex:none;width:36px;height:36px;border-radius:50%;object-fit:cover;display:grid;place-items:center;font:600 var(--t-note) Inter,sans-serif;color:#fff;background:var(--t,var(--k2))}
 span.av:empty{background:transparent;border:1.5px dashed var(--rule)}
-.who{flex:1;display:grid;font-size:13px;line-height:1.3;color:var(--mute)}
+.who{flex:1;display:grid;font-size:var(--t-note);line-height:1.3;color:var(--mute)}
 .who b{font-weight:600;color:var(--ink)}
 .ch{flex:none;width:22px;height:22px;color:var(--mute)}.ch svg{width:100%;height:100%}
 .v img{width:100%;border-radius:10px}
 .v.ghost i{display:block;height:9px;border-radius:6px;background:light-dark(#f1e3df,#3a2a33)}
 .v.ghost i:last-child{width:40%;margin-top:6px}
-.wnote{margin:0;font-size:14px;color:var(--mute);max-width:34em}
+.wnote{margin:0;font-size:var(--t-note);color:var(--mute);max-width:34em}
 .wnote b{font-weight:600;color:var(--ink)}
-.draft{display:block;margin-top:6px;font-size:13px}
+.draft{display:block;margin-top:6px;font-size:var(--t-note)}
 .voices{padding-block:clamp(48px,8vh,96px) 0;border-top:1.5px dashed var(--rule)}
 .next{margin:0;text-align:center;padding-block:clamp(36px,6vh,56px) clamp(48px,8vh,80px)}
-.next a{font:400 clamp(30px,3.1vw,46px)/1.25 "Instrument Serif",Georgia,serif;text-decoration-color:var(--k1);text-decoration-thickness:1.5px;text-underline-offset:.2em}.next a:hover{color:var(--k1)}
+.next a{font:400 var(--h-part)/1.25 "Instrument Serif",Georgia,serif;text-decoration-color:var(--k1);text-decoration-thickness:1.5px;text-underline-offset:.2em}.next a:hover{color:var(--k1)}
 .vtop h2,.vtop .wnote{grid-column:1}.vtop .btn{grid-area:1/2/3/3}
 /* The pop-up with every patron message */
 .all{width:min(1080px,calc(100vw - 40px));height:calc(100dvh - 40px);margin:auto;padding:0;border:0;border-radius:24px;background:var(--low);color:var(--ink);overflow-y:auto;overscroll-behavior:contain}
 .all::backdrop{background:rgba(22,19,26,.55)}html:has(.all[open]){overflow:hidden}
 .all .hd{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 32px;background:var(--low)}
-.all h2{margin:0;font:400 clamp(32px,3vw,42px)/1.1 "Instrument Serif",Georgia,serif;outline:0}
+.all h2{margin:0;font:400 var(--h-section)/1.1 "Instrument Serif",Georgia,serif;outline:0}
 .all .shut{flex:none;width:44px;height:44px;margin-right:-10px;border:0;background:none;color:inherit;cursor:pointer;display:grid;place-items:center}.all .shut svg{width:20px}
 .all .msgs{columns:2;column-gap:16px;padding:4px 32px 24px}.all .v{break-inside:avoid;box-shadow:none}
 @media(max-width:700px){.all{width:100%;max-width:none;height:calc(100dvh - 32px);max-height:none;margin:auto 0 0;border-radius:24px 24px 0 0}.all .hd{padding:12px 20px}.all .msgs{columns:1;padding:4px 20px 20px}}
-.voices h2{font:400 clamp(34px,4.4vw,60px)/1 "Instrument Serif",Georgia,serif;margin:0 0 12px}
+.voices h2{font:400 var(--h-big)/1 "Instrument Serif",Georgia,serif;margin:0 0 12px}
 .vtop{display:grid;grid-template-columns:1fr auto;gap:12px 32px;align-items:end;margin-bottom:clamp(24px,4vh,40px)}
 @media(max-width:600px){.vtop{grid-template-columns:1fr}.vtop .btn{grid-area:auto;margin-top:4px;justify-self:start;width:auto}}
 @media(prefers-reduced-motion:reduce){.wcol{animation:none}.wall{overflow-y:auto}}
-footer{background:var(--top);font-size:16px;color:var(--ink);padding:clamp(40px,5vw,60px) max(6vw,20px) 26px}
-.fcols{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:32px 48px}
-.fcols .logo{display:inline-block;font-size:clamp(34px,3.2vw,40px);text-decoration:none;color:var(--ink)}
-.fcols p{margin:0}.fcols .ftag{margin-top:12px;font-size:17px;color:var(--mute)}
+footer{background:var(--top);font-size:var(--t-text);color:var(--ink);padding:clamp(40px,5vw,60px) max(6vw,20px) 26px}
+.fcols{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:32px 48px}
+.fcols .logo{display:inline-block;font-size:var(--h-logo);text-decoration:none;color:var(--ink)}
+.fcols p{margin:0}.fcols .ftag{margin-top:12px;font-size:var(--t-text);color:var(--mute)}
 .fcols nav{display:flex;flex-direction:column;align-items:flex-start}
-.fcols nav p{margin-bottom:6px;font-size:14px;color:var(--mute)}
+.fcols nav p{margin-bottom:6px;font-size:var(--t-note);color:var(--mute)}
 .fcols nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);text-decoration:none}
 .fcols nav a:hover{text-decoration:underline;text-underline-offset:4px}
-.flegal{margin:clamp(28px,3.5vw,44px) 0 0;padding-top:18px;border-top:1.5px dashed var(--rule,light-dark(#e3c3bc,#4a2c38));font-size:14px;color:var(--mute)}
-@media(max-width:700px){.fcols{grid-template-columns:1fr 1fr;gap:32px 20px}.fcols>div{grid-column:1/-1}}
+.flegal{margin:clamp(28px,3.5vw,44px) 0 0;padding-top:18px;border-top:1.5px dashed var(--rule,light-dark(#e3c3bc,#4a2c38));font-size:var(--t-note);color:var(--mute)}
+@media(max-width:900px){.fcols{grid-template-columns:repeat(3,1fr)}.fcols>div{grid-column:1/-1}}
+@media(max-width:600px){.fcols{grid-template-columns:1fr 1fr;gap:32px 20px}}
 
 @media(max-width:600px){.hero{grid-template-rows:auto auto 1fr}.btn{width:100%}.btn{justify-content:center}}
 @media(prefers-reduced-motion:reduce){.seam svg{animation:none}.btn{transition:none}}
 </style>
-<link rel="stylesheet" href="./menu.css">
+<link rel="stylesheet" href="./menu.css?v=6">
+<script src="./visits.js?v=6"></script>
 </head>
 <body>
 
@@ -132,7 +134,7 @@ footer{background:var(--top);font-size:16px;color:var(--ink);padding:clamp(40px,
     <nav class="menu" aria-label="Main"><a class="ring" href="./thinking-aloud.html">Thinking aloud<svg class="loop" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M62 3C30 0 3 7 2 20C1 34 32 39 58 37C84 35 99 28 98 18C97 7 70 1 34 5"/></svg><svg class="arr" viewBox="0 0 180 44" aria-hidden="true"><path d="M8 40C16 28 26 18 38 9M25 9C30 8 34 8 39 8C38 13 36 17 34 21M91 42C90 31 90 21 91 9M83 18C86 14 88 11 91 7C94 11 97 14 100 17M172 39C163 29 154 19 143 10M147 22C145 17 143 13 142 9C147 9 151 9 156 11"/></svg></a>
     <a id="acct" href="./account.html"><span class="wide">Patron login</span><span class="slim">Login</span></a></nav>
   </div>
-  <script src="./menu.js"></script>
+  <script src="./menu.js?v=6"></script>
   <h1><span class="sr">Wearable art designed by artists, commissioned by commoners. Our first commission is fully subscribed.</span><span aria-hidden="true">
     <span class="ln"><em>Wearable</em> art</span>
     <span class="ln">designed by <span class="x">designers<svg viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M1 10C18 5 37 12 55 8S84 5 99 8C80 9 40 11 8 16C38 13 70 15 96 14"/></svg></span> <em>artists</em></span>
@@ -149,9 +151,9 @@ footer{background:var(--top);font-size:16px;color:var(--ink);padding:clamp(40px,
 <section class="low pad">
   <p class="intro">Deviate Society is an experiment orchestrated by Simeen Kaleem, where ordinary people come together to patronage an art. Patrons commit money upfront without knowing what the final designs in the collection will be. The artists get the time and resources to decide what gets made, and each patron gets, in return, an exquisite commissioned piece of art to wear. For our first commission, we opened 250 spots for patronage of the Daraz art form, which were fully subscribed within two weeks.</p>
   <div class="paths">
-    <section><p>Curious?</p><h2>Think aloud with patrons</h2><p>The doubts, dilemmas and decisions behind Deviate Society, shared as they happen.</p><a class="btn solid" href="./thinking-aloud.html">Read our thoughts</a></section>
-    <section><p>New to Deviate Society?</p><h2>Explore our first commission</h2><p>Know about Daraz and the patronage structure.</p><a class="btn" id="daraz" href="./daraz.html">Explore Daraz</a></section>
-    <section><p>Want to be a patron?</p><h2>Be first for the next</h2><p id="count">Leave your details and we'll write to you when the next commission opens.</p><a class="btn" id="open" href="./waitlist.html">Join the waitlist</a></section>
+    <section><p>Curious?</p><h2>Think aloud with patrons</h2><p>The doubts, dilemmas and decisions behind Deviate Society, shared as they happen.</p><a class="btn solid" href="./thinking-aloud.html" data-umami-event="Home: Read our thoughts">Read our thoughts</a></section>
+    <section><p>New to Deviate Society?</p><h2>Explore our first commission</h2><p>Know about Daraz and the patronage structure.</p><a class="btn" id="daraz" data-umami-event="Home: Explore Daraz" href="./daraz.html">Explore Daraz</a></section>
+    <section><p>Want to be a patron?</p><h2>Be first for the next</h2><p id="count">Leave your details and we'll write to you when the next commission opens.</p><a class="btn" id="open" data-umami-event="Home: Join the waitlist" href="./waitlist.html">Join the waitlist</a></section>
   </div>
 </section>
 </div>
@@ -174,10 +176,11 @@ footer{background:var(--top);font-size:16px;color:var(--ink);padding:clamp(40px,
 <footer>
   <div class="fcols">
     <div><a class="logo" href="./">Deviate Society</a><p class="ftag">Art commissioned by commoners.</p></div>
-    <nav aria-labelledby="fExplore"><p id="fExplore">Explore</p><a href="./">Home</a><a href="./thinking-aloud.html">Thinking aloud</a><a href="./daraz.html">Daraz</a><a href="./patrons.html">Know about patrons</a><a href="./waitlist.html">Join the waitlist</a><a id="fAcc" href="./account.html">Patron login</a></nav>
-    <nav aria-labelledby="fHello"><p id="fHello">Say hello</p><a href="mailto:simeen@deviatesociety.com">Email Simeen</a><a href="https://simeenkaleem.substack.com/" target="_blank" rel="noopener">Simeen's Substack</a><a href="https://www.instagram.com/simeenkaleem/" target="_blank" rel="noopener">Simeen's Instagram</a></nav>
+    <nav aria-labelledby="fExplore"><p id="fExplore">Explore</p><a href="./">Home</a><a href="./daraz.html">Daraz</a><a href="./thinking-aloud.html">Thinking aloud</a></nav>
+    <nav aria-labelledby="fPatron"><p id="fPatron">Patron space</p><a href="./patrons.html">Know about patrons</a><a href="./participate.html">Participate</a><a href="./credits.html">Credits</a></nav>
+    <nav aria-labelledby="fHello"><p id="fHello">Say hello</p><a href="mailto:simeen@deviatesociety.com">Email</a><a href="https://simeenkaleem.substack.com/" target="_blank" rel="noopener">Substack</a><a href="https://www.instagram.com/simeenkaleem/" target="_blank" rel="noopener">Instagram</a></nav>
   </div>
-  <p class="flegal">© 2026 H3i Technologies Private Limited</p>
+  <p class="flegal">© 2026 H3i Technologies Private Limited <span><a href="./privacy.html">Privacy</a> · <a href="./terms.html">Terms</a></span></p>
 </footer>
 
 

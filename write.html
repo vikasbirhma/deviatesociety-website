@@ -8,8 +8,10 @@
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="./thinking.css">
-<link rel="stylesheet" href="./menu.css">
+<link rel="stylesheet" href="./thinking.css?v=6">
+<link rel="stylesheet" href="./menu.css?v=6">
+<link rel="expect" blocking="render" href="#wait">
+<script src="./loading.js?v=6"></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -31,9 +33,9 @@
     <nav class="menu" aria-label="Main"><a href="./thinking-aloud.html">Thinking aloud</a>
     <a id="acct" href="./account.html"><span class="wide">Patron login</span><span class="slim">Login</span></a></nav>
   </div>
-  <script src="./menu.js"></script>
-  <div class="col"><p class="meta" id="wait">Loading…</p>
-  <div id="login" hidden><h1 style="font:400 48px/1.05 var(--s);margin:0 0 16px">Please log in to write</h1><p>Only Simeen and patrons can write here.</p><a class="btn" id="go" href="./account.html">Log in</a></div>
+  <script src="./menu.js?v=6"></script>
+  <div class="col"><div class="meta" id="wait" role="status"><span class="sr">Loading…</span><script>shapes('form')</script></div>
+  <div id="login" hidden><h1 style="font:400 var(--h-title)/1.05 var(--s);margin:0 0 16px">Please log in to write</h1><p>Only Simeen and patrons can write here.</p><a class="btn" id="go" href="./account.html">Log in</a></div>
   <form class="write" id="f" hidden>
     <h1 id="h"></h1>
     <label>Title, if it needs one<input type="text" id="title" maxlength="200"></label>
@@ -47,10 +49,11 @@
 <footer>
   <div class="fcols">
     <div><a class="logo" href="./">Deviate Society</a><p class="ftag">Art commissioned by commoners.</p></div>
-    <nav aria-labelledby="fExplore"><p id="fExplore">Explore</p><a href="./">Home</a><a href="./thinking-aloud.html">Thinking aloud</a><a href="./daraz.html">Daraz</a><a href="./patrons.html">Know about patrons</a><a href="./waitlist.html">Join the waitlist</a><a id="fAcc" href="./account.html">Patron login</a></nav>
-    <nav aria-labelledby="fHello"><p id="fHello">Say hello</p><a href="mailto:simeen@deviatesociety.com">Email Simeen</a><a href="https://simeenkaleem.substack.com/" target="_blank" rel="noopener">Simeen's Substack</a><a href="https://www.instagram.com/simeenkaleem/" target="_blank" rel="noopener">Simeen's Instagram</a></nav>
+    <nav aria-labelledby="fExplore"><p id="fExplore">Explore</p><a href="./">Home</a><a href="./daraz.html">Daraz</a><a href="./thinking-aloud.html">Thinking aloud</a></nav>
+    <nav aria-labelledby="fPatron"><p id="fPatron">Patron space</p><a href="./patrons.html">Know about patrons</a><a href="./participate.html">Participate</a><a href="./credits.html">Credits</a></nav>
+    <nav aria-labelledby="fHello"><p id="fHello">Say hello</p><a href="mailto:simeen@deviatesociety.com">Email</a><a href="https://simeenkaleem.substack.com/" target="_blank" rel="noopener">Substack</a><a href="https://www.instagram.com/simeenkaleem/" target="_blank" rel="noopener">Instagram</a></nav>
   </div>
-  <p class="flegal">© 2026 H3i Technologies Private Limited</p>
+  <p class="flegal">© 2026 H3i Technologies Private Limited <span><a href="./privacy.html">Privacy</a> · <a href="./terms.html">Terms</a></span></p>
 </footer>
 <script type="module">
 import { sb, getMe, problem, loginLink } from './thinking.js';

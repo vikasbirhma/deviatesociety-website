@@ -6,7 +6,7 @@
   // Name, address, and any other pages that belong to it.
   const THINKING = ['Thinking aloud', 'thinking-aloud.html', 'all-thoughts.html', 'thought.html', 'write.html'];
   const VISITORS = [['Home', ''], THINKING, ['Daraz', 'daraz.html'], ['Waitlist', 'waitlist.html'], ['Patron login', 'account.html']];
-  const PATRONS = [THINKING, ['Patrons', 'patrons.html', 'introduce.html'], ['Participate', 'participate.html'], ['Credits', 'credits.html'], ['Sign out', 'account.html#logout']];
+  const PATRONS = [THINKING, ['Patrons', 'patrons.html', 'introduce.html'], ['Participate', 'participate.html'], ['Credits', 'credits.html'], ['Our numbers', 'dashboard.html'], ['Sign out', 'account.html#logout']];
   const here = location.pathname.split('/').pop().replace('index.html', '');
   const build = pages => {
     const nav = document.querySelector('.bar nav');
@@ -23,7 +23,6 @@
   if (document.querySelector('.bar nav')) {
     if (known) {
       build(PATRONS);
-      document.addEventListener('DOMContentLoaded', () => { const a = document.getElementById('fAcc'); if (a) { a.textContent = 'Credits'; a.href = './credits.html'; } });
     } else if (here) build(VISITORS);
   }
 }

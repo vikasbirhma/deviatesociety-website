@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dashboard · Deviate Society</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="./thinking.css?v=6">
+<link rel="stylesheet" href="./patrons.css?v=6">
+<link rel="stylesheet" href="./menu.css?v=6">
+<style>
+.nums{list-style:none;margin:0;padding:0;display:grid;gap:20px}
+.nums li{background:var(--card);border-radius:20px;padding:clamp(20px,2.4vw,30px)}
+.nums h3{margin:0;font:600 var(--t-text)/1.4 var(--f)}
+.nums .n{margin:10px 0 0;font:400 clamp(48px,6vw,76px)/1 var(--s);font-variant-numeric:tabular-nums}
+.nums .n small{font-size:.42em;color:var(--mute)}
+.nums .d{margin:10px 0 0;font-size:var(--t-text);color:var(--mute)}
+.by,.seen{margin-top:clamp(44px,7vh,68px)}.by:first-child,#shapes+.by{margin-top:0}
+.about{margin:6px 0 0;font-size:var(--t-lead);color:var(--mute);max-width:44em}.seen .about{margin-top:12px}.by .nums{margin-top:18px}
+.seen .side h2{font-size:var(--h-box)}.seen select{min-height:44px;padding:8px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--field);color:var(--ink);font:var(--t-text)/1.4 var(--f)}
+.seen .acts{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
+.seen .nums{margin-top:18px}.seen .full{grid-column:1/-1}
+@media(min-width:861px){.nums{grid-template-columns:repeat(6,minmax(0,1fr))}.nums>li{grid-column:span 2}.nums>li:nth-last-child(n+4),#nums>li{grid-column:span 3}.nums>.full{grid-column:1/-1}}
+.top5{margin:14px 0 0;padding:0;list-style:none}.nums .top5 li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-radius:0;background:none;border-top:1.5px dashed var(--rule);font-size:var(--t-text);overflow-wrap:anywhere}
+.top5 b{white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums}
+.nums .when{margin-top:22px;padding-top:16px;border-top:1.5px dashed var(--rule)}
+.days{margin:14px 0 0;padding:0;list-style:none;display:flex;gap:4px;overflow-x:auto;font-variant-numeric:tabular-nums}
+.nums .days li{flex:1 0 17px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:0;border-radius:0;background:none;font-size:var(--t-note);line-height:1.4}
+.days b{font-weight:600}.days i{width:100%;max-width:24px;margin:4px 0 6px;border-radius:4px 4px 0 0;background:var(--k1)}.days span{color:var(--mute)}
+.tbl{margin-top:18px;background:var(--card);border-radius:20px;padding:8px clamp(20px,2.4vw,30px);overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:var(--t-text);font-variant-numeric:tabular-nums}
+th,td{padding:14px 0 14px 20px;text-align:right;vertical-align:bottom}th:first-child{padding-left:0;text-align:left;white-space:nowrap}
+thead th{font-weight:500;color:var(--mute)}tbody th{font-weight:600}tbody tr{border-top:1.5px dashed var(--rule)}
+.book tbody th{font-weight:400;white-space:normal}.book b{font-weight:600}.book small{display:block;font-size:var(--t-text);color:var(--mute)}.book td{vertical-align:top;white-space:nowrap}
+@media(max-width:860px){.nums{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}#doing>li:last-child,#visits>li:nth-child(n+3){grid-column:1/-1}}
+@media(max-width:600px){#nums,#doing{grid-template-columns:minmax(0,1fr)}.days{gap:2px}.nums .days li{flex-basis:16px}.days li:nth-child(even) span{visibility:hidden}}
+@media(max-width:430px){.nums li{padding:18px}.nums{gap:12px}}
+@media(max-width:600px){
+  .book thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .book tbody tr,.book tbody th{display:block}.book tbody tr{padding:14px 0}.book tbody tr:first-child{border-top:0}
+  .book tbody th{padding:0 0 6px}.book td{display:flex;justify-content:space-between;gap:16px;padding:5px 0}.book td::before{content:attr(data-name);color:var(--mute)}
+}
+@media(max-width:340px){.nums{grid-template-columns:minmax(0,1fr)}}
+</style>
+<link rel="expect" blocking="render" href="#page">
+<script src="./loading.js?v=6" data-patrons></script>
+</head>
+<body>
+<script src="./menu.js?v=6"></script>
+<script src="./patron-shell.js?v=6"></script>
+<p class="pad" id="wait" role="status" style="margin:0" hidden></p>
+<main id="page">
+  <section class="up pad"><div class="side">
+    <h1>Our <em>numbers</em></h1>
+    <p class="sub">How we are doing, together. Only patrons can open this page.</p>
+  </div></section>
+  <div class="seam" aria-hidden="true"><svg><rect width="100%" height="100%" fill="url(#kantha)"/></svg></div>
+  <section class="under pad">
+    <ul class="nums" id="shapes"><script>shapes('numbers')</script></ul>
+    <div class="by" id="money" hidden><h2>Where the money is going</h2>
+      <p class="about">What patrons paid in, what it was spent on, and what is left.</p>
+      <div class="tbl book"><table><thead><tr><th scope="col">Money in and out</th><th scope="col">Amount</th><th scope="col">Balance</th></tr></thead><tbody id="book"></tbody></table></div></div>
+    <div class="by" id="people" hidden><h2>Who is with us</h2>
+      <p class="about">Patrons have paid for a commission. People on the waitlist want to join the next one.</p>
+      <ul class="nums" id="nums"></ul></div>
+    <div class="by" id="active" hidden><h2>What patrons do here</h2>
+      <p class="about">The big number is all time. The months are below it.</p>
+      <ul class="nums" id="doing"></ul></div>
+    <div class="seen" id="seen" hidden>
+      <div class="side"><h2>Visitors on the website</h2><div class="acts"><select id="which" aria-label="Month" hidden></select></div></div>
+      <p class="about">How many people came in a month, and how they found us.</p>
+      <ul class="nums" id="visits"></ul>
+    </div>
+  </section>
+</main>
+<script src="./patron-shell.js?v=6" data-end></script>
+<script type="module">
+import { sb, el } from './thinking.js';
+import { enter, ready, fail } from './patrons.js';
+const $ = id => document.getElementById(id);
+const n = x => Number(x).toLocaleString('en-IN');
+const month = (m, how) => new Date(m + '-15').toLocaleDateString('en-IN', { month: how, year: 'numeric' });
+const PAGES = { '/': 'Home', '/daraz.html': 'Daraz', '/thinking-aloud.html': 'Thinking aloud', '/all-thoughts.html': 'All thoughts', '/thought.html': 'Single thoughts', '/waitlist.html': 'Waitlist' };
+const rate = v => v?.visitors ? (100 * v.joined / v.visitors).toLocaleString('en-IN', { maximumFractionDigits: 1 }) + '%' : '–';
+await enter();
+// The database sends only totals, and only to patrons.
+const { data: d, error } = await sb.rpc('dashboard');
+if (error) fail();
+else if (!d) fail('This page is only for patrons.');
+else {
+  draw(d); $('seen').hidden = !d.visitors.length; ready();
+}
+
+function draw(d) {
+  const box = (title, value, about, of) => el('li', {}, el('h3', {}, title), el('p', { className: 'n' }, n(value), of && el('small', {}, ` of ${n(of)}`)), el('p', { className: 'd' }, about));
+  const rows = pairs => el('ul', { className: 'top5' }, pairs.map(([k, v]) => el('li', {}, el('span', {}, k), el('b', {}, n(v)))));
+  const list = (title, about, pairs) => el('li', {}, el('h3', {}, title), el('p', { className: 'd' }, about), pairs.length ? rows(pairs.slice(0, 6)) : el('p', { className: 'd' }, 'None yet'));
+  // A box with its months below the total, up to the latest twelve.
+  const monthly = (li, count) => { li.append(rows(d.months.map(m => [month(m.month, 'long'), count(m)]))); return li; };
+  const days = new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'long', year: 'numeric' });
+  const patrons = box('Patrons', d.patrons, `Unique names, using ${n(d.emails)} emails to log in`);
+  if (d.patron_days.length) {
+    const most = Math.max(...d.patron_days.map(p => p.joined)), date = p => new Date(p.day + 'T12:00:00+05:30');
+    patrons.append(el('p', { className: 'd when' }, `New patrons each day, ${days.formatRange(date(d.patron_days[0]), date(d.patron_days.at(-1)))}`),
+      el('ol', { className: 'days' }, d.patron_days.map(p => {
+        const bar = el('i', {}); bar.style.height = `${100 * p.joined / most}px`;
+        const li = el('li', { title: `${days.format(date(p))}: ${n(p.joined)}` }, el('b', {}, n(p.joined)), bar, el('span', {}, date(p).getDate()));
+        return li;
+      })));
+  }
+  const most = (o, names = {}) => Object.entries(o).sort((a, b) => b[1] - a[1]).map(([k, v]) => [names[k] || k, v]);
+  $('nums').replaceChildren(
+    patrons,
+    monthly(box('On the waitlist', d.waitlist, 'All time, and how many joined each month'), m => m.waitlist));
+  $('doing').replaceChildren(
+    monthly(box('Patrons who logged in', d.logged_in, 'Each patron counted once', d.emails), m => m.logged_in),
+    monthly(box('Patrons who took part', d.took_part, 'Posted, commented, introduced themselves or offered help', d.emails), m => m.took_part),
+    monthly(box('Thoughts and comments', d.thoughts + d.comments, `${n(d.thoughts)} ${d.thoughts === 1 ? 'thought' : 'thoughts'} and ${n(d.comments)} ${d.comments === 1 ? 'comment' : 'comments'}`), m => m.thoughts + m.comments));
+  const head = (t, scope) => { const h = el('th', {}, t); h.scope = scope; return h; };
+  // The passbook: money in first, then each expense from the oldest to the newest, with what was left after each line.
+  const came = d.money_in;
+  let left = came.amount;
+  const each = came.amount / came.payments; // every payment so far is the same amount. If that changes, the line leaves the price out
+  const lines = d.money_out.map(o => [o.to, `${o.for}, ${month(o.on.slice(0, 7), 'long')}`, `−₹${n(o.amount)}`, left -= o.amount]);
+  if (came.payments) lines.unshift(['Patrons', `${n(came.payments)} ${came.payments === 1 ? 'payment' : 'payments'}${Number.isInteger(each) ? ` of ₹${n(each)} each` : ''}, between ${days.formatRange(new Date(came.since), new Date(came.until)).replace(/\s*–\s*/, ' and ')}`, `+₹${n(came.amount)}`, came.amount]);
+  $('book').replaceChildren(...lines.map(([who, what, amount, rest]) => {
+    const h = head('', 'row'); h.append(el('b', {}, who), el('small', {}, what));
+    const cell = (name, t) => { const c = el('td', {}, t); c.dataset.name = name; return c; };
+    return el('tr', {}, h, cell('Amount', amount), cell('Balance', `${rest < 0 ? '−' : ''}₹${n(Math.abs(rest))}`));
+  }));
+  $('money').hidden = !lines.length;
+  const show = v => $('visits').replaceChildren(...v ? [
+    box('Visitors', v.visitors, `Opened ${n(v.views)} ${v.views === 1 ? 'page' : 'pages'}, up to ${new Date(v.until).toLocaleDateString('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'long' })}`),
+    el('li', {}, el('h3', {}, 'Waitlist sign-up rate'), el('p', { className: 'n' }, rate(v)), el('p', { className: 'd' }, `${n(v.joined)} joined while these visits were counted`)),
+    list('Where they came from', 'Number of visitors', most(v.sources)),
+    list('Pages they opened', 'Number of visitors', most(v.pages, PAGES)),
+    list('Home page buttons', 'Number of clicks', most(v.clicks)),
+  ] : [el('li', { className: 'full' }, el('p', { className: 'd', style: 'margin:0' }, 'No Umami numbers yet.'))]);
+  $('which').hidden = d.visitors.length < 2;
+  $('which').replaceChildren(...d.visitors.map(v => el('option', { value: v.month }, month(v.month, 'long'))));
+  $('which').onchange = () => show(d.visitors.find(v => v.month === $('which').value));
+  show(d.visitors[0]);
+  $('shapes')?.remove();
+  $('people').hidden = $('active').hidden = false;
+}
+</script>
+</body>
+</html>

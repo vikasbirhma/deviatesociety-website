@@ -7,8 +7,11 @@
 <meta name="description" content="Deviate Society is being built in public. Read what Simeen and patrons are thinking about.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="./thinking.css">
-<link rel="stylesheet" href="./menu.css">
+<link rel="stylesheet" href="./thinking.css?v=6">
+<link rel="stylesheet" href="./menu.css?v=6">
+<script src="./visits.js?v=6"></script>
+<link rel="expect" blocking="render" href="#thought">
+<script src="./loading.js?v=6"></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -30,8 +33,8 @@
     <nav class="menu" aria-label="Main"><a href="./thinking-aloud.html">Thinking aloud</a>
     <a id="acct" href="./account.html"><span class="wide">Patron login</span><span class="slim">Login</span></a></nav>
   </div>
-  <script src="./menu.js"></script>
-  <article class="col thought" id="thought" aria-live="polite"><p class="meta">Loading…</p></article>
+  <script src="./menu.js?v=6"></script>
+  <article class="col thought" id="thought" aria-live="polite"><span class="sr">Loading…</span><script>shapes('thought')</script></article>
 </section>
 <section class="talk pad" id="talk" hidden><div class="col">
   <div id="box"></div>
@@ -44,17 +47,19 @@
 <footer>
   <div class="fcols">
     <div><a class="logo" href="./">Deviate Society</a><p class="ftag">Art commissioned by commoners.</p></div>
-    <nav aria-labelledby="fExplore"><p id="fExplore">Explore</p><a href="./">Home</a><a href="./thinking-aloud.html">Thinking aloud</a><a href="./daraz.html">Daraz</a><a href="./patrons.html">Know about patrons</a><a href="./waitlist.html">Join the waitlist</a><a id="fAcc" href="./account.html">Patron login</a></nav>
-    <nav aria-labelledby="fHello"><p id="fHello">Say hello</p><a href="mailto:simeen@deviatesociety.com">Email Simeen</a><a href="https://simeenkaleem.substack.com/" target="_blank" rel="noopener">Simeen's Substack</a><a href="https://www.instagram.com/simeenkaleem/" target="_blank" rel="noopener">Simeen's Instagram</a></nav>
+    <nav aria-labelledby="fExplore"><p id="fExplore">Explore</p><a href="./">Home</a><a href="./daraz.html">Daraz</a><a href="./thinking-aloud.html">Thinking aloud</a></nav>
+    <nav aria-labelledby="fPatron"><p id="fPatron">Patron space</p><a href="./patrons.html">Know about patrons</a><a href="./participate.html">Participate</a><a href="./credits.html">Credits</a></nav>
+    <nav aria-labelledby="fHello"><p id="fHello">Say hello</p><a href="mailto:simeen@deviatesociety.com">Email</a><a href="https://simeenkaleem.substack.com/" target="_blank" rel="noopener">Substack</a><a href="https://www.instagram.com/simeenkaleem/" target="_blank" rel="noopener">Instagram</a></nav>
   </div>
-  <p class="flegal">© 2026 H3i Technologies Private Limited</p>
+  <p class="flegal">© 2026 H3i Technologies Private Limited <span><a href="./privacy.html">Privacy</a> · <a href="./terms.html">Terms</a></span></p>
 </footer>
 <script type="module">
-import { sb, getMe, el, linked, day, plural, photoUrl, problem, loginLink, short } from './thinking.js';
-import { postBox } from './post.js';
+import { sb, getMe, el, linked, day, plural, photoUrl, problem, short } from './thinking.js';
+import { postBox, patronsOnly } from './post.js';
 const $ = id => document.getElementById(id);
 const id = Number(new URLSearchParams(location.search).get('id'));
-let me = { role: null }, t;
+const HINT = 'Agree, disagree, or ask something back';
+let me = { role: null }, t, askLogin;
 
 const back = () => el('a', { className: 'lk', href: './all-thoughts.html' }, 'Back to all thoughts');
 const words = s => s.split(/\n\s*\n/).map(p => el('p', {}, linked(p)));
@@ -142,10 +147,12 @@ function drawComments() {
   $('talk').hidden = !t.published_at;
   const live = t.comments.filter(c => !c.removed).length;
   $('count').textContent = live ? plural(live, 'comment') : 'No comments yet';
-  // Patrons get the box to write in first. Visitors read first, and are invited after the last comment.
-  $('box').replaceChildren(...me.role ? [form({ label: `What do you think, ${me.name}?`, hint: 'Agree, disagree, or ask something back', button: 'Post comment', card: true, save: b => sb.rpc('add_comment', { p_thought: id, p_body: b }) })] : []);
-  $('join').replaceChildren(...me.role ? [] : [el('div', { className: 'join' }, el('p', {}, 'Patrons can comment. Join the waitlist to become one when the next commission opens.'),
-    el('div', { className: 'acts' }, el('a', { className: 'btn', href: './waitlist.html' }, 'Join the waitlist'), el('a', { className: 'btn', href: loginLink() }, 'Patron login')))]);
+  // Visitors see the same box, and a press on it tells them how to become able to write in it.
+  $('box').replaceChildren(me.role ? form({ label: `What do you think, ${me.name}?`, hint: HINT, button: 'Post comment', card: true, save: b => sb.rpc('add_comment', { p_thought: id, p_body: b }) })
+    : el('section', { className: 'say card', onclick: askLogin ||= patronsOnly(true) }, el('h2', { className: 'big' }, 'What do you think?'),
+      el('button', { type: 'button', className: 'field' }, HINT), el('div', { className: 'acts' }, el('button', { type: 'button', className: 'btn' }, 'Post comment'))));
+  $('join').replaceChildren(...me.role ? [] : [el('div', { className: 'join' }, el('p', {}, 'Only patrons can comment. Join the waitlist to become one when the next commission opens.'),
+    el('a', { className: 'btn', href: './waitlist.html' }, 'Join the waitlist'))]);
   $('comments').replaceChildren(...t.comments.filter(c => !c.parent_id).map(c => comment(c, t.comments.filter(r => r.parent_id === c.id && !r.removed))));
 }
 

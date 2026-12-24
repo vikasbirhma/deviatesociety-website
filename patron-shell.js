@@ -5,10 +5,11 @@
   if ('end' in me.dataset) put(`<footer>
   <div class="fcols">
     <div><a class="logo" href="./">Deviate Society</a><p class="ftag">Art commissioned by commoners.</p></div>
-    <nav aria-labelledby="fExplore"><p id="fExplore">Explore</p><a href="./">Home</a><a href="./daraz.html">Daraz</a><a href="./thinking-aloud.html">Thinking aloud</a><a href="./patrons.html">Know about patrons</a><a href="./credits.html">Credits</a></nav>
-    <nav aria-labelledby="fHello"><p id="fHello">Say hello</p><a href="mailto:simeen@deviatesociety.com">Email Simeen</a><a href="https://simeenkaleem.substack.com/" target="_blank" rel="noopener">Simeen's Substack</a><a href="https://www.instagram.com/simeenkaleem/" target="_blank" rel="noopener">Simeen's Instagram</a></nav>
+    <nav aria-labelledby="fExplore"><p id="fExplore">Explore</p><a href="./">Home</a><a href="./daraz.html">Daraz</a><a href="./thinking-aloud.html">Thinking aloud</a></nav>
+    <nav aria-labelledby="fPatron"><p id="fPatron">Patron space</p><a href="./patrons.html">Know about patrons</a><a href="./participate.html">Participate</a><a href="./credits.html">Credits</a></nav>
+    <nav aria-labelledby="fHello"><p id="fHello">Say hello</p><a href="mailto:simeen@deviatesociety.com">Email</a><a href="https://simeenkaleem.substack.com/" target="_blank" rel="noopener">Substack</a><a href="https://www.instagram.com/simeenkaleem/" target="_blank" rel="noopener">Instagram</a></nav>
   </div>
-  <p class="flegal">© 2026 H3i Technologies Private Limited</p>
+  <p class="flegal">© 2026 H3i Technologies Private Limited <span><a href="./privacy.html">Privacy</a> · <a href="./terms.html">Terms</a></span></p>
 </footer>`);
   else {
     const row = (y, q, c, o) => `<path d="M0 ${y}q30 ${q} 60 0t60 0t60 0t60 0" stroke="var(--k${c})" stroke-dasharray="8 6" stroke-dashoffset="${o}"/>`;

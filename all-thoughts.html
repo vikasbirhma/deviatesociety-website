@@ -7,8 +7,11 @@
 <meta name="description" content="Deviate Society is being built in public. Every thought from Simeen and patrons, newest first.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="./thinking.css">
-<link rel="stylesheet" href="./menu.css">
+<link rel="stylesheet" href="./thinking.css?v=6">
+<link rel="stylesheet" href="./menu.css?v=6">
+<script src="./visits.js?v=6"></script>
+<link rel="expect" blocking="render" href="#months">
+<script src="./loading.js?v=6"></script>
 </head>
 <body>
 <section class="page allhead pad">
@@ -17,15 +20,15 @@
     <nav class="menu" aria-label="Main"><a href="./thinking-aloud.html" aria-current="true">Thinking aloud</a>
     <a id="acct" href="./account.html"><span class="wide">Patron login</span><span class="slim">Login</span></a></nav>
   </div>
-  <script src="./menu.js"></script>
+  <script src="./menu.js?v=6"></script>
   <div class="title"><h1>All <em>thoughts</em></h1></div>
   <div class="tabs" id="tabs" role="group" aria-label="Whose thoughts to show"><button type="button" data-who="all">Everyone</button><button type="button" data-who="simeen">Simeen</button></div>
 </section>
 <main class="low pad">
   <!-- Opens a pop-up from post.js: to write in for patrons, or a way to log in for visitors. -->
-  <section class="ask" id="ask" hidden><h2></h2><button type="button" class="btn" id="post" disabled>Post your thought</button></section>
-  <div id="months"></div>
-  <p class="none" id="none" role="status">Loading…</p>
+  <section class="ask" id="ask"><h2>What's on your mind?</h2><button type="button" class="btn" id="post" disabled>Post your thought</button></section>
+  <div id="months"><script>shapes('rows')</script></div>
+  <p class="none" id="none" role="status"><span class="sr">Loading…</span></p>
   <button type="button" class="btn more" id="older" hidden>Show older thoughts</button>
   <div class="foot" id="foot">
     <p>Anyone can read. Patrons can write and comment. Join the waitlist to become one when the next commission opens.</p>
@@ -36,10 +39,11 @@
 <footer>
   <div class="fcols">
     <div><a class="logo" href="./">Deviate Society</a><p class="ftag">Art commissioned by commoners.</p></div>
-    <nav aria-labelledby="fExplore"><p id="fExplore">Explore</p><a href="./">Home</a><a href="./thinking-aloud.html">Thinking aloud</a><a href="./daraz.html">Daraz</a><a href="./patrons.html">Know about patrons</a><a href="./waitlist.html">Join the waitlist</a><a id="fAcc" href="./account.html">Patron login</a></nav>
-    <nav aria-labelledby="fHello"><p id="fHello">Say hello</p><a href="mailto:simeen@deviatesociety.com">Email Simeen</a><a href="https://simeenkaleem.substack.com/" target="_blank" rel="noopener">Simeen's Substack</a><a href="https://www.instagram.com/simeenkaleem/" target="_blank" rel="noopener">Simeen's Instagram</a></nav>
+    <nav aria-labelledby="fExplore"><p id="fExplore">Explore</p><a href="./">Home</a><a href="./daraz.html">Daraz</a><a href="./thinking-aloud.html">Thinking aloud</a></nav>
+    <nav aria-labelledby="fPatron"><p id="fPatron">Patron space</p><a href="./patrons.html">Know about patrons</a><a href="./participate.html">Participate</a><a href="./credits.html">Credits</a></nav>
+    <nav aria-labelledby="fHello"><p id="fHello">Say hello</p><a href="mailto:simeen@deviatesociety.com">Email</a><a href="https://simeenkaleem.substack.com/" target="_blank" rel="noopener">Substack</a><a href="https://www.instagram.com/simeenkaleem/" target="_blank" rel="noopener">Instagram</a></nav>
   </div>
-  <p class="flegal">© 2026 H3i Technologies Private Limited</p>
+  <p class="flegal">© 2026 H3i Technologies Private Limited <span><a href="./privacy.html">Privacy</a> · <a href="./terms.html">Terms</a></span></p>
 </footer>
 <script type="module">
 import { getMe, el, feed, tile, tabs } from './thinking.js';
