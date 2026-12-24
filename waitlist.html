@@ -37,9 +37,12 @@ h1 em{font-style:italic}
 @media(prefers-reduced-motion:reduce){.seam svg{animation:none}}
 
 .hero{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:28px clamp(32px,6vw,96px)}
-.big-count{display:grid;gap:6px;padding-left:clamp(20px,2.4vw,32px);border-left:2.5px dashed var(--k1);margin-bottom:6px}
-.big-count .n{font:400 clamp(64px,min(8vw,13vh),128px)/.9 var(--s);color:var(--k1);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
-.big-count .w{font-size:clamp(16px,1.4vw,20px);color:var(--ink);max-width:14em;line-height:1.35}
+/* the count, sewn in thread */
+.big-count{flex:none;display:grid;gap:10px;width:clamp(270px,25vw,340px);margin-bottom:6px}
+.big-count svg{display:block;height:clamp(200px,20vw,264px);max-width:100%;margin-left:-3px}
+.big-count text{font:400 300px var(--s);letter-spacing:-6px}
+.big-count .fill{fill:var(--low)}.big-count .thread{fill:none;stroke:var(--k1);stroke-width:3.4;stroke-dasharray:11 7;stroke-linecap:round}
+.big-count .w{font-size:clamp(16px,1.4vw,20px);line-height:1.35;text-wrap:balance}
 .phone{display:flex;gap:8px;margin-top:-9px}
 .ccw{position:relative;flex:none;width:112px}
 .ccv{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:0 12px 0 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--field);font:16px var(--f);pointer-events:none}
@@ -88,7 +91,7 @@ footer{background:var(--top);font-size:16px;color:var(--ink);padding:clamp(40px,
 .fcols nav a:hover{text-decoration:underline;text-underline-offset:4px}
 .flegal{margin:clamp(28px,3.5vw,44px) 0 0;padding-top:18px;border-top:1.5px dashed var(--rule,light-dark(#e3c3bc,#4a2c38));font-size:14px;color:var(--mute)}
 @media(max-width:700px){.fcols{grid-template-columns:1fr 1fr;gap:32px 20px}.fcols>div{grid-column:1/-1}}
-@media(max-width:600px){.big-count{grid-template-columns:auto 1fr;align-items:center;gap:14px}.big-count .n{font-size:56px}.low{padding-top:16px}}
+@media(max-width:600px){.big-count{width:100%;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:18px}.big-count svg{height:104px;max-width:52vw}.low{padding-top:16px}}
 @media(max-width:374px){.bar{gap:10px}.bar .logo{font-size:23px}.bar nav{gap:12px}.bar a.lnk{font-size:14px}}
 </style>
 <link rel="stylesheet" href="./menu.css">
@@ -118,7 +121,7 @@ footer{background:var(--top);font-size:16px;color:var(--ink);padding:clamp(40px,
       <p class="lede">Waitlist members get an exclusive window to join, well before it opens to the public.</p>
     </div>
     <div class="big-count" id="count" hidden>
-      <span class="n" id="countN"></span>
+      <svg id="countN" role="img" viewBox="0 0 262 262"><text class="fill" x="0" y="238"></text><text class="thread" x="0" y="238"></text></svg>
       <span class="w"><span id="countW">people have</span> already joined the waitlist since 19th December 2026</span>
     </div>
   </div>
@@ -182,9 +185,13 @@ function showCount() {
   rpc('waitlist_count').then(r => r.ok ? r.json() : null).then(n => {
     n = Number(n);
     if (n > 0) {
-      document.getElementById('countN').textContent = n.toLocaleString('en-IN');
+      const svg = document.getElementById('countN'), text = n.toLocaleString('en-IN'), digits = svg.querySelectorAll('text');
+      svg.setAttribute('aria-label', text);
+      digits.forEach(t => t.textContent = text);
+      const fit = () => svg.setAttribute('viewBox', `0 0 ${Math.ceil(digits[0].getComputedTextLength()) + 6} 262`); // as wide as the number
       document.getElementById('countW').textContent = n === 1 ? 'person has' : 'people have';
       document.getElementById('count').hidden = false;
+      fit(); document.fonts?.ready.then(fit);
     }
   }).catch(() => {});
 }
