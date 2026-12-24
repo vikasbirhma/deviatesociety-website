@@ -19,5 +19,5 @@
 .bar .pmenu details a{padding:0 16px;color:var(--ink);border-radius:9px}.bar .pmenu details a:hover{background:light-dark(#f4d9d3,#2a1720)}
 @media(max-width:920px){.pmenu .pm-row{display:none}.pmenu details{display:block}}
 @media(prefers-reduced-motion:reduce){.pmenu summary svg{transition:none}}
-/* The privacy link in the last line of the footer */
-.flegal a{padding-block:14px;text-underline-offset:4px}.flegal a:hover{color:var(--ink)}
+/* The privacy and terms links in the last line of the footer. They stay together when the line is too long for a phone. */
+.flegal{display:flex;flex-wrap:wrap;gap:2px 18px}.flegal a{padding-block:14px;text-underline-offset:4px}.flegal a:hover{color:var(--ink)}

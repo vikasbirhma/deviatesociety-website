@@ -1,0 +1,9 @@
+/* What the privacy and terms pages add to thinking.css */
+.top h1{font-size:var(--h-title)}
+.plain section{display:grid;grid-template-columns:clamp(180px,24vw,340px) minmax(0,42em);gap:8px 24px;padding:clamp(22px,3.4vh,32px) 0;border-top:1.5px dashed var(--k1)}
+.plain section:first-child{border-top:0}
+.plain h2{margin:0;font:400 var(--h-small)/1.2 var(--s);color:var(--k1)}
+.plain p{margin:0;font-size:var(--t-lead);line-height:1.6}.plain p+p{margin-top:12px}
+.plain b{font-weight:600}.plain a{text-underline-offset:4px;overflow-wrap:anywhere}
+.plain .date{padding-top:20px;border-top:1.5px dashed var(--k1);font-size:var(--t-note);color:var(--mute)}
+@media(max-width:700px){.plain section{grid-template-columns:minmax(0,1fr)}}
