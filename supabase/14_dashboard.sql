@@ -6,31 +6,31 @@
 -- Visits and spending are added here in Supabase, in the tables umami_visits and passbook.
 
 -- ---------- Patrons who logged in ----------
--- One row for each patron in each month they used the site while logged in, however often they came.
--- Supabase itself keeps only the latest login, so earlier months would be lost without this.
-create table if not exists public.patron_months (
+-- One row for each patron on each day they used the site while logged in: the day they log in, and any later day they come
+-- back still logged in. Supabase itself keeps only the latest login, so earlier ones would be lost without this.
+create table if not exists public.patron_logins (
   patron_id  bigint not null references public.patrons(id) on delete cascade,
-  month      date not null,                   -- the first day of the month
-  primary key (month, patron_id)
+  login_date date not null,                   -- the day in India
+  primary key (login_date, patron_id)
 );
-alter table public.patron_months enable row level security;
-revoke all on public.patron_months from anon, authenticated;
+alter table public.patron_logins enable row level security;
+revoke all on public.patron_logins from anon, authenticated;
 
 -- Everyone who logged in before this script. Logins began in December 2026, so the latest login is all we need.
-insert into public.patron_months (patron_id, month)
-select p.id, date_trunc('month', u.last_sign_in_at at time zone 'Asia/Kolkata')::date
+insert into public.patron_logins (patron_id, login_date)
+select p.id, (u.last_sign_in_at at time zone 'Asia/Kolkata')::date
 from public.patrons p join auth.users u on u.email = lower(p.email::text)
 where u.last_sign_in_at is not null
 on conflict do nothing;
 
 -- The same function as in 06_thinking_aloud.sql, which the website calls whenever a signed-in patron opens Thinking aloud
--- or a page in the patrons' area. It now also notes the month.
+-- or a page in the patrons' area. It now also notes the day.
 create or replace function public.thinking_me() returns jsonb
 language plpgsql volatile security definer set search_path = public as $$
 declare v_id bigint := my_patron_id();
 begin
   if v_id is null then return jsonb_build_object('role', null); end if;
-  insert into patron_months (patron_id, month) values (v_id, date_trunc('month', now() at time zone 'Asia/Kolkata')::date) on conflict do nothing;
+  insert into patron_logins (patron_id, login_date) values (v_id, (now() at time zone 'Asia/Kolkata')::date) on conflict do nothing;
   return (select jsonb_build_object('role', case when is_admin then 'admin' else 'patron' end, 'name', shown_name(id)) from patrons where id = v_id);
 end $$;
 
@@ -144,14 +144,14 @@ begin
       'emails', (select count(*) from payers),
       'waitlist', (select count(*) from waitlist),
       -- Since the start, each patron once.
-      'logged_in', (select count(distinct l.patron_id) from patron_months l join payers y on y.id = l.patron_id where not y.is_admin),
+      'logged_in', (select count(distinct l.patron_id) from patron_logins l join payers y on y.id = l.patron_id where not y.is_admin),
       'took_part', (select count(distinct patron_id) from did),
       'thoughts', (select count(*) from did where what = 'thoughts'),
       'comments', (select count(*) from did where what = 'comments'),
       'months', (select jsonb_agg(jsonb_build_object(
           'month', to_char(m, 'YYYY-MM'),
           'waitlist', (select count(*) from waitlist where joined_at >= a and joined_at < b),
-          'logged_in', (select count(*) from patron_months l join payers y on y.id = l.patron_id where l.month = m::date and not y.is_admin),
+          'logged_in', (select count(distinct l.patron_id) from patron_logins l join payers y on y.id = l.patron_id where l.login_date >= m::date and l.login_date < (m + interval '1 month')::date and not y.is_admin),
           'took_part', (select count(distinct patron_id) from did where at >= a and at < b),
           'thoughts', (select count(*) from did where what = 'thoughts' and at >= a and at < b),
           'comments', (select count(*) from did where what = 'comments' and at >= a and at < b),
