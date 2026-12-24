@@ -150,8 +150,9 @@ function draw(d) {
   // The passbook, newest line first, with what was left after each line.
   const came = d.money_in;
   let left = came.amount;
+  const each = came.amount / came.payments; // every payment so far is the same amount. If that changes, the line leaves the price out
   const lines = d.money_out.map(o => [o.to, `${o.for}, ${month(o.on.slice(0, 7), 'long')}`, `−₹${n(o.amount)}`, left -= o.amount]);
-  if (came.payments) lines.unshift(['Patrons', `${n(came.payments)} ${came.payments === 1 ? 'payment' : 'payments'}, ${days.formatRange(new Date(came.since), new Date(came.until))}`, `+₹${n(came.amount)}`, came.amount]);
+  if (came.payments) lines.unshift(['Patrons', `${n(came.payments)} ${came.payments === 1 ? 'payment' : 'payments'}${Number.isInteger(each) ? ` of ₹${n(each)} each` : ''}, between ${days.formatRange(new Date(came.since), new Date(came.until)).replace(/\s*–\s*/, ' and ')}`, `+₹${n(came.amount)}`, came.amount]);
   $('book').replaceChildren(...lines.reverse().map(([who, what, amount, rest]) => {
     const h = head('', 'row'); h.append(el('b', {}, who), el('small', {}, what));
     const cell = (name, t) => { const c = el('td', {}, t); c.dataset.name = name; return c; };
