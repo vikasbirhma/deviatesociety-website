@@ -64,7 +64,7 @@
         <p class="meta" style="margin:0">Every patron can see your first name and what you offered to help with. Only Simeen can read your note. We'll write to you by email or WhatsApp.</p>
       </form>
     </section>
-    <section class="way full" id="who" hidden><h2>Patrons who've offered to help</h2><div id="all"></div></section>
+    <section class="way full" id="who" tabindex="-1"><h2>Patrons who've offered to help</h2><div id="all"></div></section>
   </div></section>
 </main>
 <script src="./patron-shell.js" data-end></script>
@@ -96,7 +96,13 @@ $('topic').addEventListener('change', choose);
 function showMine() {
   $('mine').replaceChildren(...(offers.size ? [el('h3', {}, "You've offered to help with"), el('ul', { className: 'offers' }, [...offers].map(([t, { note, shared }]) =>
     el('li', {}, el('b', {}, name(t)), note && el('p', {}, note),
-    !shared && el('p', {}, 'Only Simeen can see this one. To show other patrons your first name, press Change and save it again.'), el('div', { className: 'acts' },
+    !shared && el('p', {}, 'Only Simeen can see this one. Would you like other patrons to see your first name on it?'), el('div', { className: 'acts' },
+      !shared && el('button', { className: 'lk', type: 'button', ariaLabel: `Show my first name: ${name(t)}`, onclick: async e => {
+        e.target.disabled = true; $('m').textContent = '';
+        const { error } = await sb.rpc('show_interest', { p_topic: t, p_note: note, p_shared: true });
+        if (error) { $('m').textContent = problem(error); e.target.disabled = false; return; }
+        offers.set(t, { note, shared: true }); showMine(); await showAll(); $('who').focus();
+      } }, 'Show my first name'),
       el('button', { className: 'lk', type: 'button', ariaLabel: `Change: ${name(t)}`, onclick: () => { $('topic').value = t; choose(); $('note').focus(); } }, 'Change'),
       el('button', { className: 'lk q', type: 'button', ariaLabel: `Withdraw: ${name(t)}`, onclick: async e => {
         e.target.disabled = true; $('m').textContent = '';
@@ -123,8 +129,7 @@ async function showAll() {
   const { data, error } = await sb.rpc('list_interests');
   if (error) return error;
   const topics = [...new Set([...Object.keys(TOPICS), ...data.map(r => r.topic)])].map(t => [t, data.filter(r => r.topic === t)]).filter(([, rows]) => rows.length);
-  $('who').hidden = !topics.length;
-  $('all').replaceChildren(el('dl', { className: 'tags' }, topics.map(([t, rows]) => el('div', {}, el('dt', {}, name(t)), el('dd', {}, rows.map(r => el('span', {}, r.first_name)))))));
+  $('all').replaceChildren(!topics.length ? el('p', { className: 'say' }, 'No names here yet. Yours could be the first.') : el('dl', { className: 'tags' }, topics.map(([t, rows]) => el('div', {}, el('dt', {}, name(t)), el('dd', {}, rows.map(r => el('span', {}, r.first_name)))))));
 }
 
 const [mine, failed] = await Promise.all([sb.rpc('my_interests'), showAll()]);
