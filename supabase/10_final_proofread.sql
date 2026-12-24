@@ -1,8 +1,9 @@
--- Deviate Society: more about each patron in their introduction
+-- Deviate Society: more about each patron in their introduction, and permission for weekly updates on the waitlist
 -- Run once in Supabase: SQL Editor > New query > paste > Run. Safe to re-run.
--- Run it BEFORE the new "Introduce yourself" page goes live. The old page keeps working with it.
--- Needs 08_introductions.sql. If 08 is ever run again, run this again after it.
+-- Run it BEFORE the final proofread goes live. The pages that are live now keep working with it.
+-- Needs 03_waitlist.sql and 08_introductions.sql. If 03, 05 or 08 is ever run again, run this again after it.
 --
+-- ---------- Introductions ----------
 -- Adds four optional answers: a fun fact, a favourite art form, and Instagram and LinkedIn names.
 
 alter table public.introductions add column if not exists fun_fact text;
@@ -72,5 +73,28 @@ revoke all on function public.list_introductions(int, int), public.my_introducti
   public.save_introduction(text, text, text, text, text, text, text, text) from public, anon, authenticated;
 grant execute on function public.list_introductions(int, int), public.my_introduction(),
   public.save_introduction(text, text, text, text, text, text, text, text) to authenticated;
+
+-- ---------- Waitlist ----------
+-- "updates_ok_at" is when the person ticked the box for the weekly update. Empty means they did not ask for it: don't send it to them.
+-- The WhatsApp number is optional here too, as in 05_phone_optional.sql.
+alter table public.waitlist add column if not exists updates_ok_at timestamptz;
+alter table public.waitlist alter column phone drop not null;
+
+drop function if exists public.join_waitlist(text, text, text);
+create or replace function public.join_waitlist(p_name text, p_email text, p_phone text, p_updates boolean default false)
+returns void
+language plpgsql security definer set search_path = public as $$
+begin
+  if coalesce(trim(p_name), '') = '' or length(p_name) > 120 then raise exception 'Please enter your name'; end if;
+  if coalesce(trim(p_email), '') !~* '^[^@\s]+@[^@\s]+\.[^@\s]+$' or length(p_email) > 200 then raise exception 'Please enter a valid email'; end if;
+  if coalesce(trim(p_phone), '') <> ''
+     and (length(regexp_replace(p_phone, '\D', '', 'g')) < 10 or length(p_phone) > 30) then raise exception 'Please enter a valid phone number'; end if;
+  insert into public.waitlist as w (full_name, email, phone, updates_ok_at)
+  values (trim(p_name), lower(trim(p_email)), nullif(trim(p_phone), ''), case when p_updates then now() end)
+  -- Someone already on the list who ticks the box later is asking for the updates too. Nothing else about them changes.
+  on conflict (email) do update set updates_ok_at = coalesce(w.updates_ok_at, excluded.updates_ok_at);
+end $$;
+revoke all on function public.join_waitlist(text, text, text, boolean) from public;
+grant execute on function public.join_waitlist(text, text, text, boolean) to anon, authenticated;
 
 notify pgrst, 'reload schema';
