@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Join the waitlist · Deviate Society</title>
 <meta name="description" content="Be first in line for the next Deviate Society commission. Waitlist members can join before it opens to the public.">
+<script>
+// Ask for the waitlist total first, before the fonts and the page: the answer takes about a second.
+const SB_URL = 'https://akekeyjspwqulnjrsopk.supabase.co';
+const SB_KEY = 'sb_publishable_LeecjNweyDPqPlkSId6QmA_VBAv1zOe'; // public key: can only join the list and read the total
+const rpc = (fn, body) => fetch(`${SB_URL}/rest/v1/rpc/${fn}`, {method: 'POST',
+  headers: {apikey: SB_KEY, 'Content-Type': 'application/json'}, body: JSON.stringify(body || {})});
+const total = rpc('waitlist_count').then(r => r.ok ? r.json() : null).catch(() => null);
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap">
 <style>
@@ -121,10 +129,26 @@ footer{background:var(--top);font-size:var(--t-text);color:var(--ink);padding:cl
       <h1>Be first in line for our <em>next commission.</em></h1>
       <p class="lede">Waitlist members get an exclusive window to join, well before it opens to the public.</p>
     </div>
-    <div class="big-count" id="count" hidden>
-      <svg id="countN" role="img" viewBox="0 0 262 262"><text class="fill" x="0" y="238"></text><text class="thread" x="0" y="238"></text></svg>
+    <div class="big-count" id="count">
+      <svg id="countN" role="img" viewBox="0 0 262 262" aria-label="45"><text class="fill" x="0" y="238">45</text><text class="thread" x="0" y="238">45</text></svg>
       <span class="w"><span id="countW">people have</span> already joined the waitlist since 19th December 2026</span>
     </div>
+    <script>
+    // Shows the last total this browser saw (or the 45 above, the total on 24 December 2026) at once,
+    // then corrects it when the answer from the database arrives.
+    (() => {
+      const svg = document.getElementById('countN'), digits = svg.querySelectorAll('text');
+      const fit = () => svg.setAttribute('viewBox', `0 0 ${Math.ceil(digits[0].getComputedTextLength()) + 6} 262`); // as wide as the number
+      const show = n => {
+        const text = n.toLocaleString('en-IN');
+        svg.setAttribute('aria-label', text); digits.forEach(t => t.textContent = text); fit();
+        document.getElementById('countW').textContent = n === 1 ? 'person has' : 'people have';
+      };
+      let last = 0; try { last = Number(localStorage.getItem('ds-count')); } catch {}
+      show(last > 0 ? last : 45); document.fonts?.ready.then(fit);
+      total.then(n => { n = Number(n); if (n > 0) { show(n); try { localStorage.setItem('ds-count', n); } catch {} } });
+    })();
+    </script>
   </div>
   <div class="hero" id="doneHero" hidden><div>
     <h1 id="doneH" tabindex="-1">You're on <em>the list.</em></h1>
@@ -179,25 +203,6 @@ footer{background:var(--top);font-size:var(--t-text);color:var(--ink);padding:cl
 </footer>
 
 <script>
-const SB_URL = 'https://akekeyjspwqulnjrsopk.supabase.co';
-const SB_KEY = 'sb_publishable_LeecjNweyDPqPlkSId6QmA_VBAv1zOe'; // public key: can only join the list and read the total
-const rpc = (fn, body) => fetch(`${SB_URL}/rest/v1/rpc/${fn}`, {method: 'POST',
-  headers: {apikey: SB_KEY, 'Content-Type': 'application/json'}, body: JSON.stringify(body || {})});
-function showCount() {
-  rpc('waitlist_count').then(r => r.ok ? r.json() : null).then(n => {
-    n = Number(n);
-    if (n > 0) {
-      const svg = document.getElementById('countN'), text = n.toLocaleString('en-IN'), digits = svg.querySelectorAll('text');
-      svg.setAttribute('aria-label', text);
-      digits.forEach(t => t.textContent = text);
-      const fit = () => svg.setAttribute('viewBox', `0 0 ${Math.ceil(digits[0].getComputedTextLength()) + 6} 262`); // as wide as the number
-      document.getElementById('countW').textContent = n === 1 ? 'person has' : 'people have';
-      document.getElementById('count').hidden = false;
-      fit(); document.fonts?.ready.then(fit);
-    }
-  }).catch(() => {});
-}
-showCount();
 document.getElementById('share').href = 'https://wa.me/?text=' + encodeURIComponent('At Deviate Society, ordinary people come together to commission art. Join the waitlist for the next one: ' + location.origin + location.pathname);
 
 const f = document.getElementById('wlF'), m = document.getElementById('wlM');

@@ -303,6 +303,7 @@ function showCount() {
     n = Number(n);
     if (n > 0) {
       document.getElementById('count').textContent = `${n.toLocaleString('en-IN')} ${n === 1 ? 'person is' : 'people are'} already waiting for the next commission.`;
+      try { localStorage.setItem('ds-count', n); } catch {} // the waitlist page shows it at once
     }
   }).catch(() => {});
 }
