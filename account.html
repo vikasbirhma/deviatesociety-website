@@ -72,7 +72,7 @@ input.code{letter-spacing:.3em;font-variant-numeric:tabular-nums}
 @media(max-width:600px){.pop{width:100%;max-width:100%;margin:auto 0 0;border-radius:24px 24px 0 0;padding:28px 24px}}
 h2{font:400 clamp(28px,3vw,40px)/1.1 "Instrument Serif",Georgia,serif;margin:clamp(40px,7vh,64px) 0 16px}
 footer{background:var(--top);font-size:16px;color:var(--ink);padding:clamp(40px,5vw,60px) max(6vw,20px) 26px}
-.fcols{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:32px 48px}
+.fcols{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:32px 48px}
 .fcols .logo{display:inline-block;font-size:clamp(34px,3.2vw,40px);text-decoration:none;color:var(--ink)}
 .fcols p{margin:0}.fcols .ftag{margin-top:12px;font-size:17px;color:var(--mute)}
 .fcols nav{display:flex;flex-direction:column;align-items:flex-start}
@@ -80,7 +80,8 @@ footer{background:var(--top);font-size:16px;color:var(--ink);padding:clamp(40px,
 .fcols nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);text-decoration:none}
 .fcols nav a:hover{text-decoration:underline;text-underline-offset:4px}
 .flegal{margin:clamp(28px,3.5vw,44px) 0 0;padding-top:18px;border-top:1.5px dashed var(--rule,light-dark(#e3c3bc,#4a2c38));font-size:14px;color:var(--mute)}
-@media(max-width:700px){.fcols{grid-template-columns:1fr 1fr;gap:32px 20px}.fcols>div{grid-column:1/-1}}
+@media(max-width:900px){.fcols{grid-template-columns:repeat(3,1fr)}.fcols>div{grid-column:1/-1}}
+@media(max-width:600px){.fcols{grid-template-columns:1fr 1fr;gap:32px 20px}}
 </style>
 <link rel="stylesheet" href="./menu.css">
 </head>
@@ -173,8 +174,9 @@ footer{background:var(--top);font-size:16px;color:var(--ink);padding:clamp(40px,
 <footer>
   <div class="fcols">
     <div><a class="logo" href="./">Deviate Society</a><p class="ftag">Art commissioned by commoners.</p></div>
-    <nav aria-labelledby="fExplore"><p id="fExplore">Explore</p><a href="./">Home</a><a href="./thinking-aloud.html">Thinking aloud</a><a href="./daraz.html">Daraz</a><a href="./patrons.html">Know about patrons</a><a href="./waitlist.html">Join the waitlist</a><a id="fAcc" href="./account.html">Patron login</a></nav>
-    <nav aria-labelledby="fHello"><p id="fHello">Say hello</p><a href="mailto:simeen@deviatesociety.com">Email Simeen</a><a href="https://simeenkaleem.substack.com/" target="_blank" rel="noopener">Simeen's Substack</a><a href="https://www.instagram.com/simeenkaleem/" target="_blank" rel="noopener">Simeen's Instagram</a></nav>
+    <nav aria-labelledby="fExplore"><p id="fExplore">Explore</p><a href="./">Home</a><a href="./daraz.html">Daraz</a><a href="./thinking-aloud.html">Thinking aloud</a></nav>
+    <nav aria-labelledby="fPatron"><p id="fPatron">Patron space</p><a href="./patrons.html">Know about patrons</a><a href="./participate.html">Participate</a><a href="./credits.html">Credits</a></nav>
+    <nav aria-labelledby="fHello"><p id="fHello">Say hello</p><a href="mailto:simeen@deviatesociety.com">Email</a><a href="https://simeenkaleem.substack.com/" target="_blank" rel="noopener">Substack</a><a href="https://www.instagram.com/simeenkaleem/" target="_blank" rel="noopener">Instagram</a></nav>
   </div>
   <p class="flegal">© 2026 H3i Technologies Private Limited</p>
 </footer>
