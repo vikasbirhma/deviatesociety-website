@@ -96,6 +96,7 @@ footer{background:var(--top);font-size:var(--t-text);color:var(--ink);padding:cl
 @media(max-width:374px){.bar{gap:10px}.bar .logo{font-size:23px}.bar nav{gap:12px}.bar a.lnk{font-size:var(--t-note)}}
 </style>
 <link rel="stylesheet" href="./menu.css?v=5">
+<script src="./visits.js?v=5"></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -198,7 +199,7 @@ function showCount() {
   }).catch(() => {});
 }
 showCount();
-document.getElementById('share').href = 'https://wa.me/?text=' + encodeURIComponent('At Deviate Society, ordinary people come together to commission art. Join the waitlist for the next one: ' + location.origin + location.pathname);
+document.getElementById('share').href = 'https://wa.me/?text=' + encodeURIComponent('At Deviate Society, ordinary people come together to commission art. Join the waitlist for the next one: ' + location.origin + location.pathname + '?utm_source=whatsapp');
 
 const f = document.getElementById('wlF'), m = document.getElementById('wlM');
 // The art forms question needs supabase/11_waitlist_art_forms.sql. Ask the database whether it knows the question
