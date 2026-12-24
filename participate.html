@@ -61,9 +61,10 @@
         <p class="msg" id="m" role="alert"></p>
         <div class="acts"><button class="btn" id="send">Send to Simeen</button></div>
         <p class="said" id="done" role="status"></p>
-        <p class="meta" style="margin:0">Other patrons won't see this. Simeen will write to you by email or WhatsApp.</p>
+        <p class="meta" style="margin:0">Every patron can see your first name and what you offered to help with. Only Simeen can read your note. We'll write to you by email or WhatsApp.</p>
       </form>
     </section>
+    <section class="way full" id="who" tabindex="-1" hidden><h2 id="whoH">Patrons who've offered to help</h2><div id="all"></div></section>
   </div></section>
 </main>
 <script src="./patron-shell.js" data-end></script>
@@ -76,13 +77,13 @@ const TOPICS = {
   lucknow: 'Come to Lucknow', film: 'Film the workshop', photo: 'Photography', zine: 'Make the zine', other: 'Something else',
 };
 const $ = id => document.getElementById(id), name = t => TOPICS[t] || t;
-const me = await enter(), admin = me.role === 'admin', offers = new Map(); // what you offered: short name, note
+const me = await enter(), admin = me.role === 'admin', offers = new Map(); // what you offered: short name, { note, shared }
 
 $('topic').append(...Object.entries(TOPICS).map(([value, text]) => el('option', { value }, text)));
 const TELL = [$('tellH').textContent, $('tellP').textContent];
 function choose() {
   const t = $('topic').value;
-  $('note').value = offers.get(t) || ''; $('m').textContent = $('done').textContent = '';
+  $('note').value = offers.get(t)?.note || ''; $('m').textContent = $('done').textContent = '';
   const other = t === 'other';
   $('tellH').textContent = other ? 'What haven\'t we thought of?' : TELL[0];
   $('tellP').textContent = other ? 'Tell us what we\'re missing, and how you could help.' : TELL[1];
@@ -92,14 +93,15 @@ function choose() {
 $('topic').addEventListener('change', choose);
 
 function showMine() {
-  $('mine').replaceChildren(...(offers.size ? [el('h3', {}, "You've offered to help with"), el('ul', { className: 'offers' }, [...offers].map(([t, note]) =>
-    el('li', {}, el('b', {}, name(t)), note && el('p', {}, note), el('div', { className: 'acts' },
+  $('mine').replaceChildren(...(offers.size ? [el('h3', {}, "You've offered to help with"), el('ul', { className: 'offers' }, [...offers].map(([t, { note, shared }]) =>
+    el('li', {}, el('b', {}, name(t)), note && el('p', {}, note),
+    !shared && el('p', {}, 'Only Simeen can see this one. To show other patrons your first name here, press Change and save it again.'), el('div', { className: 'acts' },
       el('button', { className: 'lk', type: 'button', ariaLabel: `Change: ${name(t)}`, onclick: () => { $('topic').value = t; choose(); $('note').focus(); } }, 'Change'),
       el('button', { className: 'lk q', type: 'button', ariaLabel: `Withdraw: ${name(t)}`, onclick: async e => {
         e.target.disabled = true; $('m').textContent = '';
         const { error } = await sb.rpc('withdraw_interest', { p_topic: t });
         if (error) { $('m').textContent = problem(error); e.target.disabled = false; return; }
-        offers.delete(t); if ($('topic').value === t) choose(); showMine(); $('topic').focus();
+        offers.delete(t); if ($('topic').value === t) choose(); showMine(); showAll(); $('topic').focus();
       } }, 'Withdraw')))))] : []));
 }
 $('f').addEventListener('submit', async e => {
@@ -108,26 +110,32 @@ $('f').addEventListener('submit', async e => {
   if (!t) { $('m').textContent = "Please choose what you'd like to help with."; return $('topic').focus(); }
   if (t === 'other' && !note) { $('m').textContent = 'Please tell us your idea first.'; return $('note').focus(); }
   $('send').disabled = true;
-  const { error } = await sb.rpc('show_interest', { p_topic: t, p_note: note });
+  const { error } = await sb.rpc('show_interest', { p_topic: t, p_note: note, p_shared: true });
   $('send').disabled = false;
   if (error) return void ($('m').textContent = problem(error));
-  offers.set(t, note); showMine(); $('topic').value = ''; choose();
-  $('done').textContent = "Thank you. Simeen can see you're interested. You can choose another if you like.";
+  offers.set(t, { note, shared: true }); showMine(); showAll(); $('topic').value = ''; choose();
+  $('done').textContent = "Thank you. Your name is on the list below. You can choose another if you like.";
 });
 
-const { data, error } = await sb.rpc(admin ? 'list_interests' : 'my_interests');
-if (error) fail();
-else if (admin) { // admins see who offered, instead of the form
+// Who offered to help with what. Patrons get first names; admins also get full names and notes.
+async function showAll() {
+  const { data, error } = await sb.rpc('list_interests');
+  if (error) return error;
   const topics = [...new Set([...Object.keys(TOPICS), ...data.map(r => r.topic)])].map(t => [t, data.filter(r => r.topic === t)]).filter(([, rows]) => rows.length);
-  $('go').textContent = 'See who wants to help'; $('tellH').textContent = 'Who wants to help';
-  $('tellP').textContent = data.length ? "Other patrons can't see this list." : 'Nobody has offered yet. Their names will show up here.';
-  $('f').remove(); $('interest').classList.remove('tell');
-  $('mine').append(...topics.map(([t, rows]) => el('details', { open: true }, el('summary', { className: 'lk' }, `${name(t)} (${rows.length})`),
-    el('ul', { className: 'offers' }, rows.map(r => el('li', {}, el('b', {}, r.name), ` · ${day(r.created_at)}`, r.note && el('p', {}, r.note),
-      el('div', { className: 'acts' }, el('a', { href: 'mailto:' + r.email }, r.email), r.phone && el('a', { href: 'tel:' + r.phone.replace(/[^+\d]/g, '') }, r.phone))))))));
-  ready();
-} else { for (const r of data) offers.set(r.topic, r.note || ''); showMine(); ready(); }
-if (location.hash === '#interest') $('interest').scrollIntoView();
+  $('who').hidden = !admin && !topics.length;
+  $('all').replaceChildren(...(!topics.length ? [el('p', { className: 'say' }, 'Nobody has offered yet. Their names will show up here.')]
+    : admin ? topics.map(([t, rows]) => el('details', { open: true }, el('summary', { className: 'lk' }, `${name(t)} (${rows.length})`),
+      el('ul', { className: 'offers' }, rows.map(r => el('li', {}, el('b', {}, r.name), ` · ${day(r.created_at)}`, r.note && el('p', {}, r.note))))))
+    : [el('ul', { className: 'offers who' }, topics.map(([t, rows]) => el('li', {}, el('b', {}, name(t)), el('p', {}, rows.map(r => r.name).join(', ')))))]));
+}
+
+if (admin) { // admins see who offered, instead of the form
+  $('go').textContent = 'See who wants to help'; $('go').href = '#who'; $('interest').remove();
+}
+const [mine, failed] = await Promise.all([admin ? { data: [] } : sb.rpc('my_interests'), showAll()]);
+if (mine.error || failed) fail();
+else { for (const r of mine.data) offers.set(r.topic, { note: r.note || '', shared: r.shared }); if (!admin) showMine(); ready(); }
+if (['#interest', '#who'].includes(location.hash)) $(admin ? 'who' : 'interest').scrollIntoView();
 </script>
 </body>
 </html>
