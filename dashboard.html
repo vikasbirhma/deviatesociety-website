@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="./patrons.css?v=5">
 <link rel="stylesheet" href="./menu.css?v=5">
 <style>
-.nums{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.nums{list-style:none;margin:0;padding:0;display:grid;gap:20px}
 .nums li{background:var(--card);border-radius:20px;padding:clamp(20px,2.4vw,30px)}
 .nums h2{font:600 var(--t-text)/1.4 var(--f)}
 .nums .n{margin:10px 0 0;font:400 clamp(48px,6vw,76px)/1 var(--s);font-variant-numeric:tabular-nums}
@@ -21,7 +21,7 @@
 .seen .side h2{font-size:var(--h-box)}.seen select{min-height:44px;padding:8px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--field);color:var(--ink);font:var(--t-text)/1.4 var(--f)}
 .seen .acts{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
 .seen .nums{margin-top:18px}.seen .full{grid-column:1/-1}
-@media(min-width:861px){#visits{grid-template-columns:repeat(6,minmax(0,1fr))}#visits>li{grid-column:span 2}#visits>li:nth-last-child(n+4){grid-column:span 3}#visits>.full{grid-column:1/-1}}
+@media(min-width:861px){.nums{grid-template-columns:repeat(6,minmax(0,1fr))}.nums>li{grid-column:span 2}.nums>li:nth-last-child(n+4){grid-column:span 3}.nums>.full{grid-column:1/-1}}
 .top5{margin:14px 0 0;padding:0;list-style:none}.nums .top5 li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-radius:0;background:none;border-top:1.5px dashed var(--rule);font-size:var(--t-text);overflow-wrap:anywhere}
 .top5 b{white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums}
 .how{margin:14px 0 0;font-size:var(--t-text);color:var(--mute);max-width:44em}.how a{color:var(--ink);text-underline-offset:4px}
@@ -30,7 +30,7 @@
 table{width:100%;border-collapse:collapse;font-size:var(--t-text);font-variant-numeric:tabular-nums}
 th,td{padding:14px 0 14px 20px;text-align:right;vertical-align:bottom}th:first-child{padding-left:0;text-align:left;white-space:nowrap}
 thead th{font-weight:500;color:var(--mute)}tbody th{font-weight:600}tbody tr{border-top:1.5px dashed var(--rule)}
-@media(max-width:860px){.nums{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}#visits>li:nth-child(n+3){grid-column:1/-1}}
+@media(max-width:860px){.nums{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}#nums>li:last-child,#visits>li:nth-child(n+3){grid-column:1/-1}}
 @media(max-width:430px){.nums li{padding:18px}.nums{gap:12px}}
 @media(max-width:1120px){
   thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -108,7 +108,7 @@ function draw(d) {
   $('nums').replaceChildren(
     box('Patrons', d.patrons, `Counted by name. Between them they use ${n(d.emails)} emails to log in`),
     box('On the waitlist', d.waitlist, `${n(now.waitlist)} joined in ${name}`),
-    box('Waitlist to patron', d.became_patrons, 'People who joined the waitlist and later paid'),
+    // d.became_patrons (joined the waitlist, then paid) is ready for when the next commission opens.
     box('Patrons who logged in', now.logged_in, `Used the site while logged in during ${name}`, d.emails),
     box('Patrons who took part', now.took_part, `Posted, commented, introduced themselves or offered help in ${name}`, d.emails),
     box('Thoughts and comments', now.thoughts + now.comments, `Written by patrons in ${name}`));
