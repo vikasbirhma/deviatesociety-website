@@ -58,7 +58,7 @@ const OPENING = "Here is what I was thinking aloud about this week.";
 // deno-lint-ignore no-explicit-any
 function weeklyMail(e: any) {
   const stop = `${site}/weekly-updates.html?key=${e.key}`, all = `${site}/thinking-aloud.html`;
-  const why = `You're getting this because you're ${e.patron ? "a patron of Deviate Society" : "on the Deviate Society waitlist"}.`;
+  const why = "You're getting this because you're a patron of Deviate Society.";
   const serif = "'Instrument Serif',Georgia,'Times New Roman',serif", thread = (c: string) => `<div style="border-top:2px dashed ${c};margin:0 0 5px;font-size:0;line-height:0">&nbsp;</div>`;
   // deno-lint-ignore no-explicit-any
   const items = e.thoughts.map((t: any) => {
@@ -110,7 +110,7 @@ Deno.serve(async (req) => {
         const res = await send(weeklyMail(e)).catch((x) => new Response(String(x), { status: 599 }));
         if (res.ok) return void sent++;
         refused++; console.error(res.status, await res.text());
-        await db.rpc("release_weekly_email", { p_weekly: e.weekly_id, p_email: e.to });
+        await db.rpc("release_weekly_email", { p_weekly: e.weekly_id, p_patron: e.patron_id });
       }));
     }
     return new Response(`Sent ${sent}, refused ${refused}`);
