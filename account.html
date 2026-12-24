@@ -27,10 +27,6 @@ header{background:var(--top);padding-block:28px 16px}@media(max-width:600px){hea
 .bar button,.bar a.lnk{font:500 var(--t-lead) Inter,sans-serif;color:var(--mute);background:none;border:0;padding:0;cursor:pointer;text-decoration:none}
 .bar button:hover,.bar a.lnk:hover{color:var(--ink)}
 .nav{display:flex;gap:clamp(20px,3vw,36px);align-items:center}
-.seam{height:72px;position:relative;background:linear-gradient(var(--top) 50%,var(--low) 50%);overflow:hidden}
-.seam svg{position:absolute;top:0;left:0;height:72px;width:calc(100% + 240px);animation:stitch 40s linear infinite}
-@keyframes stitch{to{transform:translateX(-240px)}}
-@media(prefers-reduced-motion:reduce){.seam svg{animation:none}}
 main{flex:1;padding-block:clamp(36px,7vh,80px)}
 h1{font:400 var(--h-title)/1 "Instrument Serif",Georgia,serif;margin:0 0 14px;letter-spacing:-.01em}
 h1 em{font-style:italic}
@@ -86,17 +82,6 @@ footer{background:var(--top);font-size:var(--t-text);color:var(--ink);padding:cl
 <link rel="stylesheet" href="./menu.css?v=5">
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-  <pattern id="kantha" width="240" height="72" patternUnits="userSpaceOnUse">
-    <g fill="none" stroke-width="2.2" stroke-linecap="round">
-      <path d="M0 10q30 5 60 0t60 0t60 0t60 0" stroke="var(--k1)" stroke-dasharray="8 6" stroke-dashoffset="0"/>
-      <path d="M0 22q30 -5 60 0t60 0t60 0t60 0" stroke="var(--k2)" stroke-dasharray="8 6" stroke-dashoffset="4"/>
-      <path d="M0 36q30 5 60 0t60 0t60 0t60 0" stroke="var(--k3)" stroke-dasharray="8 6" stroke-dashoffset="8"/>
-      <path d="M0 50q30 -5 60 0t60 0t60 0t60 0" stroke="var(--k2)" stroke-dasharray="8 6" stroke-dashoffset="12"/>
-      <path d="M0 62q30 5 60 0t60 0t60 0t60 0" stroke="var(--k1)" stroke-dasharray="8 6" stroke-dashoffset="16"/>
-    </g>
-  </pattern>
-</defs></svg>
 <header class="pad">
   <div class="bar">
     <a class="logo" href="./">Deviate Society</a>
@@ -104,7 +89,6 @@ footer{background:var(--top);font-size:var(--t-text);color:var(--ink);padding:cl
   </div>
   <script src="./menu.js?v=5"></script>
 </header>
-<div id="gate-seam"><div class="seam" aria-hidden="true"><svg><rect width="100%" height="100%" fill="url(#kantha)"/></svg></div></div>
 
 <main class="pad" id="gate">
   <!-- Step 1: email -->
