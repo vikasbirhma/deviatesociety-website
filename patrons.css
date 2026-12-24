@@ -1,5 +1,6 @@
 /* The patrons' area: patrons, introduce, participate and credits. Loaded after thinking.css. */
 .head{background:var(--top);padding-block:28px 0}
+#wait h1{color:var(--ink)}
 #wait{padding-block:48px 120px;background:var(--top);color:var(--mute)}
 .up{background:var(--top);padding-block:clamp(28px,5vh,48px) clamp(28px,5vh,56px)}
 .up h1,.write h1{margin:0;font:400 var(--h-title)/1.05 var(--s);letter-spacing:-.005em;overflow-wrap:anywhere}
