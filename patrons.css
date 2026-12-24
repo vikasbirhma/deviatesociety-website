@@ -48,12 +48,12 @@ fieldset.social{margin:0;padding:0;border:0;display:grid;grid-template-columns:r
 .way{grid-column:span 2;background:var(--card);border-radius:20px;padding:clamp(20px,2vw,28px)}.way.half{grid-column:span 3;padding:clamp(22px,3vw,40px)}.way.full{grid-column:1/-1;padding:clamp(22px,3vw,40px)}
 .way h2{font-size:clamp(30px,2.7vw,36px)}.way.half h2,.way.full h2{font-size:clamp(32px,3.2vw,42px)}.say{margin:12px 0 0;font-size:clamp(16px,1.3vw,18px);max-width:38em}
 .parts{list-style:none;margin:20px 0 0;padding:0}.parts li{border-top:1.5px dashed var(--rule);padding:11px 0;font-weight:600;font-size:17px}.parts li:last-child{padding-bottom:0}
-@media(min-width:901px){.way:not(.full){display:grid;grid-template-columns:minmax(0,1fr);grid-row:span 4;grid-template-rows:subgrid;row-gap:0}} /* headings and lists line up across a row */
+@media(min-width:901px){.way:not(.full){display:grid;grid-template-columns:minmax(0,1fr);grid-row:span 5;grid-template-rows:subgrid;row-gap:0}} /* headings and lists line up across a row */
 .art{height:clamp(200px,22vw,280px);margin-bottom:26px;border-radius:12px;overflow:hidden}.art .reel{display:block;width:100%;height:100%;background:#16131a}
 .way:not(.half) .art{height:200px;margin-bottom:22px}.fit{display:block;width:100%;height:100%}
 .art.paper{background:var(--low);display:grid;place-items:center}.cover{display:block;height:min(88%,240px);width:auto;transform:rotate(2deg);filter:drop-shadow(0 10px 18px rgba(40,20,30,.2))}
 .offers{list-style:none;margin:12px 0 0;padding:0}.offers li{padding:14px 0 6px;border-top:1.5px dashed var(--rule);overflow-wrap:anywhere}.offers b{font-weight:600}.offers p{margin:2px 0 0;color:var(--mute);white-space:pre-line}
-.offers.who{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:0 32px;margin-top:20px}.offers.who li{padding-bottom:16px}
+.in{margin:16px 0 0;padding-top:14px;border-top:1.5px dashed var(--rule);font-size:16px;font-weight:400;color:var(--mute);overflow-wrap:anywhere}.in b{font-weight:600;color:var(--ink)}.in .lk{display:inline;min-height:0;padding:6px 0}.parts .in{margin:4px 0 0;padding:0;border:0}.parts .in b{font-weight:400;color:inherit}
 .offers .acts{gap:0 20px}.offers a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px}
 @media(max-width:900px){.way:not(.half,.full){grid-column:1/-1}}
 @media(max-width:760px){.ways,.tell{grid-template-columns:minmax(0,1fr)}.ways .way{grid-column:auto}}

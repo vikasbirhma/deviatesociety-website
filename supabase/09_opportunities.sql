@@ -41,9 +41,9 @@ $$;
 
 -- Everyone whose offer still stands, for signed-in patrons. Patrons get first names. Admins also get full names, notes and older offers.
 create function public.list_interests()
-returns table (topic text, name text, note text, created_at timestamptz)
+returns table (topic text, first_name text, full_name text, note text, created_at timestamptz)
 language sql stable security definer set search_path = public as $$
-  select i.topic, case when is_admin() then p.full_name else shown_name(p.id) end, case when is_admin() then i.note end, i.created_at
+  select i.topic, shown_name(p.id), case when is_admin() then p.full_name end, case when is_admin() then i.note end, i.created_at
   from interests i join patrons p on p.id = i.patron_id
   where i.active and (is_admin() or (my_patron_id() is not null and i.shared))
   order by i.created_at desc, i.id desc
