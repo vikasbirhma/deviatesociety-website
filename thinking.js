@@ -19,10 +19,10 @@ export function el(tag, props = {}, ...kids) {
   return e;
 }
 
-// Text with web addresses turned into links.
+// Text with web addresses turned into links, with or without https:// in front of www.
 export function linked(text) {
-  return text.split(/(https?:\/\/[^\s<>"]*[^\s<>".,!?;:)\]'])/).map((s, i) =>
-    i % 2 ? el('a', { href: s, target: '_blank', rel: 'noopener nofollow ugc' }, s) : s);
+  return text.split(/((?:https?:\/\/|\bwww\.)[^\s<>"]*[^\s<>".,!?;:)\]'])/i).map((s, i) =>
+    i % 2 ? el('a', { href: /^www/i.test(s) ? 'https://' + s : s, target: '_blank', rel: 'noopener nofollow ugc' }, s) : s);
 }
 
 export const day = d => {

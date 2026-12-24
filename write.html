@@ -38,8 +38,6 @@
     <h1 id="h"></h1>
     <label>Title, if it needs one<input type="text" id="title" maxlength="200"></label>
     <label><span id="ask"></span><textarea id="body" maxlength="100000"></textarea></label>
-    <div id="photoBox"></div>
-    <label id="altBox" hidden>What do the photos show? This is read out to people who can't see them.<input type="text" id="alt" maxlength="300"></label>
     <p id="name" class="meta"></p>
     <p class="msg" id="m" role="alert"></p>
     <div class="acts"><button class="btn" id="post">Post</button><button type="button" class="lk" id="draft" hidden>Save as draft</button><a class="lk q" href="./thinking-aloud.html" id="cancel">Cancel</a><span class="meta" id="saved" role="status" style="margin:0"></span></div>
@@ -56,21 +54,19 @@
 </footer>
 <script type="module">
 import { sb, getMe, problem, loginLink } from './thinking.js';
-import { photoPicker, photoLimit, photoFields } from './post.js';
 const $ = id => document.getElementById(id);
-let id = Number(new URLSearchParams(location.search).get('id')) || null, live = false;
-const me = await getMe(), admin = me.role === 'admin', photos = photoPicker(photoLimit(me));
+let id = Number(new URLSearchParams(location.search).get('id')) || null, photo = {}, live = false;
+const me = await getMe(), admin = me.role === 'admin';
 const key = () => `ds-writing-${me.role}-${id || 'new'}`; // a copy on this device, in case the page closes
 const keep = () => { try { localStorage.setItem(key(), JSON.stringify({ title: $('title').value, body: $('body').value })); } catch {} };
 const forget = k => { try { localStorage.removeItem(k); } catch {} };
 const fail = text => { $('wait').textContent = text; $('wait').hidden = false; $('f').hidden = true; };
 
 async function save(publish) {
-  if (photos.busy) return void ($('m').textContent = 'Please wait for the photo to finish.');
   if (publish && !$('body').value.trim()) { $('m').textContent = 'Please write something first.'; return $('body').focus(); }
   $('post').disabled = $('draft').disabled = true; $('m').textContent = ''; $('saved').textContent = '';
   try {
-    const { data, error } = await sb.rpc('save_thought', { p_id: id, p_title: $('title').value, p_body: $('body').value, p_photo_alt: $('alt').value, p_publish: publish, ...photoFields(me, photos.paths) });
+    const { data, error } = await sb.rpc('save_thought', { p_id: id, p_title: $('title').value, p_body: $('body').value, p_publish: publish, ...photo });
     if (error) throw error;
     forget(key());
     if (publish) return void (location.href = `./thought.html?id=${data}`);
@@ -87,14 +83,13 @@ async function start() {
     const { data, error } = await sb.rpc('get_thought', { p_id: id });
     if (error) return fail('This didn\'t load. Please refresh.');
     if (!data?.mine) return fail('You can only change what you wrote.');
-    live = !!data.published_at; $('title').value = data.title || ''; $('body').value = data.body; photos.set(data.photos || (data.photo_path ? [data.photo_path] : [])); $('alt').value = data.photo_alt || '';
+    live = !!data.published_at; $('title').value = data.title || ''; $('body').value = data.body; photo = { p_photo_path: data.photo_path, p_photo_alt: data.photo_alt }; // a photo added earlier stays
   }
   try { const k = JSON.parse(localStorage.getItem(key())); if (k && (k.body !== $('body').value || k.title !== $('title').value)) { $('title').value = k.title; $('body').value = k.body; $('saved').textContent = 'We brought back what you were writing.'; } } catch {}
   $('h').textContent = id ? 'Edit' : admin ? 'Think aloud' : 'Start a conversation';
   $('ask').textContent = admin ? 'What are you thinking about?' : 'What would you like to talk about with Simeen and other patrons?';
   $('post').textContent = live ? 'Save changes' : 'Post';
-  if (photoLimit(me)) $('photoBox').append(photos.node);
-  $('altBox').hidden = !admin; $('draft').hidden = !admin || live; if (live) $('cancel').href = `./thought.html?id=${id}`;
+  $('draft').hidden = !admin || live; if (live) $('cancel').href = `./thought.html?id=${id}`;
   $('name').textContent = `Everyone will see this as from ${me.name}.`;
   $('wait').hidden = true; $('f').hidden = false;
   $('f').addEventListener('input', keep);

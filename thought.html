@@ -74,7 +74,6 @@ function removeButton(run) {
 
 function drawThought() {
   const brief = !t.title && t.body.length <= 280;
-  const photos = t.photos || (t.photo_path ? [t.photo_path] : []);
   document.title = (t.title || t.body.slice(0, 60)) + ' · Deviate Society';
   const share = el('button', { type: 'button', className: 'lk q' }, 'Share');
   share.onclick = async () => {
@@ -93,8 +92,7 @@ function drawThought() {
     t.title ? el('h1', {}, t.title) : brief ? el('h1', { className: 'short' }, linked(t.body)) : '',
     el('p', { className: 'meta' }, [t.author, t.published_at ? day(t.published_at) : 'Draft', t.edited && 'edited'].filter(Boolean).join(' · '), t.published_at && ' · ', t.published_at && share),
     !brief && el('div', { className: 'words' }, words(t.body)),
-    photos.length && el('div', { className: photos.length > 1 ? 'photos many' : 'photos' }, photos.map((p, i) => el('a', { href: photoUrl(p), target: '_blank', rel: 'noopener' },
-      el('img', { src: photoUrl(p), alt: t.photo_alt || `Photo ${photos.length > 1 ? `${i + 1} of ${photos.length} ` : ''}from ${t.author}` })))),
+    t.photo_path && el('img', { src: photoUrl(t.photo_path), alt: t.photo_alt || '' }),
     acts.length && el('div', { className: 'acts' }, acts)].filter(Boolean));
 }
 
