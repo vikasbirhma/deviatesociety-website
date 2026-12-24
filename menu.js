@@ -4,7 +4,7 @@
   // One run of the stitches takes 40s. Starting from the clock keeps them in step from page to page.
   document.documentElement.style.setProperty('--stitch', `-${Date.now() % 40000}ms`);
   const PAGES = [['Thinking aloud', 'thinking-aloud.html', 'all-thoughts.html', 'thought.html', 'write.html'], ['Deviants', 'patrons.html', 'introduce.html'],
-    ['Opportunities', 'opportunities.html'], ['Credits', 'credits.html']];
+    ['Participate', 'participate.html'], ['Credits', 'credits.html']];
   window.patronMenu = () => {
     const nav = document.querySelector('.bar nav'), here = location.pathname.split('/').pop();
     const links = PAGES.map(([name, ...urls]) => `<a href="./${urls[0]}"${urls.includes(here) ? ` aria-current="${here === urls[0] ? 'page' : 'true'}"` : ''}>${name}</a>`).join('')
