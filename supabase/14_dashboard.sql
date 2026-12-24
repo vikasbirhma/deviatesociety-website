@@ -1,6 +1,6 @@
 -- Deviate Society: the numbers on dashboard.html
 -- Run once in Supabase: SQL Editor > New query > paste > Run. Safe to re-run.
--- Needs 06_thinking_aloud.sql, 08_introductions.sql and 09_opportunities.sql.
+-- Needs 06_thinking_aloud.sql, 08_introductions.sql and 09_opportunities.sql. If 06 is ever run again, run this again after it.
 --
 -- It also keeps the monthly visitor totals that the team adds from Umami on that page.
 -- Admins can open the dashboard, and so can anyone with sees_dashboard = true on their row in "patrons".
@@ -23,6 +23,36 @@ create or replace function public.sees_dashboard() returns boolean
 language sql stable security definer set search_path = public as $$
   select exists (select 1 from patrons where id = my_patron_id() and (is_admin or sees_dashboard))
 $$;
+
+-- ---------- Patrons who logged in ----------
+-- One row for each patron in each month they used the site while logged in, however often they came.
+-- Supabase itself keeps only the latest login, so earlier months would be lost without this.
+create table if not exists public.patron_months (
+  patron_id  bigint not null references public.patrons(id) on delete cascade,
+  month      date not null,                   -- the first day of the month
+  primary key (month, patron_id)
+);
+alter table public.patron_months enable row level security;
+revoke all on public.patron_months from anon, authenticated;
+
+-- What Supabase still knows about the time before this script.
+insert into public.patron_months (patron_id, month)
+select distinct p.id, date_trunc('month', x.at at time zone 'Asia/Kolkata')::date
+from public.patrons p join auth.users u on u.email = lower(p.email::text)
+cross join lateral (select u.last_sign_in_at as at union all select s.refreshed_at at time zone 'UTC' from auth.sessions s where s.user_id = u.id) x
+where x.at is not null
+on conflict do nothing;
+
+-- The same function as in 06_thinking_aloud.sql, which the website calls whenever a signed-in patron opens Thinking aloud
+-- or a page in the patrons' area. It now also notes the month.
+create or replace function public.thinking_me() returns jsonb
+language plpgsql volatile security definer set search_path = public as $$
+declare v_id bigint := my_patron_id();
+begin
+  if v_id is null then return jsonb_build_object('role', null); end if;
+  insert into patron_months (patron_id, month) values (v_id, date_trunc('month', now() at time zone 'Asia/Kolkata')::date) on conflict do nothing;
+  return (select jsonb_build_object('role', case when is_admin then 'admin' else 'patron' end, 'name', shown_name(id)) from patrons where id = v_id);
+end $$;
 
 -- ---------- Visitors ----------
 -- One row a month, added up in the browser from a file exported from Umami (see umami.js). Totals only.
@@ -60,7 +90,6 @@ create or replace function public.dashboard() returns jsonb
 language plpgsql stable security definer set search_path = public as $$
 declare
   v_month timestamp := date_trunc('month', now() at time zone 'Asia/Kolkata');
-  v_from timestamptz := v_month at time zone 'Asia/Kolkata';  -- when this month began
 begin
   if not sees_dashboard() then return null; end if;
   return (
@@ -83,15 +112,11 @@ begin
     select jsonb_build_object(
       'patrons', (select count(*) from payers),
       'waitlist', (select count(*) from waitlist),
-      -- Only the latest login and the latest use of each login are kept, so this can be known for the current month only.
-      -- A browser that stays logged in renews its login when the site is opened, which is what refreshed_at shows.
-      'came_back', (select count(*) from payers y where not y.is_admin and exists (
-        select 1 from auth.users u where u.email = lower(y.email::text) and (u.last_sign_in_at >= v_from
-          or exists (select 1 from auth.sessions s where s.user_id = u.id and s.refreshed_at at time zone 'UTC' >= v_from)))),
       'became_patrons', (select count(*) from waitlist w join payers y on y.email = w.email and y.since > w.joined_at),
       'months', (select jsonb_agg(jsonb_build_object(
           'month', to_char(m, 'YYYY-MM'),
           'waitlist', (select count(*) from waitlist where joined_at >= a and joined_at < b),
+          'logged_in', (select count(*) from patron_months l join payers y on y.id = l.patron_id where l.month = m::date and not y.is_admin),
           'took_part', (select count(distinct patron_id) from did where at >= a and at < b),
           'thoughts', (select count(*) from did where what = 'thoughts' and at >= a and at < b),
           'comments', (select count(*) from did where what = 'comments' and at >= a and at < b),
