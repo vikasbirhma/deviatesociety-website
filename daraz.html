@@ -7,39 +7,40 @@
 <meta name="description" content="The Daraz commission: 250 spots, a corpus of ₹10 lakh, and the broad timeline from artist scouting in January to delivery in May.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="./thinking.css">
+<link rel="stylesheet" href="./thinking.css?v=3">
 <style>
 /* Only what this page adds to thinking.css */
+.top h1{font-size:var(--h-title)}
 .facts{display:grid;grid-template-columns:repeat(4,1fr);margin:clamp(36px,7vh,72px) 0 clamp(12px,3vh,32px)}
 .facts div{padding:4px 16px;text-align:center}
 .facts div+div{border-left:1.5px dashed var(--k1)}
-.facts dt{font-size:clamp(15px,1.2vw,18px);color:var(--mute)}
-.facts dd{margin:6px 0 0;font:400 clamp(34px,4.2vw,64px)/1.05 var(--s);white-space:nowrap}
+.facts dt{font-size:var(--t-text);color:var(--mute)}
+.facts dd{margin:6px 0 0;font:400 var(--h-big)/1.05 var(--s);white-space:nowrap}
 .facts em{color:var(--k1);font-style:italic}
 .facts sup{position:absolute;font-size:.6em;line-height:1;color:var(--k1)}
-.aside{text-wrap:balance;margin:0 0 clamp(4px,1vh,12px);text-align:center;font-size:clamp(15px,1.2vw,18px);color:var(--mute)}
+.aside{text-wrap:balance;margin:0 0 clamp(4px,1vh,12px);text-align:center;font-size:var(--t-text);color:var(--mute)}
 /* The serif has no rupee sign, so Inter draws it, sized to match */
 .facts dd i{font:400 .74em/1 var(--f);margin-right:.06em}
-.low h2{margin:0 0 clamp(16px,2.6vh,24px);font:400 clamp(30px,3vw,46px)/1.15 var(--s)}
+.low h2{margin:0 0 clamp(16px,2.6vh,24px);font:400 var(--h-part)/1.15 var(--s)}
 .plan .row{grid-template-columns:clamp(150px,20vw,300px) 1fr}
-.plan .row span,.plan .row b{font:400 clamp(24px,2vw,30px)/1.2 var(--s)}.plan .row span{color:var(--k1)}
+.plan .row span,.plan .row b{font:400 var(--h-small)/1.2 var(--s)}.plan .row span{color:var(--k1)}
 /* Three ways on: patron, new, missed it */
 .paths{display:grid;grid-template-columns:repeat(3,1fr);margin-top:clamp(40px,8vh,80px)}
 .paths section{display:flex;flex-direction:column;align-items:flex-start;padding-inline:clamp(20px,2.6vw,40px)}
 .paths section:first-child{padding-left:0}.paths section:last-child{padding-right:0}
 .paths section+section{border-left:1.5px dashed var(--k1)}
 .paths p{margin:0;color:var(--mute)}
-.paths h3{margin:6px 0 10px;font:400 clamp(28px,2.5vw,38px)/1.1 var(--s)}
+.paths h3{margin:6px 0 10px;font:400 var(--h-box)/1.1 var(--s)}
 .paths .btn{margin-top:auto}.paths h3+p{margin-bottom:24px;max-width:26em}
 .btn.line:not(:hover){background:transparent;color:var(--ink)}
 @media(max-width:800px){.paths{grid-template-columns:1fr}.paths section,.paths section:first-child,.paths section:last-child{padding:28px 0}
 .paths section:first-child{padding-top:0}.paths section:last-child{padding-bottom:0}
 .paths section+section{border-left:0;border-top:1.5px dashed var(--k1)}}
-@media(max-width:600px){.top h1{font-size:11vw}
+@media(max-width:600px){
 .facts{grid-template-columns:1fr 1fr;row-gap:28px}.facts div{padding-inline:6px}.facts div:nth-child(3){border-left:0}.aside{margin-top:24px}
 .plan .row{grid-template-columns:7.6em 1fr;gap:16px}.paths .btn{width:100%;justify-content:center}}
 </style>
-<link rel="stylesheet" href="./menu.css">
+<link rel="stylesheet" href="./menu.css?v=3">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>

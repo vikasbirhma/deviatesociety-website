@@ -1,7 +1,7 @@
 // Grey shapes that stand where words are still on their way. The page's own script puts the real content in their place.
 // Load it after menu.js, then call shapes('tiles') in a <script> at the spot where they belong. It needs nothing else, so they show at once.
 {
-  const bar = (w, h, top = 0) => `<i class="sk" style="width:${w};height:${h}px;margin-top:${top}px"></i>`;
+  const bar = (w, h, top = 0) => `<i class="sk" style="width:${w};height:${typeof h === 'number' ? h + 'px' : h};margin-top:${top}px"></i>`;
   const times = (n, html) => Array(n).fill(html).join('');
   const lines = (...widths) => widths.map((w, i) => bar(w, 15, i ? 11 : 20)).join('');
   const tile = big => `<li class="tile ${big ? 'big' : 'small'}" aria-hidden="true">${bar('38%', 13, 4)}${big ? bar('92%', 34, 16) + bar('70%', 34, 10) : bar('94%', 20, 14) + bar('60%', 20, 8)}${lines('100%', '96%', '64%')}<div class="ft">${bar('96px', 14, 14)}</div></li>`;
@@ -9,7 +9,7 @@
   const SHAPES = {
     tiles: times(2, tile(true)) + times(3, tile(false)),
     rows: `<section aria-hidden="true">${bar('190px', 30, 4)}<ul class="tiles">${times(4, row)}</ul></section>`,
-    thought: `<div aria-hidden="true">${bar('96%', 48, 20)}${bar('84%', 48, 16)}${bar('150px', 14, 28)}${bar('100%', 17, 34)}${bar('97%', 17, 15)}${bar('60%', 17, 15)}${bar('98%', 17, 34)}${bar('92%', 17, 15)}${bar('44%', 17, 15)}</div>`,
+    thought: `<div aria-hidden="true">${bar('96%', 'min(9vw, 48px)', 20)}${bar('84%', 'min(9vw, 48px)', 14)}${bar('150px', 14, 28)}${bar('100%', 17, 34)}${bar('97%', 17, 15)}${bar('60%', 17, 15)}${bar('98%', 17, 34)}${bar('92%', 17, 15)}${bar('44%', 17, 15)}</div>`,
     people: times(3, `<li class="card" aria-hidden="true"><div class="who"><i class="sk face"></i><div style="flex:1">${bar('45%', 17, 4)}${bar('80%', 13, 12)}</div></div><div class="told">${bar('100%', 15, 6)}${lines('97%', '58%')}</div></li>`),
     amount: bar('62%', 84, 6), spots: bar('46%', 16, 6), use: bar('100%', 14, 4) + bar('72%', 14, 11),
     payments: `<li aria-hidden="true"><div>${bar('62%', 17, 4)}${bar('44%', 13, 12)}</div>${bar('84px', 24)}<dl><div style="flex:1">${bar('72%', 13, 6)}</div></dl></li>`,
