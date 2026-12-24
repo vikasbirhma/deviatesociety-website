@@ -7,12 +7,13 @@
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="./thinking.css?v=3">
-<link rel="stylesheet" href="./patrons.css?v=3">
-<link rel="stylesheet" href="./menu.css?v=3">
+<link rel="stylesheet" href="./thinking.css?v=4">
+<link rel="stylesheet" href="./patrons.css?v=4">
+<link rel="stylesheet" href="./menu.css?v=4">
 </head>
 <body>
 <script src="./menu.js"></script>
+<script src="./loading.js"></script>
 <script src="./patron-shell.js"></script>
 <p class="pad" id="wait" role="status" style="margin:0">Loading…</p>
 <main id="page" hidden>
@@ -59,14 +60,15 @@
         <label>I'd like to help with<select id="topic" required><option value="">Choose one</option></select></label>
         <label><span id="noteL">What would you like to do? (optional)</span><textarea id="note" maxlength="2000"></textarea></label>
         <p class="msg" id="m" role="alert"></p>
-        <div class="acts"><button class="btn" id="send">Send to Simeen</button></div>
+        <div class="acts"><button class="btn" id="send" disabled>Send to Simeen</button></div>
         <p class="said" id="done" role="status"></p>
         <p class="meta" style="margin:0">Every patron can see your first name and what you offered to help with. Only Simeen can read your note. We'll write to you by email or WhatsApp.</p>
       </form>
     </section>
-    <section class="way full" id="who" hidden><h2>Patrons who've offered to help</h2><div id="all"></div></section>
+    <section class="way full" id="who"><h2>Patrons who've offered to help</h2><div id="all"><script>shapes('names')</script></div></section>
   </div></section>
 </main>
+<script>showPage()</script>
 <script src="./patron-shell.js" data-end></script>
 <script type="module">
 import { sb, el, problem } from './thinking.js';
@@ -129,7 +131,7 @@ async function showAll() {
 
 const [mine, failed] = await Promise.all([sb.rpc('my_interests'), showAll()]);
 if (mine.error || failed) fail();
-else { for (const r of mine.data) offers.set(r.topic, { note: r.note || '', shared: r.shared }); showMine(); ready(); }
+else { for (const r of mine.data) offers.set(r.topic, { note: r.note || '', shared: r.shared }); showMine(); $('send').disabled = false; ready(); }
 if (location.hash === '#interest') $('interest').scrollIntoView();
 </script>
 </body>

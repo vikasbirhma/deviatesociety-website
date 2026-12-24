@@ -7,8 +7,8 @@
 <meta name="description" content="Deviate Society is being built in public. Patrons can start and contribute to all conversations. Non-patrons are welcome to read.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="./thinking.css?v=3">
-<link rel="stylesheet" href="./menu.css?v=3">
+<link rel="stylesheet" href="./thinking.css?v=4">
+<link rel="stylesheet" href="./menu.css?v=4">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -31,6 +31,7 @@
     <a id="acct" href="./account.html"><span class="wide">Patron login</span><span class="slim">Login</span></a></nav>
   </div>
   <script src="./menu.js"></script>
+  <script src="./loading.js"></script>
   <h1><span class="sr">Thinking aloud. Open conversations. Built by patrons. Deviate Society is being built in public.</span><span aria-hidden="true">
     <span class="ln">Thinking <span class="x">alone<svg viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M1 10C18 5 37 12 55 8S84 5 99 8C80 9 40 11 8 16C38 13 70 15 96 14"/></svg></span> <em>aloud</em></span>
     <span class="ln"><span class="x">closed 1:1<svg viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M2 14C20 7 33 13 52 8S80 10 98 4M3 10C34 17 68 10 99 14"/></svg></span> <em>open</em> <span class="turn">conversations</span></span>
@@ -44,17 +45,11 @@
 <main class="low pad">
   <p class="intro" id="lede">Patrons can start and contribute to all conversations. Non-patrons are welcome to read.</p>
   <!-- Opens a pop-up from post.js: to write in for patrons, or a way to log in for visitors. -->
-  <section class="ask" id="ask" hidden><h2></h2><button type="button" class="btn" id="post" disabled>Post your thought</button></section>
+  <section class="ask" id="ask"><h2>What's on your mind?</h2><button type="button" class="btn" id="post" disabled>Post your thought</button></section>
   <div class="drafts" id="drafts" hidden><h2>Your drafts</h2><ul class="list" id="draftList"></ul></div>
   <div class="tabs" id="tabs" role="group" aria-label="Whose thoughts to show"><button type="button" aria-pressed="true" data-who="all">Everyone</button><button type="button" aria-pressed="false" data-who="simeen">Simeen</button></div>
-  <!-- Placeholders, replaced by the real thoughts as soon as the first one is live. -->
-  <ul class="tiles" id="list">
-    <li class="tile big"><p class="when">Simeen · 00 Dec</p><h3>Why am I telling you all this?</h3><div class="ft"><span>0 comments</span></div></li>
-    <li class="tile big"><p class="when">Simeen · 00 Dec</p><h3>Should we raise money from investors, or stay funded by patrons?</h3><div class="ft"><span>0 comments</span></div></li>
-    <li class="tile small"><p class="when">Simeen · 00 Dec</p><h3>How do we make patrons feel like patrons?</h3><div class="ft"><span>0 comments</span></div></li>
-    <li class="tile small"><p class="when">Simeen · 00 Dec</p><h3>Daraz, as it is being made</h3><div class="ft"><span>0 comments</span></div></li>
-  </ul>
-  <p class="none" id="none" role="status"></p>
+  <ul class="tiles" id="list"><script>shapes('tiles')</script></ul>
+  <p class="none" id="none" role="status"><span class="sr">Loading…</span></p>
   <a class="btn more" id="all" href="./all-thoughts.html" hidden>See all thoughts</a>
   <div class="foot" id="foot">
     <p id="rules">Only patrons can comment or post a thought. Join the waitlist to become one when the next commission opens.</p>
@@ -74,14 +69,14 @@
 <script type="module">
 import { sb, getMe, el, day, plural, short, feed, tile, tabs } from './thinking.js';
 import { postBox, patronsOnly, askBox } from './post.js';
-const $ = id => document.getElementById(id), get = feed(), placeholders = [...$('list').children];
+const $ = id => document.getElementById(id), get = feed();
 const SHOWN = 5; // two big ones, then three small
 let who = 'all', signedIn = false;
 async function show() {
   const asked = who, { items, done, error } = await get(who, SHOWN + 1);
   if (asked !== who) return;
-  $('list').replaceChildren(...(items.length ? items.slice(0, SHOWN).map((t, i) => tile(t, i < 2 ? 'big' : 'small', signedIn)) : placeholders));
-  $('none').textContent = error && !items.length ? 'The thoughts didn\'t load. Please refresh.' : '';
+  $('list').replaceChildren(...items.slice(0, SHOWN).map((t, i) => tile(t, i < 2 ? 'big' : 'small', signedIn)));
+  $('none').textContent = items.length ? '' : error ? 'The thoughts didn\'t load. Please refresh.' : who === 'simeen' ? 'Simeen has not posted a thought yet.' : 'The first thought is on its way.';
   $('all').hidden = items.length <= SHOWN;
   $('all').textContent = `See all ${done ? plural(items.length, 'thought') : 'thoughts'}${who === 'simeen' ? ' by Simeen' : ''}`;
   $('all').href = './all-thoughts.html' + (who === 'simeen' ? '?who=simeen' : '');

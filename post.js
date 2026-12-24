@@ -33,7 +33,7 @@ export function patronsOnly(toComment = false) {
 export function askBox(name, open) {
   const ask = document.getElementById('ask');
   ask.querySelector('h2').textContent = name ? `What's on your mind, ${name}?` : "What's on your mind?";
-  ask.querySelector('button').disabled = !open; ask.hidden = false;
+  ask.querySelector('button').disabled = !open;
   ask.onclick = open || null; // anywhere on the box, not only the button
 }
 
