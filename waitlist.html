@@ -39,9 +39,9 @@ h1 em{font-style:italic}
 .hero{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:28px clamp(32px,6vw,96px)}
 /* the count, sewn in thread */
 .big-count{flex:none;display:grid;gap:10px;width:clamp(270px,25vw,340px);margin-bottom:6px}
-.big-count svg{display:block;height:clamp(200px,20vw,264px);max-width:100%;margin-left:-3px}
+.big-count svg{display:block;height:clamp(100px,10vw,132px);max-width:100%;margin-left:-2px}
 .big-count text{font:400 300px var(--s);letter-spacing:-6px}
-.big-count .fill{fill:var(--low)}.big-count .thread{fill:none;stroke:var(--k1);stroke-width:3.4;stroke-dasharray:11 7;stroke-linecap:round}
+.big-count .fill{fill:var(--low)}.big-count .thread{fill:none;stroke:var(--k1);stroke-width:4.4;stroke-dasharray:13 9;stroke-linecap:round}
 .big-count .w{font-size:clamp(16px,1.4vw,20px);line-height:1.35;text-wrap:balance}
 .phone{display:flex;gap:8px;margin-top:-9px}
 .ccw{position:relative;flex:none;width:112px}
@@ -91,7 +91,7 @@ footer{background:var(--top);font-size:16px;color:var(--ink);padding:clamp(40px,
 .fcols nav a:hover{text-decoration:underline;text-underline-offset:4px}
 .flegal{margin:clamp(28px,3.5vw,44px) 0 0;padding-top:18px;border-top:1.5px dashed var(--rule,light-dark(#e3c3bc,#4a2c38));font-size:14px;color:var(--mute)}
 @media(max-width:700px){.fcols{grid-template-columns:1fr 1fr;gap:32px 20px}.fcols>div{grid-column:1/-1}}
-@media(max-width:600px){.big-count{width:100%;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:18px}.big-count svg{height:104px;max-width:52vw}.low{padding-top:16px}}
+@media(max-width:600px){.big-count{width:100%;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:18px}.big-count svg{height:56px;max-width:52vw}.big-count .thread{stroke-width:5.5;stroke-dasharray:15 12}.low{padding-top:16px}}
 @media(max-width:374px){.bar{gap:10px}.bar .logo{font-size:23px}.bar nav{gap:12px}.bar a.lnk{font-size:14px}}
 </style>
 <link rel="stylesheet" href="./menu.css">
