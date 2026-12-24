@@ -117,6 +117,9 @@ begin
       'emails', (select count(*) from payers),
       'waitlist', (select count(*) from waitlist),
       'became_patrons', (select count(*) from waitlist w join payers y on y.email = w.email and y.since > w.joined_at),
+      'took_part', (select count(distinct patron_id) from did),  -- since the start, each patron once
+      'thoughts', (select count(*) from did where what = 'thoughts'),
+      'comments', (select count(*) from did where what = 'comments'),
       'months', (select jsonb_agg(jsonb_build_object(
           'month', to_char(m, 'YYYY-MM'),
           'waitlist', (select count(*) from waitlist where joined_at >= a and joined_at < b),
