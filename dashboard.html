@@ -25,6 +25,10 @@
 @media(min-width:861px){.nums{grid-template-columns:repeat(6,minmax(0,1fr))}.nums>li{grid-column:span 2}.nums>li:nth-last-child(n+4),#nums>li{grid-column:span 3}.nums>.full{grid-column:1/-1}}
 .top5{margin:14px 0 0;padding:0;list-style:none}.nums .top5 li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-radius:0;background:none;border-top:1.5px dashed var(--rule);font-size:var(--t-text);overflow-wrap:anywhere}
 .top5 b{white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums}
+.nums .when{margin-top:22px;padding-top:16px;border-top:1.5px dashed var(--rule)}
+.days{margin:14px 0 0;padding:0;list-style:none;display:flex;gap:4px;overflow-x:auto;font-variant-numeric:tabular-nums}
+.nums .days li{flex:1 0 17px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:0;border-radius:0;background:none;font-size:var(--t-note);line-height:1.4}
+.days b{font-weight:600}.days i{width:100%;max-width:24px;margin:4px 0 6px;border-radius:4px 4px 0 0;background:var(--k1)}.days span{color:var(--mute)}
 .how{margin:14px 0 0;font-size:var(--t-text);color:var(--mute);max-width:44em}.how a{color:var(--ink);text-underline-offset:4px}
 #said{margin:14px 0 0;font-weight:500}#said:empty{display:none}
 .tbl{margin-top:18px;background:var(--card);border-radius:20px;padding:8px clamp(20px,2.4vw,30px);overflow-x:auto}
@@ -33,6 +37,7 @@ th,td{padding:14px 0 14px 20px;text-align:right;vertical-align:bottom}th:first-c
 thead th{font-weight:500;color:var(--mute)}tbody th{font-weight:600}tbody tr{border-top:1.5px dashed var(--rule)}
 .book tbody th{font-weight:400;white-space:normal}.book b{font-weight:600}.book small{display:block;font-size:var(--t-text);color:var(--mute)}.book td{vertical-align:top;white-space:nowrap}
 @media(max-width:860px){.nums{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}#doing>li:last-child,#visits>li:nth-child(n+3){grid-column:1/-1}}
+@media(max-width:600px){#nums,#doing{grid-template-columns:minmax(0,1fr)}.days{gap:2px}.nums .days li{flex-basis:16px}.days li:nth-child(even) span{visibility:hidden}}
 @media(max-width:430px){.nums li{padding:18px}.nums{gap:12px}}
 @media(max-width:1120px){
   .months thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -69,7 +74,7 @@ thead th{font-weight:500;color:var(--mute)}tbody th{font-weight:600}tbody tr{bor
       <p class="about">Patrons have paid for a commission. People on the waitlist want to join the next one.</p>
       <ul class="nums" id="nums"></ul></div>
     <div class="by" id="active" hidden><h2>What patrons do here</h2>
-      <p class="about">All time, since the website opened.</p>
+      <p class="about">The big number is all time. The months are below it.</p>
       <ul class="nums" id="doing"></ul></div>
     <div class="seen" id="seen" hidden>
       <div class="side"><h2>Visitors on the website</h2><div class="acts"><select id="which" aria-label="Month" hidden></select><button type="button" class="btn" id="add">Add Umami numbers</button><input type="file" id="file" accept=".csv,.gz" multiple hidden></div></div>
@@ -122,23 +127,33 @@ else {
 }
 
 function draw(d) {
-  const now = d.months[0], name = month(now.month, 'long').split(' ')[0];
   const box = (title, value, about, of) => el('li', {}, el('h3', {}, title), el('p', { className: 'n' }, n(value), of && el('small', {}, ` of ${n(of)}`)), el('p', { className: 'd' }, about));
-  const list = (title, about, pairs) => el('li', {}, el('h3', {}, title), el('p', { className: 'd' }, about), !pairs.length ? el('p', { className: 'd' }, 'None yet') :
-    el('ul', { className: 'top5' }, pairs.slice(0, 6).map(([k, v]) => el('li', {}, el('span', {}, k), el('b', {}, n(v))))));
+  const rows = pairs => el('ul', { className: 'top5' }, pairs.slice(0, 6).map(([k, v]) => el('li', {}, el('span', {}, k), el('b', {}, n(v)))));
+  const list = (title, about, pairs) => el('li', {}, el('h3', {}, title), el('p', { className: 'd' }, about), pairs.length ? rows(pairs) : el('p', { className: 'd' }, 'None yet'));
+  // A box with its latest six months below the total. The table at the end has up to twelve.
+  const monthly = (li, count) => { li.append(rows(d.months.map(m => [month(m.month, 'long'), count(m)]))); return li; };
+  const days = new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'long', year: 'numeric' });
+  const patrons = box('Patrons', d.patrons, `Counted by name. Between them they use ${n(d.emails)} emails to log in`);
+  if (d.patron_days.length) {
+    const most = Math.max(...d.patron_days.map(p => p.joined)), date = p => new Date(p.day + 'T12:00:00+05:30');
+    patrons.append(el('p', { className: 'd when' }, `New patrons each day, ${days.formatRange(date(d.patron_days[0]), date(d.patron_days.at(-1)))}`),
+      el('ol', { className: 'days' }, d.patron_days.map(p => {
+        const bar = el('i', {}); bar.style.height = `${100 * p.joined / most}px`;
+        const li = el('li', { title: `${days.format(date(p))}: ${n(p.joined)}` }, el('b', {}, n(p.joined)), bar, el('span', {}, date(p).getDate()));
+        return li;
+      })));
+  }
   const most = (o, names = {}) => Object.entries(o).sort((a, b) => b[1] - a[1]).map(([k, v]) => [names[k] || k, v]);
   $('nums').replaceChildren(
-    box('Patrons', d.patrons, `Counted by name. Between them they use ${n(d.emails)} emails to log in`),
-    box('On the waitlist', d.waitlist, `${n(now.waitlist)} joined in ${name}`));
+    patrons,
+    monthly(box('On the waitlist', d.waitlist, 'All time, and how many joined each month'), m => m.waitlist));
     // d.became_patrons (joined the waitlist, then paid) is ready for when the next commission opens.
-  // All time here; the table at the end has the months.
   $('doing').replaceChildren(
-    box('Patrons who logged in', d.logged_in, 'Each patron counted once', d.emails),
-    box('Patrons who took part', d.took_part, 'Posted, commented, introduced themselves or offered help', d.emails),
-    box('Thoughts and comments', d.thoughts + d.comments, `${n(d.thoughts)} ${d.thoughts === 1 ? 'thought' : 'thoughts'} and ${n(d.comments)} ${d.comments === 1 ? 'comment' : 'comments'}`));
+    monthly(box('Patrons who logged in', d.logged_in, 'Each patron counted once', d.emails), m => m.logged_in),
+    monthly(box('Patrons who took part', d.took_part, 'Posted, commented, introduced themselves or offered help', d.emails), m => m.took_part),
+    monthly(box('Thoughts and comments', d.thoughts + d.comments, `${n(d.thoughts)} ${d.thoughts === 1 ? 'thought' : 'thoughts'} and ${n(d.comments)} ${d.comments === 1 ? 'comment' : 'comments'}`), m => m.thoughts + m.comments));
   const head = (t, scope) => { const h = el('th', {}, t); h.scope = scope; return h; };
   // The passbook, newest line first, with what was left after each line.
-  const days = new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'long', year: 'numeric' });
   const came = d.money_in;
   let left = came.amount;
   const lines = d.money_out.map(o => [o.to, `${o.for}, ${month(o.on.slice(0, 7), 'long')}`, `−₹${n(o.amount)}`, left -= o.amount]);

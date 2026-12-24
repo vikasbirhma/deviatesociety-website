@@ -110,6 +110,12 @@ begin
       select p.id, p.email, p.is_admin, min(c.payment_date) as since
       from patrons p join commission_payments c on c.patron_id = p.id group by p.id
     ),
+    names as (  -- one row per patron, counted by the name on each payment, because some people paid for others with their own email
+      -- The same name under the same email counts once. Capitals and extra spaces make no difference.
+      select (min(c.payment_date) at time zone 'Asia/Kolkata')::date as joined_on
+      from commission_payments c join patrons p on p.id = c.patron_id
+      group by c.patron_id, lower(regexp_replace(trim(coalesce(nullif(trim(c.payer_name), ''), p.full_name)), '\s+', ' ', 'g'))
+    ),
     did as (  -- everything patrons have added. What the admins add is left out.
       select d.* from (
         select patron_id, 'thoughts' as what, published_at as at from thoughts where published_at is not null and removed_at is null
@@ -123,10 +129,10 @@ begin
       from generate_series(greatest(v_month - interval '11 months', timestamp '2026-12-01'), v_month, interval '1 month') m
     )
     select jsonb_build_object(
-      -- Patrons are counted by the name on each payment, because some people paid for others with their own email.
-      -- The same name under the same email counts once. Capitals and extra spaces make no difference.
-      'patrons', (select count(distinct (c.patron_id, lower(regexp_replace(trim(coalesce(nullif(trim(c.payer_name), ''), p.full_name)), '\s+', ' ', 'g'))))
-        from commission_payments c join patrons p on p.id = c.patron_id),
+      'patrons', (select count(*) from names),
+      -- Every day from the first payment to the last, by each patron's first payment, so the days add up to the patrons.
+      'patron_days', (select coalesce(jsonb_agg(jsonb_build_object('day', g::date, 'joined', (select count(*) from names where joined_on = g::date)) order by g), '[]'::jsonb)
+        from (select min(joined_on) as a, max(joined_on) as b from names) r, generate_series(r.a::timestamp, r.b::timestamp, interval '1 day') g),
       'emails', (select count(*) from payers),
       'waitlist', (select count(*) from waitlist),
       'became_patrons', (select count(*) from waitlist w join payers y on y.email = w.email and y.since > w.joined_at),
