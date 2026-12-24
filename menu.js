@@ -7,6 +7,8 @@
   const THINKING = ['Thinking aloud', 'thinking-aloud.html', 'all-thoughts.html', 'thought.html', 'write.html'];
   const VISITORS = [['Home', ''], THINKING, ['Daraz', 'daraz.html'], ['Waitlist', 'waitlist.html'], ['Patron login', 'account.html']];
   const PATRONS = [THINKING, ['Patrons', 'patrons.html', 'introduce.html'], ['Participate', 'participate.html'], ['Credits', 'credits.html'], ['Sign out', 'account.html#logout']];
+  // Only for people who have opened it before. The database decides who can see the numbers.
+  try { if (localStorage.getItem('ds-dashboard')) PATRONS.splice(-1, 0, ['Dashboard', 'dashboard.html']); } catch {}
   const here = location.pathname.split('/').pop().replace('index.html', '');
   const build = pages => {
     const nav = document.querySelector('.bar nav');
