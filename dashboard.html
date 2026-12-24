@@ -111,7 +111,7 @@ function draw(d) {
   const most = (o, names = {}) => Object.entries(o).sort((a, b) => b[1] - a[1]).map(([k, v]) => [names[k] || k, v]);
   const took = box('Patrons who took part', d.took_part, 'All time, each patron counted once. Posted, commented, introduced themselves or offered help', d.emails);
   const wrote = box('Thoughts and comments', d.thoughts + d.comments, `All time, by patrons: ${n(d.thoughts)} ${d.thoughts === 1 ? 'thought' : 'thoughts'} and ${n(d.comments)} ${d.comments === 1 ? 'comment' : 'comments'}`);
-  const logged = el('li', {}, el('h2', {}, 'Patrons who logged in'), el('p', { className: 'd' }, `Each month, out of ${n(d.emails)}`));
+  const logged = box('Patrons who logged in', d.logged_in, 'All time, each patron counted once', d.emails);
   logged.append(monthly(m => m.logged_in));
   took.append(monthly(m => m.took_part));
   wrote.append(monthly(m => m.thoughts + m.comments));
