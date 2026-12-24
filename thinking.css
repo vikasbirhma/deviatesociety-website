@@ -101,7 +101,7 @@ button.btn{cursor:pointer}
 .tile.big:only-child,.tile.small:nth-child(3):last-child{grid-column:1/-1}
 .tile.small:nth-child(3):nth-last-child(2),.tile.small:nth-child(4):last-child{grid-column:span 3}
 .tile p{margin:0}.tile .when{font-size:var(--t-note);color:var(--mute)}
-.tile h3{margin:8px 0 0;font:500 var(--t-read)/1.38 var(--f)}.tile.big h3{font:400 var(--h-section)/1.1 var(--s);margin-top:10px}
+.tile h3{margin:8px 0 0;font:400 var(--h-small)/1.2 var(--s)}.tile.big h3{font:400 var(--h-section)/1.1 var(--s);margin-top:10px}
 .tile h3 a{text-decoration:none}.tile h3 a:hover{color:var(--k1)}
 .tile .bit{margin:8px 0 14px;color:var(--mute);text-wrap:pretty}.tile.big .bit{margin:16px 0 18px;font-size:var(--t-lead);line-height:1.6}
 .tile .bit{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden}.tile.row .bit{-webkit-line-clamp:3}
@@ -150,7 +150,7 @@ button.btn{cursor:pointer}
 .c .said.cut{display:-webkit-box;-webkit-line-clamp:8;-webkit-box-orient:vertical;overflow:hidden}
 .c .acts{gap:0 20px}.c .lk{font-size:var(--t-text)}
 .end{margin:36px 0 0;padding-top:20px;border-top:1.5px dashed var(--k1)}
-.end .meta{margin:0;font-size:var(--t-text)}.end .next{display:block;margin:6px 0;font-weight:500;font-size:var(--t-read);line-height:1.4;text-underline-offset:4px;overflow-wrap:anywhere}.end .next:hover{color:var(--k1)}
+.end .meta{margin:0;font-size:var(--t-text)}.end .next{display:block;margin:6px 0;font:400 var(--h-small)/1.2 var(--s);text-underline-offset:4px;overflow-wrap:anywhere}.end .next:hover{color:var(--k1)}
 form.say,section.say{display:grid;gap:12px;margin-top:12px}
 .say.card{background:var(--card);border-radius:20px;padding:clamp(20px,2.6vw,32px);margin:0 0 36px;gap:14px}.say.card textarea,.field{min-height:96px}
 section.say{cursor:pointer}.talk .say h2{margin:0}.field{width:100%;padding:14px 16px;border:1.5px solid var(--line);border-radius:14px;background:var(--field);color:var(--mute);font:var(--t-text)/1.6 var(--f);text-align:left;display:flex;align-items:flex-start;cursor:pointer}
