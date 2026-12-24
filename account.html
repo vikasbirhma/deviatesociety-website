@@ -27,11 +27,10 @@ header{background:var(--top);padding-block:28px 16px}@media(max-width:600px){hea
 .bar button,.bar a.lnk{font:500 var(--t-lead) Inter,sans-serif;color:var(--mute);background:none;border:0;padding:0;cursor:pointer;text-decoration:none}
 .bar button:hover,.bar a.lnk:hover{color:var(--ink)}
 .nav{display:flex;gap:clamp(20px,3vw,36px);align-items:center}
-.seam{height:72px;position:relative;background:linear-gradient(var(--top) 50%,var(--low) 50%);overflow:hidden}
-.seam svg{position:absolute;top:0;left:0;height:72px;width:calc(100% + 240px);animation:stitch 40s linear infinite}
-@keyframes stitch{to{transform:translateX(-240px)}}
-@media(prefers-reduced-motion:reduce){.seam svg{animation:none}}
-main{flex:1;padding-block:clamp(36px,7vh,80px)}
+main{flex:1}
+/* title on white, form and help on rose */
+.head{background:var(--top);padding-block:clamp(24px,5vh,48px) clamp(28px,5vh,48px)}.head .lead{margin:0}
+.body{padding-block:clamp(32px,6vh,64px);display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(40px,8vw,120px);align-items:start}
 h1{font:400 var(--h-title)/1 "Instrument Serif",Georgia,serif;margin:0 0 14px;letter-spacing:-.01em}
 h1 em{font-style:italic}
 .lead{margin:0 0 28px;font-size:var(--t-lead);color:var(--mute);max-width:36em}
@@ -52,6 +51,8 @@ input.code{letter-spacing:.3em;font-variant-numeric:tabular-nums}
 .small{background:none;border:0;padding:0;min-height:44px;font:500 var(--t-text) Inter,sans-serif;color:var(--ink);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .small[disabled]{color:var(--mute);text-decoration:none;cursor:default}
 .stuck{max-width:560px;margin-top:28px;padding-top:20px;border-top:1.5px dashed var(--k1);color:var(--mute)}
+.stuck:first-child{margin-top:0;padding-top:0;border:0}
+@media(max-width:860px){.body{grid-template-columns:1fr;gap:28px}.stuck:first-child{padding-top:20px;border-top:1.5px dashed var(--k1)}}
 .stuck b{display:block;color:var(--ink);font-weight:600;margin-bottom:4px}.stuck a{overflow-wrap:anywhere}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 [hidden]{display:none!important}
@@ -86,17 +87,6 @@ footer{background:var(--top);font-size:var(--t-text);color:var(--ink);padding:cl
 <link rel="stylesheet" href="./menu.css?v=5">
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-  <pattern id="kantha" width="240" height="72" patternUnits="userSpaceOnUse">
-    <g fill="none" stroke-width="2.2" stroke-linecap="round">
-      <path d="M0 10q30 5 60 0t60 0t60 0t60 0" stroke="var(--k1)" stroke-dasharray="8 6" stroke-dashoffset="0"/>
-      <path d="M0 22q30 -5 60 0t60 0t60 0t60 0" stroke="var(--k2)" stroke-dasharray="8 6" stroke-dashoffset="4"/>
-      <path d="M0 36q30 5 60 0t60 0t60 0t60 0" stroke="var(--k3)" stroke-dasharray="8 6" stroke-dashoffset="8"/>
-      <path d="M0 50q30 -5 60 0t60 0t60 0t60 0" stroke="var(--k2)" stroke-dasharray="8 6" stroke-dashoffset="12"/>
-      <path d="M0 62q30 5 60 0t60 0t60 0t60 0" stroke="var(--k1)" stroke-dasharray="8 6" stroke-dashoffset="16"/>
-    </g>
-  </pattern>
-</defs></svg>
 <header class="pad">
   <div class="bar">
     <a class="logo" href="./">Deviate Society</a>
@@ -104,43 +94,57 @@ footer{background:var(--top);font-size:var(--t-text);color:var(--ink);padding:cl
   </div>
   <script src="./menu.js?v=5"></script>
 </header>
-<div id="gate-seam"><div class="seam" aria-hidden="true"><svg><rect width="100%" height="100%" fill="url(#kantha)"/></svg></div></div>
 
-<main class="pad" id="gate">
+<main id="gate">
   <!-- Step 1: email -->
   <section id="s-email">
-    <h1>Patron <em>login</em></h1>
-    <p class="lead">Enter the email you used to pay. We'll send you a one-time code.</p>
+    <div class="head pad">
+      <h1>Patron <em>login</em></h1>
+      <p class="lead">Enter the email you used to pay. We'll send you a one-time code.</p>
+    </div>
+    <div class="body pad"><div>
     <form id="f-email">
       <label>Email<input id="email" type="email" required autocomplete="email" placeholder="you@example.com"></label>
       <button class="btn" type="submit">Send code</button>
     </form>
     <p class="msg" id="m-email" role="status"></p>
+    </div><div>
     <div class="stuck"><b>Not a patron yet?</b>Only patrons have an account. <a class="wl" href="./waitlist.html">Join the waitlist</a></div>
     <div class="stuck"><b>Can't log in?</b>Use the email you gave when paying on Razorpay. If that does not work, write to <a href="mailto:simeen@deviatesociety.com">simeen@deviatesociety.com</a> and we'll help.</div>
+    </div></div>
   </section>
 
   <!-- Step 2: code -->
   <section id="s-code" hidden>
-    <h1>Check your <em>email</em></h1>
-    <p class="lead">We sent a code to <b id="sentTo"></b>. Enter it below, or click the login link in the email. It can take a minute, and may land in spam.</p>
+    <div class="head pad">
+      <h1>Check your <em>email</em></h1>
+      <p class="lead">We sent a code to <b id="sentTo"></b>. Enter it below, or click the login link in the email. It can take a minute, and may land in spam.</p>
+    </div>
+    <div class="body pad"><div>
     <form id="f-code">
       <label>Code from the email<input id="code" class="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6,10}" maxlength="14" required></label>
       <button class="btn" type="submit">Log in</button>
     </form>
     <p class="msg" id="m-code" role="status"></p>
     <div class="links"><button class="small" id="resend" type="button">Resend code</button><button class="small" id="back" type="button">Use a different email</button></div>
+    </div><div>
     <div class="stuck"><b>Not a patron yet?</b>Only patrons have an account. <a class="wl" href="./waitlist.html">Join the waitlist</a></div>
     <div class="stuck"><b>Can't log in?</b>If no email arrives after a few minutes, write to <a href="mailto:simeen@deviatesociety.com">simeen@deviatesociety.com</a> and we'll help.</div>
+    </div></div>
   </section>
 
   <!-- Not a patron -->
   <section id="s-none" hidden>
-    <h1>We couldn't find <em>you</em></h1>
-    <p class="lead">There's no patron payment linked to <b id="noneEmail"></b>. If you paid with a different email, try that one.</p>
+    <div class="head pad">
+      <h1>We couldn't find <em>you</em></h1>
+      <p class="lead">There's no patron payment linked to <b id="noneEmail"></b>. If you paid with a different email, try that one.</p>
+    </div>
+    <div class="body pad"><div>
     <button class="btn" id="tryAgain" type="button">Try another email</button>
+    </div><div>
     <div class="stuck" id="invite"><b>Not a patron yet?</b><a class="wl" href="./waitlist.html">Join the waitlist</a> to be first in line for our next commission.</div>
     <div class="stuck"><b>Still stuck?</b>If you are sure you paid, write to <a href="mailto:simeen@deviatesociety.com">simeen@deviatesociety.com</a> and we'll help.</div>
+    </div></div>
   </section>
 </main>
 
