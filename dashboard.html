@@ -128,7 +128,7 @@ function draw(d) {
   $('which').onchange = () => show(d.visitors.find(v => v.month === $('which').value));
   show(d.visitors[0]);
   for (const m of d.months) { const v = d.visitors.find(v => v.month === m.month); m.visitors = v ? v.visitors : null; m.rate = rate(v); }
-  const cols = [['visitors', 'Visitors'], ['rate', 'Sign-up rate'], ['waitlist', 'Joined the waitlist'], ['logged_in', 'Patrons who logged in'], ['took_part', 'Patrons who took part'], ['thoughts', 'Thoughts'], ['comments', 'Comments'], ['introductions', 'Introductions'], ['offers', 'Offers to help']];
+  const cols = [['visitors', 'Visitors'], ['waitlist', 'Joined the waitlist'], ['rate', 'Sign-up rate'], ['logged_in', 'Patrons who logged in'], ['took_part', 'Patrons who took part'], ['thoughts', 'Thoughts'], ['comments', 'Comments'], ['introductions', 'Introductions'], ['offers', 'Offers to help']];
   const head = (t, scope) => { const h = el('th', {}, t); h.scope = scope; return h; };
   $('cols').replaceChildren(head('Month', 'col'), ...cols.map(c => head(c[1], 'col')));
   $('rows').replaceChildren(...d.months.map(m => el('tr', {}, head(month(m.month, 'long'), 'row'), cols.map(([k, t]) => { const c = el('td', {}, k === 'rate' ? m[k] : m[k] === null ? '–' : n(m[k])); c.dataset.name = t; return c; }))));
