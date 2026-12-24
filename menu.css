@@ -15,7 +15,7 @@
 .pmenu details{display:none;position:relative}
 .pmenu summary{list-style:none;cursor:pointer;gap:8px;color:var(--ink)}.pmenu summary::-webkit-details-marker{display:none}
 .pmenu summary svg{width:14px;height:14px;transition:transform .2s}.pmenu [open] summary svg{transform:rotate(180deg)}
-.pmenu details>div{position:absolute;right:0;top:calc(100% + 8px);z-index:20;min-width:210px;padding:8px;display:grid;background:light-dark(#fff,#201a22);border-radius:14px;box-shadow:0 12px 32px rgba(40,10,20,.18);outline:1.5px dashed light-dark(rgba(194,33,63,.4),rgba(255,107,129,.4));outline-offset:-6px}
+.pmenu details>div{position:absolute;right:0;top:calc(100% + 8px);z-index:20;min-width:210px;padding:8px;display:grid;background:light-dark(#fff,#201a22);border-radius:14px;box-shadow:0 12px 32px rgba(40,10,20,.18);outline:1.5px dashed light-dark(rgba(176,28,56,.4),rgba(255,107,129,.4));outline-offset:-6px}
 .bar .pmenu details a{padding:0 16px;color:var(--ink);border-radius:9px}.bar .pmenu details a:hover{background:light-dark(#f4d9d3,#2a1720)}
 @media(max-width:920px){.pmenu .pm-row{display:none}.pmenu details{display:block}}
 @media(prefers-reduced-motion:reduce){.pmenu summary svg{transition:none}}
