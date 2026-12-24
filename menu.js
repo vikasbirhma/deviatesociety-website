@@ -1,6 +1,8 @@
 // The menu at the top of every page. The HTML holds the visitors' menu; this swaps in the patrons' menu for anyone logged in.
 // Load it right after the header, so the wrong menu never shows. Pages in the patrons' area get theirs from patron-shell.js.
 {
+  // One run of the stitches takes 40s. Starting from the clock keeps them in step from page to page.
+  document.documentElement.style.setProperty('--stitch', `-${Date.now() % 40000}ms`);
   const PAGES = [['Thinking aloud', 'thinking-aloud.html', 'thought.html', 'write.html'], ['Deviants', 'patrons.html', 'introduce.html'],
     ['Opportunities', 'opportunities.html'], ['Credits', 'credits.html']];
   window.patronMenu = () => {

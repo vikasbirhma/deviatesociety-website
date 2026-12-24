@@ -24,24 +24,25 @@
   <filter id="pencil" x="-3%" y="-8%" width="106%" height="116%"><feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="2" seed="3" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="2.6" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="3" seed="8"/><feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -4.2 3.5" result="m"/><feComposite in="d" in2="m" operator="in"/></filter>
 </defs></svg>
 
-<section class="top pad">
+<section class="top opening pad">
   <div class="bar">
     <a class="logo" href="./">Deviate Society</a>
     <nav class="menu" aria-label="Main"><a href="./thinking-aloud.html" aria-current="page">Thinking aloud</a>
     <a id="acct" href="./account.html"><span class="wide">Patron login</span><span class="slim">Login</span></a></nav>
   </div>
   <script src="./menu.js"></script>
-  <h1><span class="sr">Thinking aloud. Open conversations. Built by patrons.</span><span aria-hidden="true">
+  <h1><span class="sr">Thinking aloud. Open conversations. Built by patrons. Deviate Society is being built in public.</span><span aria-hidden="true">
     <span class="ln">Thinking <span class="x">alone<svg viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M1 10C18 5 37 12 55 8S84 5 99 8C80 9 40 11 8 16C38 13 70 15 96 14"/></svg></span> <em>aloud</em></span>
-    <span class="ln"><span class="x">closed 1:1<svg viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M2 14C20 7 33 13 52 8S80 10 98 4M3 10C34 17 68 10 99 14"/></svg></span> <em>open</em> conversations</span>
+    <span class="ln"><span class="x">closed 1:1<svg viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M2 14C20 7 33 13 52 8S80 10 98 4M3 10C34 17 68 10 99 14"/></svg></span> <em>open</em> <span class="turn">conversations</span></span>
     <span class="ln">built by <span class="x">Simeen<svg viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M1 8C22 13 41 6 66 11S90 11 99 6"/></svg></span> <em>patrons</em></span>
     <svg class="rule" viewBox="0 0 100 8" preserveAspectRatio="none"><path d="M1 5C16 2 30 6 47 4S80 2 99 4"/></svg>
+    <span class="ln sub">Deviate Society is being built <em>in public</em></span>
   </span></h1>
-  <p class="lede" id="lede">Deviate Society is being built in public. Simeen or any patron can start a conversation, and everyone is welcome to read.</p>
 </section>
 <div class="seam" aria-hidden="true"><svg><rect width="100%" height="100%" fill="url(#kantha)"/></svg></div>
 
 <main class="low pad">
+  <p class="intro" id="lede">Simeen or any patron can start a conversation, and everyone is welcome to read.</p>
   <!-- Patrons can write right here. Visitors never see this. -->
   <form class="say" id="say" hidden novalidate>
     <h2><label for="sayB" id="sayH"></label></h2>
