@@ -105,23 +105,17 @@ else {
 function draw(d) {
   const now = d.months[0], name = month(now.month, 'long').split(' ')[0];
   const box = (title, value, about, of) => el('li', {}, el('h2', {}, title), el('p', { className: 'n' }, n(value), of && el('small', {}, ` of ${n(of)}`)), el('p', { className: 'd' }, about));
-  const rows = pairs => el('ul', { className: 'top5' }, pairs.slice(0, 6).map(([k, v]) => el('li', {}, el('span', {}, k), el('b', {}, n(v)))));
-  const list = (title, about, pairs) => el('li', {}, el('h2', {}, title), el('p', { className: 'd' }, about), pairs.length ? rows(pairs) : el('p', { className: 'd' }, 'None yet'));
-  const monthly = count => rows(d.months.map(m => [month(m.month, 'short'), count(m)])); // the latest six; the table below has them all
+  const list = (title, about, pairs) => el('li', {}, el('h2', {}, title), el('p', { className: 'd' }, about), !pairs.length ? el('p', { className: 'd' }, 'None yet') :
+    el('ul', { className: 'top5' }, pairs.slice(0, 6).map(([k, v]) => el('li', {}, el('span', {}, k), el('b', {}, n(v))))));
   const most = (o, names = {}) => Object.entries(o).sort((a, b) => b[1] - a[1]).map(([k, v]) => [names[k] || k, v]);
-  const took = box('Patrons who took part', d.took_part, 'All time, each patron counted once. Posted, commented, introduced themselves or offered help', d.emails);
-  const wrote = box('Thoughts and comments', d.thoughts + d.comments, `All time, by patrons: ${n(d.thoughts)} ${d.thoughts === 1 ? 'thought' : 'thoughts'} and ${n(d.comments)} ${d.comments === 1 ? 'comment' : 'comments'}`);
-  const logged = box('Patrons who logged in', d.logged_in, 'All time, each patron counted once', d.emails);
-  logged.append(monthly(m => m.logged_in));
-  took.append(monthly(m => m.took_part));
-  wrote.append(monthly(m => m.thoughts + m.comments));
   $('nums').replaceChildren(
     box('Patrons', d.patrons, `Counted by name. Between them they use ${n(d.emails)} emails to log in`),
     box('On the waitlist', d.waitlist, `${n(now.waitlist)} joined in ${name}`),
     // d.became_patrons (joined the waitlist, then paid) is ready for when the next commission opens.
-    logged,
-    took,
-    wrote);
+    // All time here; the table below has the months.
+    box('Patrons who logged in', d.logged_in, 'All time, each patron counted once', d.emails),
+    box('Patrons who took part', d.took_part, 'All time, each patron counted once. Posted, commented, introduced themselves or offered help', d.emails),
+    box('Thoughts and comments', d.thoughts + d.comments, `All time, by patrons: ${n(d.thoughts)} ${d.thoughts === 1 ? 'thought' : 'thoughts'} and ${n(d.comments)} ${d.comments === 1 ? 'comment' : 'comments'}`));
   const show = v => $('visits').replaceChildren(...v ? [
     box('Visitors', v.visitors, `Opened ${n(v.views)} ${v.views === 1 ? 'page' : 'pages'}, up to ${new Date(v.until).toLocaleDateString('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'long' })}`),
     el('li', {}, el('h2', {}, 'Waitlist sign-up rate'), el('p', { className: 'n' }, rate(v)), el('p', { className: 'd' }, `${n(v.joined)} joined while these visits were counted`)),
