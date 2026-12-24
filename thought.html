@@ -44,8 +44,8 @@
 <footer>
   <div class="fcols">
     <div><a class="logo" href="./">Deviate Society</a><p class="ftag">Art commissioned by commoners.</p></div>
-    <nav aria-labelledby="fExplore"><p id="fExplore">Explore</p><a href="./">Home</a><a href="./thinking-aloud.html">Thinking aloud</a><a href="./daraz.html">Daraz</a><a href="./waitlist.html">Join the waitlist</a><a id="fAcc" href="./account.html">Patron login</a></nav>
-    <nav aria-labelledby="fHello"><p id="fHello">Say hello</p><a href="mailto:simeenkaleem@gmail.com">Email Simeen</a><a href="https://simeenkaleem.substack.com/" target="_blank" rel="noopener">Simeen's Substack</a><a href="https://www.instagram.com/simeenkaleem/" target="_blank" rel="noopener">Simeen's Instagram</a></nav>
+    <nav aria-labelledby="fExplore"><p id="fExplore">Explore</p><a href="./">Home</a><a href="./thinking-aloud.html">Thinking aloud</a><a href="./daraz.html">Daraz</a><a href="./patrons.html">Know about patrons</a><a href="./waitlist.html">Join the waitlist</a><a id="fAcc" href="./account.html">Patron login</a></nav>
+    <nav aria-labelledby="fHello"><p id="fHello">Say hello</p><a href="mailto:simeen@deviatesociety.com">Email Simeen</a><a href="https://simeenkaleem.substack.com/" target="_blank" rel="noopener">Simeen's Substack</a><a href="https://www.instagram.com/simeenkaleem/" target="_blank" rel="noopener">Simeen's Instagram</a></nav>
   </div>
   <p class="flegal">© 2026 H3i Technologies Private Limited</p>
 </footer>
@@ -145,7 +145,7 @@ function drawComments() {
   // Patrons get the box to write in first. Visitors read first, and are invited after the last comment.
   $('box').replaceChildren(...me.role ? [form({ label: `What do you think, ${me.name}?`, hint: 'Agree, disagree, or ask something back', button: 'Post comment', card: true, save: b => sb.rpc('add_comment', { p_thought: id, p_body: b }) })] : []);
   $('join').replaceChildren(...me.role ? [] : [el('div', { className: 'join' }, el('p', {}, 'Patrons can comment. Join the waitlist to become one when the next commission opens.'),
-    el('div', { className: 'acts' }, el('a', { className: 'btn', href: './waitlist.html' }, 'Join the waitlist'), el('a', { className: 'lk', href: loginLink() }, 'Patron login')))]);
+    el('div', { className: 'acts' }, el('a', { className: 'btn', href: './waitlist.html' }, 'Join the waitlist'), el('a', { className: 'btn', href: loginLink() }, 'Patron login')))]);
   $('comments').replaceChildren(...t.comments.filter(c => !c.parent_id).map(c => comment(c, t.comments.filter(r => r.parent_id === c.id && !r.removed))));
 }
 

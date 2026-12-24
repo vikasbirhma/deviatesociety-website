@@ -23,9 +23,13 @@ h2{margin:0;font:400 clamp(30px,3vw,38px)/1.12 var(--s)}
 /* on wider screens: the person on the left, their words on the right */
 @media(min-width:861px){
   .card{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,8fr);gap:0 clamp(32px,4vw,64px)}
-  .card .who{grid-row:span 2;align-self:start;align-items:flex-start}.card .why{margin-top:0}.card .acts{grid-column:2}
+  .card .who{grid-row:span 2;align-self:start;align-items:flex-start}.card .why{margin-top:0}.card .told,.card .acts{grid-column:2}
 }
+.told dl{margin:16px 0 0;display:flex;flex-wrap:wrap;gap:10px 40px}.told dt{font-size:15px;color:var(--mute)}.told dd{margin:0;overflow-wrap:anywhere}
+.who .social{display:flex;gap:0 18px}.who .social a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px}
 /* the introduction form */
+.write small{font-size:inherit;font-weight:400;color:var(--mute)}
+fieldset.social{margin:0;padding:0;border:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px 20px}.social legend{padding:0;margin-bottom:12px;font-size:15px;font-weight:500}
 .write .sub{margin-top:-8px}
 .pic{display:flex;gap:16px;align-items:center}.pic .face{width:72px;height:72px;font-size:26px}
 .pic>span{flex:none}.pic p{margin:0;font-size:15px;color:var(--mute)}

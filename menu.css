@@ -1,7 +1,7 @@
 /* The stitches carry on from where they were on the last page (set in menu.js). */
 .seam svg{animation-delay:var(--stitch,0s)}
 
-/* The patrons' menu, built by menu.js: a row of links, or one Menu button where they don't fit. */
+/* The menu built by menu.js, for patrons and for visitors: a row of links, or one Menu button where they don't fit. */
 .pmenu .pm-row{display:flex;gap:clamp(20px,2.4vw,36px)}
 .bar .pmenu a,.pmenu summary{display:inline-flex;align-items:center;min-height:44px;white-space:nowrap;font:500 clamp(16px,1.3vw,18px) Inter,system-ui,sans-serif;text-decoration:none;color:var(--mute)}
 .bar .pmenu a:hover{color:var(--ink)}

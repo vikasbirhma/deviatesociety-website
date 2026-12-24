@@ -95,12 +95,12 @@ function showMine() {
   $('mine').replaceChildren(...(offers.size ? [el('h3', {}, "You've offered to help with"), el('ul', { className: 'offers' }, [...offers].map(([t, note]) =>
     el('li', {}, el('b', {}, name(t)), note && el('p', {}, note), el('div', { className: 'acts' },
       el('button', { className: 'lk', type: 'button', ariaLabel: `Change: ${name(t)}`, onclick: () => { $('topic').value = t; choose(); $('note').focus(); } }, 'Change'),
-      el('button', { className: 'lk q', type: 'button', ariaLabel: `Take it back: ${name(t)}`, onclick: async e => {
+      el('button', { className: 'lk q', type: 'button', ariaLabel: `Withdraw: ${name(t)}`, onclick: async e => {
         e.target.disabled = true; $('m').textContent = '';
         const { error } = await sb.rpc('withdraw_interest', { p_topic: t });
         if (error) { $('m').textContent = problem(error); e.target.disabled = false; return; }
         offers.delete(t); if ($('topic').value === t) choose(); showMine(); $('topic').focus();
-      } }, 'Take it back')))))] : []));
+      } }, 'Withdraw')))))] : []));
 }
 $('f').addEventListener('submit', async e => {
   e.preventDefault(); $('m').textContent = $('done').textContent = '';

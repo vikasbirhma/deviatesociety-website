@@ -18,11 +18,16 @@
 <main id="page" class="page pad" hidden style="padding-top:clamp(28px,5vh,48px)"><div class="col">
   <form class="write" id="f" novalidate>
     <h1>Introduce <em>yourself</em></h1>
-    <p class="sub">Only patrons will see this. You can change or remove it any time.</p>
+    <p class="sub">Only patrons will see this. You can change or remove it at any time.</p>
     <label>Your city<input type="text" id="city" maxlength="80" autocomplete="address-level2" required></label>
     <label>What do you do?<input type="text" id="work" maxlength="120" placeholder="I teach history" required></label>
+    <label><span>Your favourite art form <small>(optional)</small></span><input type="text" id="art" maxlength="120"></label>
+    <label><span>A fun, deviant fact about you <small>(optional)</small></span><input type="text" id="fact" maxlength="300"></label>
     <label>Why did you join Deviate Society?<textarea id="why" maxlength="5000" placeholder="A line or a page, as you like" required></textarea></label>
-    <div class="pic"><span id="face"></span><div><input type="file" id="file" accept="image/*"><label class="lk" for="file" id="add">Add a photo</label> <button class="lk q" type="button" id="drop" style="margin-left:16px" hidden>Take it out</button><p>Optional. Without one, we show your initial.</p></div></div>
+    <fieldset class="social"><legend>Social media, so other patrons can connect with you <small>(optional)</small></legend>
+      <label>Instagram<input type="text" id="insta" maxlength="200" placeholder="@yourname" autocapitalize="none" spellcheck="false"></label>
+      <label>LinkedIn<input type="text" id="linkedin" maxlength="300" placeholder="Link to your profile" autocapitalize="none" spellcheck="false"></label></fieldset>
+    <div class="pic"><span id="face"></span><div><input type="file" id="file" accept="image/*"><label class="lk" for="file" id="add">Add a photo</label> <button class="lk q" type="button" id="drop" style="margin-left:16px" hidden>Remove photo</button><p>Optional. Without one, we show your initial.</p></div></div>
     <p class="msg" id="m" role="alert"></p>
     <div class="acts"><button class="btn" id="save">Share with patrons</button><a class="lk q" href="./patrons.html">Cancel</a><button class="lk q" type="button" id="remove" hidden>Remove my introduction</button></div>
     <p class="meta" id="as" style="margin:0"></p>
@@ -61,6 +66,11 @@ $('f').addEventListener('submit', async e => {
   e.preventDefault(); $('m').textContent = '';
   for (const [id, text] of [['city', 'Please add your city.'], ['work', 'Please say what you do.'], ['why', 'Please say why you joined.']])
     if (!$(id).value.trim()) { $('m').textContent = text; return $(id).focus(); }
+  // Keep only the name in the address, whether they typed the name or pasted the whole link.
+  const insta = $('insta').value.trim().replace(/^.*instagram\.com\//i, '').replace(/^@/, '').replace(/[/?#].*$/, '');
+  const linkedin = $('linkedin').value.trim().replace(/^.*linkedin\.com\/in\//i, '').replace(/^@/, '').replace(/[/?#].*$/, '');
+  if (insta && !/^[\w.]{1,30}$/.test(insta)) { $('m').textContent = 'Please check your Instagram name.'; return $('insta').focus(); }
+  if (linkedin && !/^[\p{L}\p{N}%_-]{3,200}$/u.test(linkedin)) { $('m').textContent = 'Please paste the link to your LinkedIn profile.'; return $('linkedin').focus(); }
   $('save').disabled = true;
   let path = keepOld ? old.photo_path : null, uploaded = null;
   try {
@@ -69,7 +79,8 @@ $('f').addEventListener('submit', async e => {
       const { error } = await photos.upload(path, fresh, { contentType: 'image/jpeg' });
       if (error) { uploaded = null; throw Object.assign(new Error("The photo didn't upload. Please try again, or leave it out."), { code: 'P0001' }); }
     }
-    const { error } = await sb.rpc('save_introduction', { p_city: $('city').value, p_work: $('work').value, p_why: $('why').value, p_photo_path: path });
+    const { error } = await sb.rpc('save_introduction', { p_city: $('city').value, p_work: $('work').value, p_why: $('why').value, p_photo_path: path,
+      p_fun_fact: $('fact').value, p_art_form: $('art').value, p_instagram: insta, p_linkedin: linkedin });
     if (error) throw error;
     if (old?.photo_path && old.photo_path !== path) await photos.remove([old.photo_path]);
     location.href = './patrons.html';
@@ -92,10 +103,11 @@ else {
   old = data;
   if (old) {
     $('city').value = old.city; $('work').value = old.work; $('why').value = old.why;
+    $('fact').value = old.fun_fact || ''; $('art').value = old.art_form || ''; $('insta').value = old.instagram ? '@' + old.instagram : ''; $('linkedin').value = old.linkedin ? 'linkedin.com/in/' + old.linkedin : '';
     keepOld = !!old.photo_path; $('save').textContent = 'Save changes'; $('remove').hidden = false;
   }
   showFace(old?.photo_path && (await photoLinks([old.photo_path]))[old.photo_path]);
-  $('as').textContent = `Patrons will see this as from ${me.name}.`;
+  $('as').textContent = `Patrons will see this under your first name, ${me.name}.`;
   ready();
 }
 </script>

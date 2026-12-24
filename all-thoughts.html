@@ -18,10 +18,12 @@
     <a id="acct" href="./account.html"><span class="wide">Patron login</span><span class="slim">Login</span></a></nav>
   </div>
   <script src="./menu.js"></script>
-  <div class="title"><h1>All <em>thoughts</em></h1><button type="button" class="btn" id="post" hidden disabled>Post your thought</button></div>
+  <div class="title"><h1>All <em>thoughts</em></h1></div>
   <div class="tabs" id="tabs" role="group" aria-label="Whose thoughts to show"><button type="button" data-who="all">Everyone</button><button type="button" data-who="simeen">Simeen</button></div>
 </section>
 <main class="low pad">
+  <!-- Opens a pop-up from post.js: to write in for patrons, or a way to log in for visitors. -->
+  <section class="ask" id="ask" hidden><h2></h2><button type="button" class="btn" id="post" disabled>Post your thought</button></section>
   <div id="months"></div>
   <p class="none" id="none" role="status">Loading…</p>
   <button type="button" class="btn more" id="older" hidden>Show older thoughts</button>
@@ -34,14 +36,14 @@
 <footer>
   <div class="fcols">
     <div><a class="logo" href="./">Deviate Society</a><p class="ftag">Art commissioned by commoners.</p></div>
-    <nav aria-labelledby="fExplore"><p id="fExplore">Explore</p><a href="./">Home</a><a href="./thinking-aloud.html">Thinking aloud</a><a href="./daraz.html">Daraz</a><a href="./waitlist.html">Join the waitlist</a><a id="fAcc" href="./account.html">Patron login</a></nav>
-    <nav aria-labelledby="fHello"><p id="fHello">Say hello</p><a href="mailto:simeenkaleem@gmail.com">Email Simeen</a><a href="https://simeenkaleem.substack.com/" target="_blank" rel="noopener">Simeen's Substack</a><a href="https://www.instagram.com/simeenkaleem/" target="_blank" rel="noopener">Simeen's Instagram</a></nav>
+    <nav aria-labelledby="fExplore"><p id="fExplore">Explore</p><a href="./">Home</a><a href="./thinking-aloud.html">Thinking aloud</a><a href="./daraz.html">Daraz</a><a href="./patrons.html">Know about patrons</a><a href="./waitlist.html">Join the waitlist</a><a id="fAcc" href="./account.html">Patron login</a></nav>
+    <nav aria-labelledby="fHello"><p id="fHello">Say hello</p><a href="mailto:simeen@deviatesociety.com">Email Simeen</a><a href="https://simeenkaleem.substack.com/" target="_blank" rel="noopener">Simeen's Substack</a><a href="https://www.instagram.com/simeenkaleem/" target="_blank" rel="noopener">Simeen's Instagram</a></nav>
   </div>
   <p class="flegal">© 2026 H3i Technologies Private Limited</p>
 </footer>
 <script type="module">
 import { getMe, el, feed, tile, tabs } from './thinking.js';
-import { postBox } from './post.js';
+import { postBox, patronsOnly, askBox } from './post.js';
 const $ = id => document.getElementById(id), PAGE = 20, get = feed();
 let who = new URLSearchParams(location.search).get('who') === 'simeen' ? 'simeen' : 'all', limit = PAGE, signedIn = false;
 const month = t => t.pinned ? 'Pinned' : new Date(t.published_at).toLocaleDateString('en-IN', { timeZone: 'Asia/Kolkata', month: 'long', year: 'numeric' });
@@ -64,13 +66,14 @@ $('older').onclick = async () => {
 tabs($('tabs'), who, w => { who = w; limit = PAGE; history.replaceState(null, '', who === 'simeen' ? '?who=simeen' : location.pathname); show(); });
 show();
 
-let known = false;
-try { known = localStorage.getItem('ds-name') && localStorage.getItem('sb-akekeyjspwqulnjrsopk-auth-token'); } catch {}
-const patron = yes => { $('post').hidden = !yes; $('foot').hidden = yes; };
-patron(!!known);
+let known = '';
+try { known = localStorage.getItem('sb-akekeyjspwqulnjrsopk-auth-token') && localStorage.getItem('ds-name'); } catch {}
+const patron = yes => { $('foot').hidden = yes; };
+patron(!!known); if (known) askBox(known);
 const me = await getMe();
 patron(!!me.role);
-if (me.role) { $('post').onclick = postBox(me); $('post').disabled = false; signedIn = true; show(); }
+askBox(me.role ? me.name : '', me.role ? postBox(me) : patronsOnly());
+if (me.role) { signedIn = true; show(); }
 </script>
 </body>
 </html>
