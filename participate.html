@@ -64,8 +64,8 @@
     <section class="way half">
       <div class="art paper"><svg class="fit" viewBox="0 0 320 180" aria-hidden="true"><circle cx="278.3" cy="106.4" r="10.5" fill="#b01c38"/><circle cx="246.6" cy="134.7" r="10.5" fill="#26357a"/><circle cx="191.7" cy="151.1" r="10.5" fill="#d9961a"/><circle cx="128.3" cy="151.1" r="10.5" fill="#b01c38"/><circle cx="73.4" cy="134.7" r="10.5" fill="#26357a"/><circle cx="41.7" cy="106.4" r="10.5" fill="#d9961a"/><circle cx="41.7" cy="73.6" r="10.5" fill="#b01c38"/><circle cx="73.4" cy="45.3" r="10.5" fill="#26357a"/><circle cx="128.3" cy="28.9" r="10.5" fill="#d9961a"/><circle cx="191.7" cy="28.9" r="10.5" fill="#b01c38"/><circle cx="246.6" cy="45.3" r="10.5" fill="#26357a"/><circle cx="278.3" cy="73.6" r="10.5" fill="#d9961a"/><ellipse cx="160" cy="90" rx="100" ry="46" fill="#fffaf6"/><g fill="none" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="8 6"><ellipse cx="160" cy="90" rx="90" ry="38" stroke="#b01c38"/><ellipse cx="160" cy="90" rx="74" ry="29" stroke="#26357a"/><ellipse cx="160" cy="90" rx="58" ry="20" stroke="#d9961a"/></g></svg></div>
       <h2>Join a committee</h2>
-      <p class="say">Four small groups of patrons who keep us honest. Each one looks after a question.</p>
-      <ul class="parts"><li>Fair pay and transparency</li><li>Quality</li><li>Access and inclusion</li><li>Grievances</li></ul>
+      <p class="say">Three small groups of patrons who keep us honest. Each one looks after a question.</p>
+      <ul class="parts"><li>Fair pay and transparency</li><li>Quality</li><li>Grievances</li></ul>
     </section>
     <section class="way half">
       <div class="art paper"><svg class="fit" viewBox="0 0 320 180" aria-hidden="true"><g fill="none" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="8 6"><path d="M-40 150C40 100 60 170 120 140S180 90 218 112" stroke="var(--k1)"/><path d="M-40 60C30 30 70 90 120 76S190 70 222 104" stroke="var(--k2)"/><path d="M360 60C330 50 300 76 280 88S246 100 230 110" stroke="#d9961a"/></g><path d="M225 112C205 84 197 72 197 56a28 28 0 0 1 56 0c0 16 -8 28 -28 56z" fill="#b01c38"/><circle cx="225" cy="56" r="11" fill="#fffaf6"/><text x="225" y="146" text-anchor="middle" font-family="Instrument Serif,Georgia,serif" font-style="italic" font-size="26" fill="currentColor">Lucknow</text></svg></div>
@@ -93,9 +93,11 @@ import { sb, el, problem } from './thinking.js';
 import { enter, ready, fail } from './patrons.js';
 // The choices in the form. The short name is kept with every offer in the database, so never change one that patrons have used.
 const TOPICS = {
-  'fair-pay': 'Fair pay and transparency committee', quality: 'Quality committee', access: 'Access and inclusion committee', grievances: 'Grievances committee',
+  'fair-pay': 'Fair pay and transparency committee', quality: 'Quality committee', grievances: 'Grievances committee',
   lucknow: 'Come to Lucknow', film: 'Film the workshop', photo: 'Photography', zine: 'Make the zine', other: 'Something else',
 };
+// Committees taken off the page. Offers for them stay in the database but no longer show here.
+const REMOVED = ['access'];
 const $ = id => document.getElementById(id), name = t => TOPICS[t] || t;
 await enter();
 const offers = new Map(); // what you offered: short name, { note, shared }
@@ -142,7 +144,7 @@ $('f').addEventListener('submit', async e => {
 async function showAll() {
   const { data, error } = await sb.rpc('list_interests');
   if (error) return error;
-  const topics = [...new Set([...Object.keys(TOPICS), ...data.map(r => r.topic)])].map(t => [t, data.filter(r => r.topic === t)]).filter(([, rows]) => rows.length);
+  const topics = [...new Set([...Object.keys(TOPICS), ...data.map(r => r.topic)])].filter(t => !REMOVED.includes(t)).map(t => [t, data.filter(r => r.topic === t)]).filter(([, rows]) => rows.length);
   $('who').hidden = !topics.length;
   $('all').replaceChildren(el('dl', { className: 'tags' }, topics.map(([t, rows]) => el('div', {}, el('dt', {}, name(t)), el('dd', {}, rows.map(r => el('span', {}, r.first_name)))))));
 }
@@ -183,7 +185,7 @@ async function showTalk() {
 
 const [mine, failed] = await Promise.all([sb.rpc('my_interests'), showAll(), showTalk()]);
 if (mine.error || failed) fail();
-else { for (const r of mine.data) offers.set(r.topic, { note: r.note || '', shared: r.shared }); showMine(); $('send').disabled = false; ready(); }
+else { for (const r of mine.data) if (!REMOVED.includes(r.topic)) offers.set(r.topic, { note: r.note || '', shared: r.shared }); showMine(); $('send').disabled = false; ready(); }
 if (['#interest', '#talk'].includes(location.hash)) $(location.hash.slice(1)).scrollIntoView();
 </script>
 </body>
