@@ -59,7 +59,7 @@ thead th{font-weight:500;color:var(--mute)}tbody th{font-weight:600}tbody tr{bor
   <div class="seam" aria-hidden="true"><svg><rect width="100%" height="100%" fill="url(#kantha)"/></svg></div>
   <section class="under pad">
     <ul class="nums" id="shapes"><script>shapes('numbers')</script></ul>
-    <div class="by" id="money" hidden><h2>Where the money goes</h2>
+    <div class="by" id="money" hidden><h2>Where the money is going</h2>
       <p class="about">What patrons paid in, what it was spent on, and what is left.</p>
       <div class="tbl book"><table><thead><tr><th scope="col">Money in and out</th><th scope="col">Amount</th><th scope="col">Balance</th></tr></thead><tbody id="book"></tbody></table></div></div>
     <div class="by" id="people" hidden><h2>Who is with us</h2>
@@ -119,13 +119,13 @@ function draw(d) {
     monthly(box('Patrons who took part', d.took_part, 'Posted, commented, introduced themselves or offered help', d.emails), m => m.took_part),
     monthly(box('Thoughts and comments', d.thoughts + d.comments, `${n(d.thoughts)} ${d.thoughts === 1 ? 'thought' : 'thoughts'} and ${n(d.comments)} ${d.comments === 1 ? 'comment' : 'comments'}`), m => m.thoughts + m.comments));
   const head = (t, scope) => { const h = el('th', {}, t); h.scope = scope; return h; };
-  // The passbook, newest line first, with what was left after each line.
+  // The passbook: money in first, then each expense from the oldest to the newest, with what was left after each line.
   const came = d.money_in;
   let left = came.amount;
   const each = came.amount / came.payments; // every payment so far is the same amount. If that changes, the line leaves the price out
   const lines = d.money_out.map(o => [o.to, `${o.for}, ${month(o.on.slice(0, 7), 'long')}`, `−₹${n(o.amount)}`, left -= o.amount]);
   if (came.payments) lines.unshift(['Patrons', `${n(came.payments)} ${came.payments === 1 ? 'payment' : 'payments'}${Number.isInteger(each) ? ` of ₹${n(each)} each` : ''}, between ${days.formatRange(new Date(came.since), new Date(came.until)).replace(/\s*–\s*/, ' and ')}`, `+₹${n(came.amount)}`, came.amount]);
-  $('book').replaceChildren(...lines.reverse().map(([who, what, amount, rest]) => {
+  $('book').replaceChildren(...lines.map(([who, what, amount, rest]) => {
     const h = head('', 'row'); h.append(el('b', {}, who), el('small', {}, what));
     const cell = (name, t) => { const c = el('td', {}, t); c.dataset.name = name; return c; };
     return el('tr', {}, h, cell('Amount', amount), cell('Balance', `${rest < 0 ? '−' : ''}₹${n(Math.abs(rest))}`));
