@@ -7,16 +7,17 @@
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="./thinking.css?v=4">
-<link rel="stylesheet" href="./patrons.css?v=4">
-<link rel="stylesheet" href="./menu.css?v=4">
+<link rel="stylesheet" href="./thinking.css?v=5">
+<link rel="stylesheet" href="./patrons.css?v=5">
+<link rel="stylesheet" href="./menu.css?v=5">
+<link rel="expect" blocking="render" href="#page">
+<script src="./loading.js?v=5" data-patrons></script>
 </head>
 <body>
-<script src="./menu.js"></script>
-<script src="./loading.js"></script>
-<script src="./patron-shell.js"></script>
-<p class="pad" id="wait" role="status" style="margin:0">Loading…</p>
-<main id="page" hidden>
+<script src="./menu.js?v=5"></script>
+<script src="./patron-shell.js?v=5"></script>
+<p class="pad" id="wait" role="status" style="margin:0" hidden></p>
+<main id="page">
   <section class="up tall pad">
     <h1>Patronage beyond <em>money</em></h1>
     <p class="sub">You've already helped commission Daraz. Now help us make it. Pick what you care about and tell Simeen.</p>
@@ -68,8 +69,7 @@
     <section class="way full" id="who"><h2>Patrons who've offered to help</h2><div id="all"><script>shapes('names')</script></div></section>
   </div></section>
 </main>
-<script>showPage()</script>
-<script src="./patron-shell.js" data-end></script>
+<script src="./patron-shell.js?v=5" data-end></script>
 <script type="module">
 import { sb, el, problem } from './thinking.js';
 import { enter, ready, fail } from './patrons.js';

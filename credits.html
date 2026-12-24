@@ -7,16 +7,17 @@
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="./thinking.css?v=4">
-<link rel="stylesheet" href="./patrons.css?v=4">
-<link rel="stylesheet" href="./menu.css?v=4">
+<link rel="stylesheet" href="./thinking.css?v=5">
+<link rel="stylesheet" href="./patrons.css?v=5">
+<link rel="stylesheet" href="./menu.css?v=5">
+<link rel="expect" blocking="render" href="#page">
+<script src="./loading.js?v=5" data-patrons></script>
 </head>
 <body>
-<script src="./menu.js"></script>
-<script src="./loading.js"></script>
-<script src="./patron-shell.js"></script>
-<p class="pad" id="wait" role="status" style="margin:0">Loading…</p>
-<main id="page" hidden>
+<script src="./menu.js?v=5"></script>
+<script src="./patron-shell.js?v=5"></script>
+<p class="pad" id="wait" role="status" style="margin:0" hidden></p>
+<main id="page">
   <section class="up pad">
     <h1>Your <em>credit</em></h1>
     <div class="two">
@@ -33,8 +34,7 @@
     <p class="help"><b>Something not right?</b> Write to Simeen on <a href="https://wa.me/919899272513" target="_blank" rel="noopener">WhatsApp</a> or at <a href="mailto:simeen@deviatesociety.com">simeen@deviatesociety.com</a> and we'll fix it.</p>
   </section>
 </main>
-<script>showPage()</script>
-<script src="./patron-shell.js" data-end></script>
+<script src="./patron-shell.js?v=5" data-end></script>
 <script type="module">
 import { sb, el } from './thinking.js';
 import { enter, ready, fail, rupees } from './patrons.js';
