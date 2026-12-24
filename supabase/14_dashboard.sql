@@ -93,7 +93,7 @@ declare
 begin
   if not sees_dashboard() then return null; end if;
   return (
-    with payers as (  -- a patron is someone who has paid
+    with payers as (  -- everyone who has paid, one row per email
       select p.id, p.email, p.is_admin, min(c.payment_date) as since
       from patrons p join commission_payments c on c.patron_id = p.id group by p.id
     ),
@@ -110,7 +110,11 @@ begin
       from generate_series(greatest(v_month - interval '11 months', timestamp '2026-12-01'), v_month, interval '1 month') m
     )
     select jsonb_build_object(
-      'patrons', (select count(*) from payers),
+      -- Patrons are counted by the name on each payment, because some people paid for others with their own email.
+      -- The same name under the same email counts once. Capitals and extra spaces make no difference.
+      'patrons', (select count(distinct (c.patron_id, lower(regexp_replace(trim(coalesce(nullif(trim(c.payer_name), ''), p.full_name)), '\s+', ' ', 'g'))))
+        from commission_payments c join patrons p on p.id = c.patron_id),
+      'emails', (select count(*) from payers),
       'waitlist', (select count(*) from waitlist),
       'became_patrons', (select count(*) from waitlist w join payers y on y.email = w.email and y.since > w.joined_at),
       'months', (select jsonb_agg(jsonb_build_object(

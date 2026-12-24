@@ -106,11 +106,11 @@ function draw(d) {
   const now = d.months[0], name = month(now.month, 'long').split(' ')[0];
   const box = (title, value, about, of) => el('li', {}, el('h2', {}, title), el('p', { className: 'n' }, n(value), of && el('small', {}, ` of ${n(of)}`)), el('p', { className: 'd' }, about));
   $('nums').replaceChildren(
-    box('Patrons', d.patrons, 'Everyone who has paid for a commission'),
+    box('Patrons', d.patrons, `Counted by name. Between them they use ${n(d.emails)} emails to log in`),
     box('On the waitlist', d.waitlist, `${n(now.waitlist)} joined in ${name}`),
     box('Waitlist to patron', d.became_patrons, 'People who joined the waitlist and later paid'),
-    box('Patrons who logged in', now.logged_in, `Used the site while logged in during ${name}`, d.patrons),
-    box('Patrons who took part', now.took_part, `Posted, commented, introduced themselves or offered help in ${name}`, d.patrons),
+    box('Patrons who logged in', now.logged_in, `Used the site while logged in during ${name}`, d.emails),
+    box('Patrons who took part', now.took_part, `Posted, commented, introduced themselves or offered help in ${name}`, d.emails),
     box('Thoughts and comments', now.thoughts + now.comments, `Written by patrons in ${name}`));
   const list = (title, about, o, names = {}) => el('li', {}, el('h2', {}, title), el('p', { className: 'd' }, about),
     !Object.keys(o).length ? el('p', { className: 'd' }, 'None yet') : el('ul', { className: 'top5' }, Object.entries(o).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([k, v]) => el('li', {}, el('span', {}, names[k] || k), el('b', {}, n(v))))));
