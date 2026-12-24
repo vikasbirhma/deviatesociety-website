@@ -124,7 +124,7 @@ async function showAll() {
   if (error) return error;
   const topics = [...new Set([...Object.keys(TOPICS), ...data.map(r => r.topic)])].map(t => [t, data.filter(r => r.topic === t)]).filter(([, rows]) => rows.length);
   $('who').hidden = !topics.length;
-  $('all').replaceChildren(el('dl', { className: 'roll' }, topics.map(([t, rows]) => el('div', {}, el('dt', {}, name(t)), el('dd', {}, rows.map(r => el('span', {}, r.first_name)))))));
+  $('all').replaceChildren(el('dl', { className: 'tags' }, topics.map(([t, rows]) => el('div', {}, el('dt', {}, name(t)), el('dd', {}, rows.map(r => el('span', {}, r.first_name)))))));
 }
 
 const [mine, failed] = await Promise.all([sb.rpc('my_interests'), showAll()]);
