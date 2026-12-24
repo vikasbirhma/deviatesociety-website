@@ -127,7 +127,7 @@ function draw(d) {
   // A box with its months below the total, up to the latest twelve.
   const monthly = (li, count) => { li.append(rows(d.months.map(m => [month(m.month, 'long'), count(m)]))); return li; };
   const days = new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'long', year: 'numeric' });
-  const patrons = box('Patrons', d.patrons, `Counted by name. Between them they use ${n(d.emails)} emails to log in`);
+  const patrons = box('Patrons', d.patrons, `Counted by unique name. Between them they use ${n(d.emails)} emails to log in`);
   if (d.patron_days.length) {
     const most = Math.max(...d.patron_days.map(p => p.joined)), date = p => new Date(p.day + 'T12:00:00+05:30');
     patrons.append(el('p', { className: 'd when' }, `New patrons each day, ${days.formatRange(date(d.patron_days[0]), date(d.patron_days.at(-1)))}`),
