@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Weekly update · Deviate Society</title>
-<meta name="description" content="Choose whether you get the weekly update about the current commission.">
+<title>Weekly emails · Deviate Society</title>
+<meta name="description" content="Choose whether you get our weekly emails.">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -33,9 +33,9 @@
     <a id="acct" href="./account.html"><span class="wide">Patron login</span><span class="slim">Login</span></a></nav>
   </div>
   <script src="./menu.js"></script>
-  <div class="col thought"><h1 id="h">Stop the weekly update?</h1>
-    <p id="p" role="status" style="margin:16px 0 24px;font-size:19px;line-height:1.6">You will no longer get the weekly email on how the current commission is going. You stay on the waitlist, and we'll still tell you when a new commission opens.</p>
-    <div class="acts"><button class="btn" id="b">Stop the weekly update</button><a class="lk" href="./thinking-aloud.html">Read our thoughts</a></div></div>
+  <div class="col thought"><h1 id="h">Stop our weekly emails?</h1>
+    <p id="p" role="status" style="margin:16px 0 24px;font-size:19px;line-height:1.6">You will no longer get our weekly emails. Everything else stays the same: your place on the waitlist or as a patron, login codes, and the email that tells you a new commission has opened.</p>
+    <div class="acts"><button class="btn" id="b">Stop the weekly emails</button><a class="lk" href="./thinking-aloud.html">Read our thoughts</a></div></div>
 </section>
 
 <footer>
@@ -47,21 +47,21 @@
   <p class="flegal">© 2026 H3i Technologies Private Limited</p>
 </footer>
 <script type="module">
-// Opened from the link at the bottom of the weekly update: weekly-updates.html?key=... Needs supabase/12_weekly_updates_on_off.sql.
+// Opened from the link at the bottom of our weekly emails, for patrons and the waitlist: weekly-updates.html?key=... Needs supabase/12_email_notifications_permission.sql.
 // It waits for a press, because some mail programs open every link in an email by themselves.
 import { sb } from './thinking.js';
 const $ = id => document.getElementById(id), key = new URLSearchParams(location.search).get('key'), mail = 'simeen@deviatesociety.com';
 let on = false; // what the button does next: false = stop, true = start again
 const say = (h, p) => { $('h').textContent = h; $('p').textContent = p; };
-if (!/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(key || '')) { say('This link is incomplete', `Please open the link in the email again, or write to ${mail} and we'll stop the weekly update for you.`); $('b').hidden = true; }
+if (!/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(key || '')) { say('This link is incomplete', `Please open the link in the email again, or write to ${mail} and we'll stop the weekly emails for you.`); $('b').hidden = true; }
 $('b').addEventListener('click', async () => {
   $('b').disabled = true;
-  const { data, error } = await sb.rpc('set_waitlist_updates', { p_key: key, p_on: on });
+  const { data, error } = await sb.rpc('set_email_permission', { p_key: key, p_allowed: on });
   $('b').disabled = false;
   if (error || !data) return say("That didn't work", `Please try again, or write to ${mail} and we'll do it for you.`);
-  if (on) say('The weekly update is back on', "You'll get an email each week on how the current commission is going.");
-  else say("You won't get the weekly update any more", "You're still on the waitlist, and we'll tell you when a new commission opens. To change your mind, use the button below.");
-  on = !on; $('b').textContent = on ? 'Send it to me again' : 'Stop the weekly update';
+  if (on) say('The weekly emails are back on', "You'll hear from us once a week.");
+  else say("You won't get our weekly emails any more", "We'll still tell you when a new commission opens. To change your mind, use the button below.");
+  on = !on; $('b').textContent = on ? 'Send them to me again' : 'Stop the weekly emails';
 });
 </script>
 </body>
