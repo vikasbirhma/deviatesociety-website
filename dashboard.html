@@ -13,15 +13,16 @@
 <style>
 .nums{list-style:none;margin:0;padding:0;display:grid;gap:20px}
 .nums li{background:var(--card);border-radius:20px;padding:clamp(20px,2.4vw,30px)}
-.nums h2{font:600 var(--t-text)/1.4 var(--f)}
+.nums h3{margin:0;font:600 var(--t-text)/1.4 var(--f)}
 .nums .n{margin:10px 0 0;font:400 clamp(48px,6vw,76px)/1 var(--s);font-variant-numeric:tabular-nums}
 .nums .n small{font-size:.42em;color:var(--mute)}
 .nums .d{margin:10px 0 0;font-size:var(--t-text);color:var(--mute)}
-.by,.seen{margin-top:clamp(36px,6vh,56px)}
+.by,.seen{margin-top:clamp(44px,7vh,68px)}.by:first-child,#shapes+.by{margin-top:0}
+.about{margin:6px 0 0;font-size:var(--t-lead);color:var(--mute);max-width:44em}.seen .about{margin-top:12px}.by .nums{margin-top:18px}
 .seen .side h2{font-size:var(--h-box)}.seen select{min-height:44px;padding:8px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--field);color:var(--ink);font:var(--t-text)/1.4 var(--f)}
 .seen .acts{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
 .seen .nums{margin-top:18px}.seen .full{grid-column:1/-1}
-@media(min-width:861px){.nums{grid-template-columns:repeat(6,minmax(0,1fr))}.nums>li{grid-column:span 2}.nums>li:nth-last-child(n+4){grid-column:span 3}.nums>.full{grid-column:1/-1}}
+@media(min-width:861px){.nums{grid-template-columns:repeat(6,minmax(0,1fr))}.nums>li{grid-column:span 2}.nums>li:nth-last-child(n+4),#nums>li{grid-column:span 3}.nums>.full{grid-column:1/-1}}
 .top5{margin:14px 0 0;padding:0;list-style:none}.nums .top5 li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-radius:0;background:none;border-top:1.5px dashed var(--rule);font-size:var(--t-text);overflow-wrap:anywhere}
 .top5 b{white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums}
 .how{margin:14px 0 0;font-size:var(--t-text);color:var(--mute);max-width:44em}.how a{color:var(--ink);text-underline-offset:4px}
@@ -31,7 +32,7 @@ table{width:100%;border-collapse:collapse;font-size:var(--t-text);font-variant-n
 th,td{padding:14px 0 14px 20px;text-align:right;vertical-align:bottom}th:first-child{padding-left:0;text-align:left;white-space:nowrap}
 thead th{font-weight:500;color:var(--mute)}tbody th{font-weight:600}tbody tr{border-top:1.5px dashed var(--rule)}
 .book tbody th{font-weight:400;white-space:normal}.book b{font-weight:600}.book small{display:block;font-size:var(--t-text);color:var(--mute)}.book td{vertical-align:top;white-space:nowrap}
-@media(max-width:860px){.nums{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}#nums>li:last-child,#visits>li:nth-child(n+3){grid-column:1/-1}}
+@media(max-width:860px){.nums{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}#doing>li:last-child,#visits>li:nth-child(n+3){grid-column:1/-1}}
 @media(max-width:430px){.nums li{padding:18px}.nums{gap:12px}}
 @media(max-width:1120px){
   .months thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -59,17 +60,26 @@ thead th{font-weight:500;color:var(--mute)}tbody th{font-weight:600}tbody tr{bor
   </div></section>
   <div class="seam" aria-hidden="true"><svg><rect width="100%" height="100%" fill="url(#kantha)"/></svg></div>
   <section class="under pad">
-    <ul class="nums" id="nums"><script>shapes('numbers')</script></ul>
-    <div class="by" id="money" hidden><h2>Passbook</h2>
+    <ul class="nums" id="shapes"><script>shapes('numbers')</script></ul>
+    <div class="by" id="money" hidden><h2>Where the money goes</h2>
+      <p class="about">What patrons paid in, what it was spent on, and what is left.</p>
       <div class="tbl book"><table><thead><tr><th scope="col">Money in and out</th><th scope="col">Amount</th><th scope="col">Balance</th></tr></thead><tbody id="book"></tbody></table></div>
       <p class="how">To add a line when money is spent, open Supabase, go to Table Editor, <b>passbook</b>, and choose Insert row.</p></div>
+    <div class="by" id="people" hidden><h2>Who is with us</h2>
+      <p class="about">Patrons have paid for a commission. People on the waitlist want to join the next one.</p>
+      <ul class="nums" id="nums"></ul></div>
+    <div class="by" id="active" hidden><h2>What patrons do here</h2>
+      <p class="about">All time, since the website opened.</p>
+      <ul class="nums" id="doing"></ul></div>
     <div class="seen" id="seen" hidden>
       <div class="side"><h2>Visitors on the website</h2><div class="acts"><select id="which" aria-label="Month" hidden></select><button type="button" class="btn" id="add">Add Umami numbers</button><input type="file" id="file" accept=".csv,.gz" multiple hidden></div></div>
+      <p class="about">How many people came in a month, and how they found us.</p>
       <p id="said" role="status"></p>
       <ul class="nums" id="visits"></ul>
       <p class="how">On the 1st of each month, open <a href="https://cloud.umami.is" target="_blank" rel="noopener">Umami</a>, go to Settings, Data, Export, and choose <b>website_event.csv</b> here. The file is added up on your device, and only the totals are saved.</p>
     </div>
     <div class="by" id="by" hidden><h2>Month by month</h2>
+      <p class="about">The same numbers side by side, to see what is growing.</p>
       <div class="tbl months"><table><thead><tr id="cols"></tr></thead><tbody id="rows"></tbody></table></div></div>
   </section>
 </main>
@@ -113,18 +123,19 @@ else {
 
 function draw(d) {
   const now = d.months[0], name = month(now.month, 'long').split(' ')[0];
-  const box = (title, value, about, of) => el('li', {}, el('h2', {}, title), el('p', { className: 'n' }, n(value), of && el('small', {}, ` of ${n(of)}`)), el('p', { className: 'd' }, about));
-  const list = (title, about, pairs) => el('li', {}, el('h2', {}, title), el('p', { className: 'd' }, about), !pairs.length ? el('p', { className: 'd' }, 'None yet') :
+  const box = (title, value, about, of) => el('li', {}, el('h3', {}, title), el('p', { className: 'n' }, n(value), of && el('small', {}, ` of ${n(of)}`)), el('p', { className: 'd' }, about));
+  const list = (title, about, pairs) => el('li', {}, el('h3', {}, title), el('p', { className: 'd' }, about), !pairs.length ? el('p', { className: 'd' }, 'None yet') :
     el('ul', { className: 'top5' }, pairs.slice(0, 6).map(([k, v]) => el('li', {}, el('span', {}, k), el('b', {}, n(v))))));
   const most = (o, names = {}) => Object.entries(o).sort((a, b) => b[1] - a[1]).map(([k, v]) => [names[k] || k, v]);
   $('nums').replaceChildren(
     box('Patrons', d.patrons, `Counted by name. Between them they use ${n(d.emails)} emails to log in`),
-    box('On the waitlist', d.waitlist, `${n(now.waitlist)} joined in ${name}`),
+    box('On the waitlist', d.waitlist, `${n(now.waitlist)} joined in ${name}`));
     // d.became_patrons (joined the waitlist, then paid) is ready for when the next commission opens.
-    // All time here; the table below has the months.
-    box('Patrons who logged in', d.logged_in, 'All time, each patron counted once', d.emails),
-    box('Patrons who took part', d.took_part, 'All time, each patron counted once. Posted, commented, introduced themselves or offered help', d.emails),
-    box('Thoughts and comments', d.thoughts + d.comments, `All time, by patrons: ${n(d.thoughts)} ${d.thoughts === 1 ? 'thought' : 'thoughts'} and ${n(d.comments)} ${d.comments === 1 ? 'comment' : 'comments'}`));
+  // All time here; the table at the end has the months.
+  $('doing').replaceChildren(
+    box('Patrons who logged in', d.logged_in, 'Each patron counted once', d.emails),
+    box('Patrons who took part', d.took_part, 'Posted, commented, introduced themselves or offered help', d.emails),
+    box('Thoughts and comments', d.thoughts + d.comments, `${n(d.thoughts)} ${d.thoughts === 1 ? 'thought' : 'thoughts'} and ${n(d.comments)} ${d.comments === 1 ? 'comment' : 'comments'}`));
   const head = (t, scope) => { const h = el('th', {}, t); h.scope = scope; return h; };
   // The passbook, newest line first, with what was left after each line.
   const days = new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'long', year: 'numeric' });
@@ -140,7 +151,7 @@ function draw(d) {
   $('money').hidden = !lines.length;
   const show = v => $('visits').replaceChildren(...v ? [
     box('Visitors', v.visitors, `Opened ${n(v.views)} ${v.views === 1 ? 'page' : 'pages'}, up to ${new Date(v.until).toLocaleDateString('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'long' })}`),
-    el('li', {}, el('h2', {}, 'Waitlist sign-up rate'), el('p', { className: 'n' }, rate(v)), el('p', { className: 'd' }, `${n(v.joined)} joined while these visits were counted`)),
+    el('li', {}, el('h3', {}, 'Waitlist sign-up rate'), el('p', { className: 'n' }, rate(v)), el('p', { className: 'd' }, `${n(v.joined)} joined while these visits were counted`)),
     list('Where they came from', 'Number of visitors', most(v.sources)),
     list('Pages they opened', 'Number of visitors', most(v.pages, PAGES)),
     list('Home page buttons', 'Number of clicks', most(v.clicks)),
@@ -153,7 +164,8 @@ function draw(d) {
   const cols = [['visitors', 'Visitors'], ['waitlist', 'Joined the waitlist'], ['rate', 'Sign-up rate'], ['logged_in', 'Patrons who logged in'], ['took_part', 'Patrons who took part'], ['thoughts', 'Thoughts'], ['comments', 'Comments'], ['introductions', 'Introductions'], ['offers', 'Offers to help']];
   $('cols').replaceChildren(head('Month', 'col'), ...cols.map(c => head(c[1], 'col')));
   $('rows').replaceChildren(...d.months.map(m => el('tr', {}, head(month(m.month, 'long'), 'row'), cols.map(([k, t]) => { const c = el('td', {}, k === 'rate' ? m[k] : m[k] === null ? '–' : n(m[k])); c.dataset.name = t; return c; }))));
-  $('by').hidden = false;
+  $('shapes')?.remove();
+  $('people').hidden = $('active').hidden = $('by').hidden = false;
 }
 </script>
 </body>
