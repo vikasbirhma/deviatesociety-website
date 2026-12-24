@@ -1,5 +1,6 @@
 -- Deviate Society: "Thinking aloud" (thoughts, conversations and comments)
 -- Run once in Supabase: SQL Editor > New query > paste > Run. Safe to re-run.
+-- If you ever run it again, run 10_thought_photos.sql again after it.
 -- Needs 01_schema.sql, and Simeen's own row in patrons.
 --
 -- Everyone can read. Patrons can comment, reply and start conversations.

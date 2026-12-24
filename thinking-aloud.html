@@ -43,25 +43,19 @@
 
 <main class="low pad">
   <p class="intro" id="lede">Simeen or any patron can start a conversation, and everyone is welcome to read.</p>
-  <!-- Patrons can write right here. Visitors never see this. -->
-  <form class="say" id="say" hidden novalidate>
-    <h2><label for="sayB" id="sayH"></label></h2>
-    <p class="meta" id="sayT" hidden></p>
-    <textarea id="sayB" maxlength="100000"></textarea>
-    <p class="msg" id="sayM" role="alert"></p>
-    <div class="acts"><button class="btn" id="sayP" disabled>Post your thought</button><a class="lk q" id="sayMore" href="./write.html">Add a title</a><p class="meta" id="sayN"></p></div>
-  </form>
+  <!-- For patrons only. The button opens the pop-up in post.js. -->
+  <section class="ask" id="ask" hidden><h2 id="askH"></h2><button type="button" class="btn" id="post" disabled>Post your thought</button></section>
   <div class="drafts" id="drafts" hidden><h2>Your drafts</h2><ul class="list" id="draftList"></ul></div>
-  <div class="tabs" id="tabs" role="group" aria-label="Whose thoughts to show"><button type="button" aria-pressed="true" data-who="all">Everyone</button><button type="button" aria-pressed="false" data-who="simeen">Simeen</button><button type="button" aria-pressed="false" data-who="patrons">Patrons</button></div>
-  <!-- Placeholder rows, replaced by the real list as soon as the first thought is live. -->
-  <ul class="list" id="list">
-    <li><div class="row"><span>00 Dec</span><b>Why am I telling you all this?</b><span class="n">0 comments</span></div></li>
-    <li><div class="row"><span>00 Dec</span><b>Should we raise money from investors, or stay funded by patrons?</b><span class="n">0 comments</span></div></li>
-    <li><div class="row"><span>00 Dec</span><b>How do we make patrons feel like patrons?</b><span class="n">0 comments</span></div></li>
-    <li><div class="row"><span>00 Dec</span><b>Daraz, as it is being made</b><span class="n">0 comments</span></div></li>
+  <div class="tabs" id="tabs" role="group" aria-label="Whose thoughts to show"><button type="button" aria-pressed="true" data-who="all">Everyone</button><button type="button" aria-pressed="false" data-who="simeen">Simeen</button></div>
+  <!-- Placeholders, replaced by the real thoughts as soon as the first one is live. -->
+  <ul class="tiles" id="list">
+    <li class="tile big"><p class="when">Simeen · 00 Dec</p><h3>Why am I telling you all this?</h3><div class="ft"><span>0 comments</span></div></li>
+    <li class="tile big"><p class="when">Simeen · 00 Dec</p><h3>Should we raise money from investors, or stay funded by patrons?</h3><div class="ft"><span>0 comments</span></div></li>
+    <li class="tile small"><p class="when">Simeen · 00 Dec</p><h3>How do we make patrons feel like patrons?</h3><div class="ft"><span>0 comments</span></div></li>
+    <li class="tile small"><p class="when">Simeen · 00 Dec</p><h3>Daraz, as it is being made</h3><div class="ft"><span>0 comments</span></div></li>
   </ul>
   <p class="none" id="none" role="status"></p>
-  <button class="lk more" id="older" hidden>Show older thoughts</button>
+  <a class="btn more" id="all" href="./all-thoughts.html" hidden>See all thoughts</a>
   <div class="foot" id="foot">
     <p id="rules">Only patrons can comment or start a conversation. Join the waitlist to become one when the next commission opens.</p>
     <a class="btn" id="act" href="./waitlist.html">Join the waitlist</a>
@@ -77,72 +71,31 @@
   <p class="flegal">© 2026 H3i Technologies Private Limited</p>
 </footer>
 <script type="module">
-import { sb, getMe, el, day, plural, problem } from './thinking.js';
-const $ = id => document.getElementById(id), PAGE = 20;
-const short = (s, n = 140) => { s = s.replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n).replace(/\s+\S*$/, '') + '…' : s; };
-function row(t) {
-  const note = [t.author, t.pinned && 'Pinned', t.minutes > 2 && `${t.minutes} min read`].filter(Boolean).join(' · ');
-  return el('li', {}, el('a', { className: 'row', href: `./thought.html?id=${t.id}` },
-    el('span', {}, day(t.published_at)), el('b', {}, t.title || short(t.excerpt), note && el('small', {}, note)),
-    el('span', { className: 'n' }, plural(t.comments, 'comment'))));
-}
-const all = [], placeholders = [...$('list').children]; // placeholder rows stay until the first real thought
-let who = 'all', limit = PAGE, done = false, failed = false;
-const mine = t => who === 'all' || t.by_admin === (who === 'simeen');
+import { sb, getMe, el, day, plural, short, feed, tile, tabs } from './thinking.js';
+import { postBox } from './post.js';
+const $ = id => document.getElementById(id), get = feed(), placeholders = [...$('list').children];
+const SHOWN = 5; // two big ones, then three small
+let who = 'all', signedIn = false;
 async function show() {
-  const asked = who; $('older').disabled = true;
-  // Fetch until there is one more than fits, so we know whether to offer older ones.
-  while (!done && !failed && all.filter(mine).length <= limit) {
-    const { data, error } = await sb.rpc('list_thoughts', { p_limit: 100, p_offset: all.length });
-    if (error) { failed = true; break; }
-    all.push(...data); done = data.length < 100;
-  }
-  $('older').disabled = false;
+  const asked = who, { items, done, error } = await get(who, SHOWN + 1);
   if (asked !== who) return;
-  const found = all.filter(mine);
-  $('list').replaceChildren(...(all.length ? found.slice(0, limit).map(row) : who === 'patrons' ? [] : placeholders));
-  $('list').hidden = !$('list').children.length;
-  $('none').textContent = !$('list').hidden ? '' : who === 'patrons' ? 'No patron has started a conversation yet.' : 'Simeen has not posted a thought yet.';
-  $('older').hidden = found.length <= limit;
+  $('list').replaceChildren(...(items.length ? items.slice(0, SHOWN).map((t, i) => tile(t, i < 2 ? 'big' : 'small', signedIn)) : placeholders));
+  $('none').textContent = error && !items.length ? 'The thoughts didn\'t load. Please refresh.' : '';
+  $('all').hidden = items.length <= SHOWN;
+  $('all').textContent = `See all ${done ? plural(items.length, 'thought') : 'thoughts'}${who === 'simeen' ? ' by Simeen' : ''}`;
+  $('all').href = './all-thoughts.html' + (who === 'simeen' ? '?who=simeen' : '');
 }
-$('older').addEventListener('click', () => { limit += PAGE; show(); });
-$('tabs').addEventListener('click', e => {
-  const b = e.target.closest('button'); if (!b) return;
-  who = b.dataset.who; limit = PAGE;
-  for (const x of $('tabs').children) x.setAttribute('aria-pressed', x === b);
-  show();
-});
+tabs($('tabs'), who, w => { who = w; show(); });
 show();
 
-// The box for patrons. It opens straight away for anyone who logged in on this device, and goes again if they turn out to be signed out.
-const ASK = ['What would you ask the artists?', 'What made you say yes to a piece you had not seen?', 'What should Deviate Society do next?', 'What does being a patron mean to you?', 'What would you do differently if you were Simeen?'];
-function openBox(name) {
-  $('sayH').textContent = `What's on your mind, ${name}?`; $('sayN').textContent = `Everyone will see this as from ${name}.`;
-  $('say').hidden = false; $('foot').hidden = $('lede').hidden = true; // the box says it better, and sits higher without the line above
-}
-$('sayB').placeholder = ASK[Math.floor(Math.random() * ASK.length)];
-try { const n = localStorage.getItem('ds-name'); if (n && localStorage.getItem('sb-akekeyjspwqulnjrsopk-auth-token')) openBox(n); } catch {}
+// Shown straight away to anyone who logged in on this device, and taken away again if they turn out to be signed out.
+function openAsk(name) { $('askH').textContent = `What's on your mind, ${name}?`; $('ask').hidden = false; $('foot').hidden = $('lede').hidden = true; }
+try { const n = localStorage.getItem('ds-name'); if (n && localStorage.getItem('sb-akekeyjspwqulnjrsopk-auth-token')) openAsk(n); } catch {}
 const me = await getMe();
 if (me.role) {
-  openBox(me.name); $('sayP').disabled = false;
-  if (me.role === 'admin') { $('sayMore').textContent = 'Add a title or photo, or save a draft'; $('sayB').placeholder = 'What are you thinking about?'; }
-  // Shares its copy on this device with write.html, so words carry over between the two pages.
-  const key = `ds-writing-${me.role}-new`; let title = '';
-  const keep = () => { try { localStorage.setItem(key, JSON.stringify({ title, body: $('sayB').value })); } catch {} };
-  try { const k = JSON.parse(localStorage.getItem(key)); if (k) { title = k.title || ''; if (!$('sayB').value) $('sayB').value = k.body || ''; } } catch {}
-  if (title) { $('sayT').textContent = `Title: ${title}`; $('sayT').hidden = false; $('sayMore').textContent = 'Change the title'; }
-  if ($('sayB').value) keep();
-  $('sayB').addEventListener('input', keep);
-  $('say').addEventListener('submit', async e => {
-    e.preventDefault(); $('sayM').textContent = '';
-    if (!$('sayB').value.trim()) { $('sayM').textContent = 'Please write something first.'; return $('sayB').focus(); }
-    $('sayP').disabled = true;
-    const { data, error } = await sb.rpc('save_thought', { p_id: null, p_title: title, p_body: $('sayB').value, p_publish: true });
-    if (error) { $('sayM').textContent = problem(error); $('sayP').disabled = false; return; }
-    try { localStorage.removeItem(key); } catch {}
-    location.href = `./thought.html?id=${data}`;
-  });
-} else { $('say').hidden = true; $('foot').hidden = $('lede').hidden = false; }
+  openAsk(me.name); $('post').onclick = postBox(me); $('post').disabled = false;
+  signedIn = true; show();
+} else { $('ask').hidden = true; $('foot').hidden = $('lede').hidden = false; }
 if (me.role === 'admin') {
   const { data } = await sb.rpc('my_drafts');
   if (data?.length) {

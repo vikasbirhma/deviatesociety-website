@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>All thoughts · Deviate Society</title>
+<meta name="description" content="Deviate Society is being built in public. Every thought from Simeen and patrons, newest first.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="./thinking.css">
+<link rel="stylesheet" href="./menu.css">
+</head>
+<body>
+<section class="page allhead pad">
+  <div class="bar">
+    <a class="logo" href="./">Deviate Society</a>
+    <nav class="menu" aria-label="Main"><a href="./thinking-aloud.html" aria-current="true">Thinking aloud</a>
+    <a id="acct" href="./account.html"><span class="wide">Patron login</span><span class="slim">Login</span></a></nav>
+  </div>
+  <script src="./menu.js"></script>
+  <div class="title"><h1>All <em>thoughts</em></h1><button type="button" class="btn" id="post" hidden disabled>Post your thought</button></div>
+  <div class="tabs" id="tabs" role="group" aria-label="Whose thoughts to show"><button type="button" data-who="all">Everyone</button><button type="button" data-who="simeen">Simeen</button></div>
+</section>
+<main class="low pad">
+  <div id="months"></div>
+  <p class="none" id="none" role="status">Loading…</p>
+  <button type="button" class="btn more" id="older" hidden>Show older thoughts</button>
+  <div class="foot" id="foot">
+    <p>Anyone can read. Patrons can write and comment. Join the waitlist to become one when the next commission opens.</p>
+    <a class="btn" href="./waitlist.html">Join the waitlist</a>
+  </div>
+</main>
+
+<footer>
+  <div class="fcols">
+    <div><a class="logo" href="./">Deviate Society</a><p class="ftag">Art commissioned by commoners.</p></div>
+    <nav aria-labelledby="fExplore"><p id="fExplore">Explore</p><a href="./">Home</a><a href="./thinking-aloud.html">Thinking aloud</a><a href="./daraz.html">Daraz</a><a href="./waitlist.html">Join the waitlist</a><a id="fAcc" href="./account.html">Patron login</a></nav>
+    <nav aria-labelledby="fHello"><p id="fHello">Say hello</p><a href="mailto:simeenkaleem@gmail.com">Email Simeen</a><a href="https://simeenkaleem.substack.com/" target="_blank" rel="noopener">Simeen's Substack</a><a href="https://www.instagram.com/simeenkaleem/" target="_blank" rel="noopener">Simeen's Instagram</a></nav>
+  </div>
+  <p class="flegal">© 2026 H3i Technologies Private Limited</p>
+</footer>
+<script type="module">
+import { getMe, el, feed, tile, tabs } from './thinking.js';
+import { postBox } from './post.js';
+const $ = id => document.getElementById(id), PAGE = 20, get = feed();
+let who = new URLSearchParams(location.search).get('who') === 'simeen' ? 'simeen' : 'all', limit = PAGE, signedIn = false;
+const month = t => t.pinned ? 'Pinned' : new Date(t.published_at).toLocaleDateString('en-IN', { timeZone: 'Asia/Kolkata', month: 'long', year: 'numeric' });
+async function show() {
+  const asked = who; $('older').disabled = true;
+  const { items, error } = await get(who, limit + 1);
+  $('older').disabled = false;
+  if (asked !== who) return;
+  // Pinned thoughts come first, and then one group for each month.
+  const groups = new Map();
+  for (const t of items.slice(0, limit)) groups.set(month(t), [...groups.get(month(t)) || [], t]);
+  $('months').replaceChildren(...[...groups].map(([name, ts]) => el('section', {}, el('h2', {}, name), el('ul', { className: 'tiles' }, ts.map(t => tile(t, 'row', signedIn))))));
+  $('none').textContent = error ? 'Some thoughts didn\'t load. Please refresh.' : items.length ? '' : who === 'simeen' ? 'Simeen has not posted a thought yet.' : 'The first thought is on its way.';
+  $('older').hidden = items.length <= limit;
+}
+$('older').onclick = async () => {
+  const seen = limit; limit += PAGE; await show();
+  document.querySelectorAll('#months h3 a')[seen]?.focus(); // carry on from the first one that is new
+};
+tabs($('tabs'), who, w => { who = w; limit = PAGE; history.replaceState(null, '', who === 'simeen' ? '?who=simeen' : location.pathname); show(); });
+show();
+
+let known = false;
+try { known = localStorage.getItem('ds-name') && localStorage.getItem('sb-akekeyjspwqulnjrsopk-auth-token'); } catch {}
+const patron = yes => { $('post').hidden = !yes; $('foot').hidden = yes; };
+patron(!!known);
+const me = await getMe();
+patron(!!me.role);
+if (me.role) { $('post').onclick = postBox(me); $('post').disabled = false; signedIn = true; show(); }
+</script>
+</body>
+</html>

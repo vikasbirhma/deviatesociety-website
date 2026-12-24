@@ -34,10 +34,11 @@
   <article class="col thought" id="thought" aria-live="polite"><p class="meta">Loading…</p></article>
 </section>
 <section class="talk pad" id="talk" hidden><div class="col">
-  <h2 id="count"></h2>
   <div id="box"></div>
+  <h2 id="count"></h2>
   <div id="comments"></div>
-  <p class="end"><a class="lk" href="./thinking-aloud.html">Back to all thoughts</a></p>
+  <div id="join"></div>
+  <div class="end" id="end" hidden></div>
 </div></section>
 
 <footer>
@@ -49,12 +50,13 @@
   <p class="flegal">© 2026 H3i Technologies Private Limited</p>
 </footer>
 <script type="module">
-import { sb, getMe, el, linked, day, plural, photoUrl, problem, loginLink } from './thinking.js';
+import { sb, getMe, el, linked, day, plural, photoUrl, problem, loginLink, short } from './thinking.js';
+import { postBox } from './post.js';
 const $ = id => document.getElementById(id);
 const id = Number(new URLSearchParams(location.search).get('id'));
 let me = { role: null }, t;
 
-const back = () => el('a', { className: 'lk', href: './thinking-aloud.html' }, 'Back to all thoughts');
+const back = () => el('a', { className: 'lk', href: './all-thoughts.html' }, 'Back to all thoughts');
 const words = s => s.split(/\n\s*\n/).map(p => el('p', {}, linked(p)));
 
 // "Remove" asks once more on the same button before doing anything.
@@ -71,34 +73,36 @@ function removeButton(run) {
 }
 
 function drawThought() {
-  const short = !t.title && t.body.length <= 280;
+  const brief = !t.title && t.body.length <= 280;
+  const photos = t.photos || (t.photo_path ? [t.photo_path] : []);
   document.title = (t.title || t.body.slice(0, 60)) + ' · Deviate Society';
-  const share = el('button', { type: 'button', className: 'lk' }, 'Share');
+  const share = el('button', { type: 'button', className: 'lk q' }, 'Share');
   share.onclick = async () => {
     if (navigator.share) return navigator.share({ title: document.title, url: location.href }).catch(() => {});
     try { await navigator.clipboard.writeText(location.href); share.textContent = 'Link copied'; } catch { share.textContent = location.href; }
   };
-  const acts = [t.published_at && share];
+  const acts = [];
   if (t.mine) acts.push(el('a', { className: 'lk q', href: `./write.html?id=${t.id}` }, 'Edit'));
   if (me.role === 'admin' && t.published_at) {
     const pin = el('button', { type: 'button', className: 'lk q' }, t.pinned ? 'Unpin' : 'Pin to the top');
     pin.onclick = async () => { pin.disabled = true; const { error } = await sb.rpc('pin_thought', { p_id: id, p_pinned: !t.pinned }); if (error) { pin.disabled = false; pin.textContent = problem(error); } else load(); };
     acts.push(pin);
   }
-  if (t.mine || me.role === 'admin') acts.push(removeButton(async () => { const r = await sb.rpc('remove_thought', { p_id: id }); if (!r.error) location.href = './thinking-aloud.html'; return r; }));
+  if (t.mine || me.role === 'admin') acts.push(removeButton(async () => { const r = await sb.rpc('remove_thought', { p_id: id }); if (!r.error) location.href = './all-thoughts.html'; return r; }));
   $('thought').replaceChildren(...[back(),
-    t.title ? el('h1', {}, t.title) : short ? el('h1', { className: 'short' }, linked(t.body)) : '',
-    el('p', { className: 'meta' }, [t.author, t.published_at ? day(t.published_at) : 'Draft', t.edited && 'edited'].filter(Boolean).join(' · ')),
-    t.photo_path && el('img', { src: photoUrl(t.photo_path), alt: t.photo_alt || '' }),
-    !short && el('div', { className: 'words' }, words(t.body)),
-    el('div', { className: 'acts' }, acts)].filter(Boolean));
+    t.title ? el('h1', {}, t.title) : brief ? el('h1', { className: 'short' }, linked(t.body)) : '',
+    el('p', { className: 'meta' }, [t.author, t.published_at ? day(t.published_at) : 'Draft', t.edited && 'edited'].filter(Boolean).join(' · '), t.published_at && ' · ', t.published_at && share),
+    !brief && el('div', { className: 'words' }, words(t.body)),
+    photos.length && el('div', { className: photos.length > 1 ? 'photos many' : 'photos' }, photos.map((p, i) => el('a', { href: photoUrl(p), target: '_blank', rel: 'noopener' },
+      el('img', { src: photoUrl(p), alt: t.photo_alt || `Photo ${photos.length > 1 ? `${i + 1} of ${photos.length} ` : ''}from ${t.author}` })))),
+    acts.length && el('div', { className: 'acts' }, acts)].filter(Boolean));
 }
 
 // One form for a new comment, a reply or an edit.
-function form({ label, button, value = '', save, cancel }) {
-  const area = el('textarea', { value, maxLength: 20000, required: true }), msg = el('p', { className: 'msg', role: 'alert' });
+function form({ label, button, value = '', hint = '', card = false, save, cancel }) {
+  const area = el('textarea', { value, placeholder: hint, maxLength: 20000, required: true }), msg = el('p', { className: 'msg', role: 'alert' });
   const send = el('button', { className: 'btn' }, button);
-  const f = el('form', { className: 'say' }, el('label', {}, label, area), msg,
+  const f = el('form', { className: card ? 'say card' : 'say' }, el('label', {}, card ? el('span', { className: 'big' }, label) : label, area), msg,
     el('div', { className: 'acts' }, send, cancel && el('button', { type: 'button', className: 'lk q', onclick: cancel }, 'Cancel')));
   f.onsubmit = async e => {
     e.preventDefault();
@@ -140,12 +144,11 @@ function drawComments() {
   $('talk').hidden = !t.published_at;
   const live = t.comments.filter(c => !c.removed).length;
   $('count').textContent = live ? plural(live, 'comment') : 'No comments yet';
-  $('box').replaceChildren(me.role
-    ? form({ label: `Comment as ${me.name}`, button: 'Post comment', save: b => sb.rpc('add_comment', { p_thought: id, p_body: b }) })
-    : el('div', { className: 'join' }, el('p', {}, 'Anyone can read. Patrons can comment. Join the waitlist to be there when the next commission opens.'),
-        el('div', { className: 'acts' }, el('a', { className: 'btn', href: './waitlist.html' }, 'Join the waitlist'), el('a', { className: 'lk', href: loginLink() }, 'Patron login'))));
+  // Patrons get the box to write in first. Visitors read first, and are invited after the last comment.
+  $('box').replaceChildren(...me.role ? [form({ label: `What do you think, ${me.name}?`, hint: 'Agree, disagree, or ask something back', button: 'Post comment', card: true, save: b => sb.rpc('add_comment', { p_thought: id, p_body: b }) })] : []);
+  $('join').replaceChildren(...me.role ? [] : [el('div', { className: 'join' }, el('p', {}, 'Patrons can comment. Join the waitlist to become one when the next commission opens.'),
+    el('div', { className: 'acts' }, el('a', { className: 'btn', href: './waitlist.html' }, 'Join the waitlist'), el('a', { className: 'lk', href: loginLink() }, 'Patron login')))]);
   $('comments').replaceChildren(...t.comments.filter(c => !c.parent_id).map(c => comment(c, t.comments.filter(r => r.parent_id === c.id && !r.removed))));
-  $('comments').style.marginTop = '28px';
 }
 
 async function load() {
@@ -157,8 +160,24 @@ async function load() {
   }
   t = data; drawThought(); drawComments();
 }
+
+// Something to read next: the thought before this one, or the newest if this is the oldest.
+async function drawEnd() {
+  const { data } = await sb.rpc('list_thoughts', { p_limit: 100, p_offset: 0 }), i = (data || []).findIndex(x => x.id === id);
+  const next = data?.[i + 1] || data?.find(x => x.id !== id);
+  const own = me.role && el('button', { type: 'button', className: 'lk', onclick: postBox(me) }, 'Post a thought of your own');
+  $('end').replaceChildren(...[next && el('p', { className: 'meta' }, 'Read next'), next && el('a', { className: 'next', href: `./thought.html?id=${next.id}` }, next.title || short(next.excerpt)),
+    next && el('p', { className: 'meta' }, `${next.author} · ${next.comments ? plural(next.comments, 'comment') : 'No comments yet'}`), own].filter(Boolean));
+  $('end').hidden = !$('end').children.length;
+}
 me = await getMe();
 await load();
+if (t?.published_at) {
+  // Arriving from "3 comments" or "Add a comment" in the list.
+  if (location.hash === '#comment' && me.role) { $('box').scrollIntoView({ block: 'center' }); $('box').querySelector('textarea').focus({ preventScroll: true }); }
+  else if (location.hash.startsWith('#comment')) $('count').scrollIntoView();
+  drawEnd();
+}
 </script>
 </body>
 </html>
