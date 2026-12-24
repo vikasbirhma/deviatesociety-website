@@ -277,7 +277,7 @@ pop.addEventListener('mousedown', e => { // a press on the dark area outside the
 });
 $('popOther').addEventListener('click', () => { pop.close(); $('email').value = ''; $('code').value = ''; logout(); });
 $('cc').addEventListener('change', () => { $('ccv').textContent = $('cc').selectedOptions[0].textContent.split(' ').slice(-2).join(' '); });
-$('share').href = 'https://wa.me/?text=' + encodeURIComponent('At Deviate Society, ordinary people come together to commission art. Join the waitlist for the next one: ' + new URL('waitlist.html', location.href).href);
+$('share').href = 'https://wa.me/?text=' + encodeURIComponent('At Deviate Society, ordinary people come together to commission art. Join the waitlist for the next one: ' + new URL('waitlist.html?utm_source=whatsapp', location.href).href);
 wl.addEventListener('submit', async e => {
   e.preventDefault();
   const name = wl.fullname.value.trim(), mail = wl.email.value.trim(), code = $('cc').selectedOptions[0].dataset.code, local = wl.phone.value.replace(/\D/g, '').replace(/^0+/, '');
