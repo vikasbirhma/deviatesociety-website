@@ -3,7 +3,7 @@
 -- Needs 06_thinking_aloud.sql.
 --
 -- Each row is one patron interested in one opportunity. Every signed-in patron can see who offered to help with what, by first name.
--- Notes are for admins only. No function here returns an email or a phone number, to anyone, admins included.
+-- Notes, full names and older offers are read in Supabase, in the view "offers_to_help". The website never gets them, and nothing here returns an email or a phone number.
 -- The opportunities themselves are written in participate.html. "topic" is the short name used there, such as 'zine'.
 
 create table if not exists public.interests (
@@ -20,7 +20,7 @@ alter table public.interests add column if not exists withdrawn_at timestamptz;
 alter table public.interests add column if not exists active boolean generated always as (withdrawn_at is null) stored;
 
 -- True once the patron has offered through the form that says their first name is shown to other patrons.
--- Offers sent before that were promised "Other patrons won't see this", so they stay between the patron and the admins.
+-- Offers sent before that were promised "Other patrons won't see this", so they are not shown to other patrons.
 alter table public.interests add column if not exists shared boolean not null default false;
 
 -- Nobody touches the table directly. The website uses only the functions below.
@@ -39,15 +39,23 @@ language sql stable security definer set search_path = public as $$
   select i.topic, i.note, i.shared from interests i where i.patron_id = my_patron_id() and i.active
 $$;
 
--- Everyone whose offer still stands, for signed-in patrons. Patrons get first names. Admins also get full names, notes and older offers.
+-- Who offered to help with what, by first name, for signed-in patrons. The same for admins.
+-- "person" only tells two patrons with the same first name apart. It is not their id.
 create function public.list_interests()
-returns table (topic text, first_name text, full_name text, note text, created_at timestamptz)
+returns table (topic text, first_name text, person bigint)
 language sql stable security definer set search_path = public as $$
-  select i.topic, shown_name(p.id), case when is_admin() then p.full_name end, case when is_admin() then i.note end, i.created_at
-  from interests i join patrons p on p.id = i.patron_id
-  where i.active and (is_admin() or (my_patron_id() is not null and i.shared))
-  order by i.created_at desc, i.id desc
+  select i.topic, shown_name(i.patron_id), dense_rank() over (order by i.patron_id)
+  from interests i
+  where i.active and i.shared and my_patron_id() is not null
+  order by i.created_at, i.id
 $$;
+
+-- For reading in Supabase: Table Editor > offers_to_help. The website cannot open it.
+create or replace view public.offers_to_help with (security_invoker = true) as
+  select i.topic, p.full_name, i.note, i.created_at as offered_on, i.active as still_offering, i.shared as shown_to_patrons
+  from public.interests i join public.patrons p on p.id = i.patron_id
+  order by i.created_at desc;
+revoke all on public.offers_to_help from anon, authenticated;
 
 -- Offer to help, change what you wrote, or offer again after taking it back.
 -- "p_shared" says that the form told them other patrons will see their first name.
