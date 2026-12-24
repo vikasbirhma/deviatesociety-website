@@ -23,7 +23,6 @@
   if (document.querySelector('.bar nav')) {
     if (known) {
       build(PATRONS);
-      document.addEventListener('DOMContentLoaded', () => { const a = document.getElementById('fAcc'); if (a) { a.textContent = 'Credits'; a.href = './credits.html'; } });
     } else if (here) build(VISITORS);
   }
 }
