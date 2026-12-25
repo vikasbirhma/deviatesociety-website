@@ -24,6 +24,11 @@
 <style>
 /* Only what this page adds to thinking.css */
 .top h1{font-size:var(--h-title)}
+/* The photo sits beside the opening lines, and under them on phones */
+.meet{display:grid;grid-template-columns:minmax(0,1fr) clamp(280px,29vw,420px);align-items:center;gap:clamp(32px,7vw,110px);margin-top:clamp(24px,4vh,44px)}
+.meet h1{margin:0;text-align:left}.meet .lede{margin-inline:0;text-align:left;text-wrap:pretty;font-size:var(--t-read)}
+.meet img{display:block;width:100%;height:auto;border-radius:14px}
+@media(max-width:760px){.meet{grid-template-columns:minmax(0,1fr)}.meet h1,.meet .lede{text-align:center}.meet img{max-width:340px;margin-inline:auto}}
 .part{margin:0;font:400 var(--h-part)/1.15 var(--s)}
 .tries{display:grid;grid-template-columns:1fr 1fr;margin:clamp(20px,3vh,32px) 0 clamp(28px,5vh,48px)}
 .tries section{display:flex;flex-direction:column;align-items:flex-start;padding-right:clamp(20px,4vw,64px)}
@@ -79,8 +84,13 @@
     <a id="acct" href="./account.html"><span class="wide">Patron login</span><span class="slim">Login</span></a></nav>
   </div>
   <script src="./menu.js?v=6"></script>
-  <h1>About <em>Simeen</em></h1>
-  <p class="lede">In much of the handmade sector, brands decide what gets made and artists follow instructions. Simeen Kaleem runs small experiments to find business models where artists lead, and shares what she learns with the rest of the sector.</p>
+  <div class="meet">
+    <div>
+      <h1>About <em>Simeen</em></h1>
+      <p class="lede">In much of the handmade sector, brands decide what gets made and artists follow instructions. Simeen Kaleem runs small experiments to find business models where artists lead, and shares what she learns with the rest of the sector.</p>
+    </div>
+    <img src="./simeen.jpg" width="960" height="1200" alt="Simeen Kaleem, smiling, seated on a bench in a black shirt and a bright checked skirt">
+  </div>
 </section>
 <div class="seam" aria-hidden="true"><svg><rect width="100%" height="100%" fill="url(#kantha)"/></svg></div>
 
