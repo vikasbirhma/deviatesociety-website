@@ -20,7 +20,7 @@
 <link rel="apple-touch-icon" href="./icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="./thinking.css?v=7">
+<link rel="stylesheet" href="./thinking.css?v=8">
 <link rel="stylesheet" href="./menu.css?v=6">
 <script src="./visits.js?v=6"></script>
 <link rel="expect" blocking="render" href="#thought">
@@ -91,7 +91,6 @@ function removeButton(run) {
 }
 
 function drawThought() {
-  const brief = !t.title && t.body.length <= 280;
   document.title = (t.title || t.body.slice(0, 60)) + ' · Deviate Society';
   const share = el('button', { type: 'button', className: 'lk q' }, 'Share');
   share.onclick = async () => {
@@ -107,9 +106,9 @@ function drawThought() {
   }
   if (t.mine || me.role === 'admin') acts.push(removeButton(async () => { const r = await sb.rpc('remove_thought', { p_id: id }); if (!r.error) location.href = './all-thoughts.html'; return r; }));
   $('thought').replaceChildren(...[back(),
-    t.title ? el('h1', {}, t.title) : brief ? el('h1', { className: 'short' }, linked(t.body)) : '',
+    t.title ? el('h1', {}, t.title) : el('h1', { className: 'sr' }, `A thought from ${t.author}`),
     el('p', { className: 'meta' }, [t.author, t.published_at ? day(t.published_at) : 'Draft', t.edited && 'edited'].filter(Boolean).join(' · '), t.published_at && ' · ', t.published_at && share),
-    !brief && el('div', { className: 'words' }, words(t.body)),
+    el('div', { className: 'words' }, words(t.body)),
     t.photo_path && el('img', { src: photoUrl(t.photo_path), alt: t.photo_alt || '' }),
     acts.length && el('div', { className: 'acts' }, acts)].filter(Boolean));
 }
