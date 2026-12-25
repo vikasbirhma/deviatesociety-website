@@ -115,19 +115,17 @@ declare
 begin
   if my_patron_id() is null then return null; end if;
   return (
-    with payers as (  -- everyone who has paid, one row per email
-      select p.id, p.is_admin from patrons p where exists (select 1 from commission_payments c where c.patron_id = p.id)
+    with payers as (  -- everyone who has paid, one row per email. An admin who has paid is a patron too, so Simeen counts.
+      select p.id from patrons p where exists (select 1 from commission_payments c where c.patron_id = p.id)
     ),
     spots as (  -- one row per payment. Some patrons took more than one spot, so there are more spots than patrons.
       select (payment_date at time zone 'Asia/Kolkata')::date as taken_on from commission_payments
     ),
-    did as (  -- everything patrons have added. What the admins add is left out.
-      select d.* from (
-        select patron_id, 'thoughts' as what, published_at as at from thoughts where published_at is not null and removed_at is null
-        union all select patron_id, 'comments', created_at from thought_comments where removed_at is null
-        union all select patron_id, 'introductions', created_at from introductions where active
-        union all select patron_id, 'offers', created_at from interests where active
-      ) d join patrons p on p.id = d.patron_id where not p.is_admin
+    did as (  -- everything people have added, Simeen included
+      select patron_id, 'thoughts' as what, published_at as at from thoughts where published_at is not null and removed_at is null
+      union all select patron_id, 'comments', created_at from thought_comments where removed_at is null
+      union all select patron_id, 'introductions', created_at from introductions where active
+      union all select patron_id, 'offers', created_at from interests where active
     ),
     months as (
       select m, m at time zone 'Asia/Kolkata' as a, (m + interval '1 month') at time zone 'Asia/Kolkata' as b
@@ -140,15 +138,15 @@ begin
       'emails', (select count(*) from payers),
       'waitlist', (select count(*) from waitlist),
       -- Since the start, each patron once.
-      'logged_in', (select count(distinct l.patron_id) from patron_logins l join payers y on y.id = l.patron_id where not y.is_admin),
-      'took_part', (select count(distinct patron_id) from did),
+      'logged_in', (select count(distinct l.patron_id) from patron_logins l join payers y on y.id = l.patron_id),
+      'took_part', (select count(distinct d.patron_id) from did d join payers y on y.id = d.patron_id),
       'thoughts', (select count(*) from did where what = 'thoughts'),
       'comments', (select count(*) from did where what = 'comments'),
       'months', (select jsonb_agg(jsonb_build_object(
           'month', to_char(m, 'YYYY-MM'),
           'waitlist', (select count(*) from waitlist where joined_at >= a and joined_at < b),
-          'logged_in', (select count(distinct l.patron_id) from patron_logins l join payers y on y.id = l.patron_id where l.login_date >= m::date and l.login_date < (m + interval '1 month')::date and not y.is_admin),
-          'took_part', (select count(distinct patron_id) from did where at >= a and at < b),
+          'logged_in', (select count(distinct l.patron_id) from patron_logins l join payers y on y.id = l.patron_id where l.login_date >= m::date and l.login_date < (m + interval '1 month')::date),
+          'took_part', (select count(distinct d.patron_id) from did d join payers y on y.id = d.patron_id where at >= a and at < b),
           'thoughts', (select count(*) from did where what = 'thoughts' and at >= a and at < b),
           'comments', (select count(*) from did where what = 'comments' and at >= a and at < b),
           'introductions', (select count(*) from did where what = 'introductions' and at >= a and at < b),
