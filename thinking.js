@@ -61,7 +61,7 @@ export function tile(t, shape, signedIn) {
   const facts = (...x) => x.filter(Boolean).join(' · '), row = shape === 'row';
   const extra = [t.views && plural(t.views, 'view'), t.pinned && 'Pinned', t.minutes > 2 && `${t.minutes} min read`];
   return el('li', { className: `tile ${shape}` },
-    el('p', { className: 'when' }, row ? day(t.published_at) : facts(t.author, day(t.published_at), ...extra)),
+    el('p', { className: 'when' }, row ? day(t.published_at) : facts(day(t.published_at), t.author, ...extra)),
     el('h3', { className: t.title ? '' : 'plain' }, el('a', { href }, name)),
     t.title && el('p', { className: 'bit' }, short(t.excerpt, 240)),
     el('div', { className: 'ft' }, row && el('span', {}, facts(t.author, ...extra)),

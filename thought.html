@@ -108,7 +108,7 @@ function drawThought() {
   if (t.mine || me.role === 'admin') acts.push(removeButton(async () => { const r = await sb.rpc('remove_thought', { p_id: id }); if (!r.error) location.href = './all-thoughts.html'; return r; }));
   $('thought').replaceChildren(...[back(),
     t.title ? el('h1', {}, t.title) : el('h1', { className: 'sr' }, `A thought from ${t.author}`),
-    el('p', { className: 'meta' }, [t.author, t.published_at ? day(t.published_at) : 'Draft', views && plural(views, 'view'), t.edited && 'edited'].filter(Boolean).join(' · '), t.published_at && ' · ', t.published_at && share),
+    el('p', { className: 'meta' }, [t.published_at ? day(t.published_at) : 'Draft', t.author, views && plural(views, 'view'), t.edited && 'edited'].filter(Boolean).join(' · '), t.published_at && ' · ', t.published_at && share),
     el('div', { className: 'words' }, words(t.body)),
     t.photo_path && el('img', { src: photoUrl(t.photo_path), alt: t.photo_alt || '' }),
     acts.length && el('div', { className: 'acts' }, acts)].filter(Boolean));
