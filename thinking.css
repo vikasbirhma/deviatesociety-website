@@ -103,6 +103,9 @@ button.btn{cursor:pointer}
 .tile p{margin:0}.tile .when{font-size:var(--t-note);color:var(--mute)}
 .tile h3{margin:8px 0 0;font:500 var(--t-read)/1.38 var(--f)}.tile.big h3{font:400 var(--h-section)/1.1 var(--s);margin-top:10px}
 .tile h3 a{text-decoration:none}.tile h3 a:hover{color:var(--k1)}
+/* A thought without a title shows its own words in reading size, cut after a few lines. */
+.tile h3.plain,.tile.big h3.plain,.tile.row h3.plain{font:400 var(--t-lead)/1.6 var(--f);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden;text-wrap:pretty}
+.tile.big h3.plain{font-size:var(--t-read);margin-top:14px}.tile.row h3.plain{max-width:46em;-webkit-line-clamp:3}
 /* The title's link covers the whole box, so a tap anywhere opens the thought. The comment links stay on top of it. */
 .tile h3 a::after{content:"";position:absolute;inset:0;border-radius:20px}.tile .ft a{position:relative;z-index:1}
 .tile .bit{margin:8px 0 14px;color:var(--mute);text-wrap:pretty}.tile.big .bit{margin:16px 0 18px;font-size:var(--t-lead);line-height:1.6}
@@ -126,19 +129,18 @@ button.btn{cursor:pointer}
 .post::backdrop{background:rgba(22,19,26,.55)}html:has(.post[open]){overflow:hidden}
 .post form,.post .in{display:grid;gap:18px;padding:30px 36px 32px}.post .hd{display:flex;align-items:center;justify-content:space-between;gap:16px}
 .post h2{outline:0;margin:0;font:400 var(--h-box)/1.1 var(--s)}.post .meta{margin:0;font-size:var(--t-text)}.post textarea{max-height:40vh}
-.post .in p{margin:0}.btn.line:not(:hover){background:transparent;color:var(--ink)}
+.post .in p,.post .quote p{margin:0}.post .quote{padding:14px 18px;border-radius:14px;background:var(--low);overflow-wrap:anywhere}.post .quote p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}.btn.line:not(:hover){background:transparent;color:var(--ink)}
 .post small{font-size:inherit;font-weight:400;color:var(--mute)}
 .shut{flex:none;width:44px;height:44px;margin-right:-10px;border:0;background:none;color:inherit;cursor:pointer;display:grid;place-items:center}.shut svg{width:20px}
 @media(max-width:600px){.post{width:100%;max-width:none;max-height:calc(100dvh - 32px);margin:auto 0 0;border-radius:24px 24px 0 0}.post form,.post .in{padding:18px 20px 24px}}
 @media(max-width:760px){.tiles{grid-template-columns:minmax(0,1fr);gap:14px}.tiles .tile.tile.tile{grid-column:1/-1}.tile{padding:22px 22px 10px}
-.tile.row{grid-template-columns:minmax(0,1fr);padding:18px 20px 8px}.tile.row>*{grid-column:1!important}.tile.row .when{padding:0}.tile.row h3{margin-top:4px}.tile.row .bit{-webkit-line-clamp:5}.tile.row .ft{gap:0 18px}}
+.tile.row{grid-template-columns:minmax(0,1fr);padding:18px 20px 8px}.tile.row>*{grid-column:1!important}.tile.row .when{padding:0}.tile.row h3{margin-top:4px}.tile.row .bit,.tile.row h3.plain{-webkit-line-clamp:5}.tile.row .ft{gap:0 18px}}
 .drafts{margin:0 0 28px}.drafts h2{font:400 var(--h-box)/1.1 var(--s);margin:0 0 10px}
 
 .page{background:var(--top);padding-block:28px clamp(48px,8vh,88px)}
 .col{max-width:720px;margin:0 auto}
 .page .bar{margin-bottom:clamp(28px,5vh,48px)}
 .thought h1{margin:8px 0 0;font:400 var(--h-title)/1.04 var(--s);letter-spacing:-.005em;text-wrap:balance;overflow-wrap:anywhere}
-.thought .short{margin:8px 0 0;font:400 var(--h-part)/1.22 var(--s);white-space:pre-line;overflow-wrap:anywhere}
 .meta{margin:16px 0 0;color:var(--mute)}
 .words{margin-top:24px;font-size:var(--t-read);line-height:1.65;overflow-wrap:anywhere}.words p{margin:0 0 1.1em;white-space:pre-line}
 .thought .meta .lk{min-height:0;font:inherit}
