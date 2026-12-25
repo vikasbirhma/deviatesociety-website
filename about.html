@@ -41,7 +41,8 @@
 .proof p{margin:0;max-width:44em;font-size:var(--t-lead);line-height:1.6}.proof a{white-space:nowrap;text-underline-offset:4px}
 .proof .claim{max-width:none;font:400 var(--h-box)/1.1 var(--s);text-wrap:balance}
 .proof dl{display:grid;grid-template-columns:1fr 1fr;gap:24px clamp(20px,3vw,48px);margin:clamp(18px,3vh,28px) 0}
-.proof dl.three{grid-template-columns:repeat(3,1fr);margin-bottom:0}
+.proof dl:last-child{margin-bottom:0}
+.proof .claim+p:not(.route){margin-top:clamp(14px,2vh,20px)}
 .proof dt{font-weight:600;font-size:var(--t-lead);line-height:1.4}.proof dd{margin:6px 0 0;font-size:var(--t-text);line-height:1.6}
 /* The road between three of the places, as a line of running stitch */
 .proof .route{display:flex;align-items:center;gap:14px;max-width:none;margin:clamp(18px,3vh,28px) 0;font:italic 400 var(--h-small)/1.2 var(--s)}
@@ -49,7 +50,7 @@
 .hello{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 48px;padding-top:clamp(28px,5vh,48px);border-top:1.5px dashed var(--k1)}
 .hello p{display:flex;flex-wrap:wrap;gap:12px;margin:0}
 .btn.line:not(:hover){background:transparent;color:var(--ink)}
-@media(max-width:900px){.proof section{grid-template-columns:minmax(0,1fr)}.proof dl,.proof dl.three{grid-template-columns:1fr;gap:18px}}
+@media(max-width:900px){.proof section{grid-template-columns:minmax(0,1fr)}.proof dl{grid-template-columns:1fr;gap:18px}}
 @media(max-width:480px){.proof .route{gap:8px}}
 @media(max-width:700px){.tries{grid-template-columns:1fr}.tries section{padding:0 0 24px}
 .tries section+section{padding:28px 0 0;border-left:0;border-top:1.5px dashed var(--k1)}}
@@ -86,7 +87,7 @@
 <main class="low pad">
   <h2 class="part">Her experiments so far</h2>
   <div class="tries">
-    <section><p class="when">The first</p><h3>Live From Loom</h3><p class="whatif">What if artists sold live, from where they work?</p><p>Simeen travelled to art clusters across India and sold artists' work through live online shows. Each show lasted an hour, and you could buy the pieces only during that hour, not before or after.</p><p>In one of those hours, artists received orders worth ₹70,000.</p><a href="https://simeenkaleem.substack.com/p/my-long-way-back-to-indias-handmade" target="_blank" rel="noopener">Read how she came to handmade</a></section>
+    <section><p class="when">The first</p><h3>Live From Loom</h3><p class="whatif">What if artists sold live, from where they work?</p><p>Simeen travelled to art clusters across India and sold artists' work through live online shows. Each show lasted an hour, and you could buy the pieces only during that hour, not before or after.</p><p>Over nine shows, 2,833 people watched and placed more than 88 orders, of about ₹4,000 each. So artists can sell this way.</p><a href="https://simeenkaleem.substack.com/p/my-long-way-back-to-indias-handmade" target="_blank" rel="noopener">Read how she came to handmade</a></section>
     <section><p class="when">Now</p><h3>Deviate Society</h3><p class="whatif">What if artists were paid first, and free to decide?</p><p>Ordinary people pay upfront, before any designs exist, and the artists decide what to make.</p><p>The first commission, Daraz, filled all 250 spots in two weeks.</p><a href="./daraz.html">See the Daraz commission</a></section>
   </div>
   <p class="onpurpose">She keeps each one small on purpose. The goal is not to become a big brand, but to try a model and pass on what it teaches. <a href="https://simeenkaleem.substack.com/p/the-uncommon-thing-250-commoners" target="_blank" rel="noopener">Read what Daraz taught her</a></p>
@@ -95,18 +96,23 @@
     <section><h3>Education</h3><div>
       <p class="claim">Business and social work, side by side</p>
       <dl>
-        <div><dt>University of Oxford</dt><dd>MBA on a full scholarship, as a Skoll and Laidlaw scholar.</dd></div>
-        <div><dt>Tata Institute of Social Sciences, Mumbai</dt><dd>Master's in social work, and president of the Students' Union.</dd></div>
+        <div><dt>University of Oxford</dt><dd>MBA, 2024. Fully funded, as one of 5 Skoll Scholars and 10 Laidlaw Scholars chosen in 2023.</dd></div>
+        <div><dt>Tata Institute of Social Sciences, Mumbai</dt><dd>Master's in social work, 2015. As president of the Students' Union, she represented 3,000 students.</dd></div>
       </dl>
       <p>Having studied both, she designs models where people, planet and profit meet. <a href="https://skoll.org/?p=221036" target="_blank" rel="noopener">See her Skoll profile</a></p>
     </div></section>
     <section><h3>0 to 1</h3><div>
-      <p class="claim">Three things that didn't exist until she started them</p>
-      <dl class="three">
-        <div><dt>Gramhal</dt><dd>A nonprofit she co-founded, where she attempted to build a data cooperative for farmers in Madhya Pradesh. Its work supported over 300,000 farmers.</dd></div>
-        <div><dt>Live From Loom</dt><dd>Began with a single live show from Maheshwar, with one artist.</dd></div>
-        <div><dt>Deviate Society</dt><dd>Began with a post on Substack. Two weeks later, all 250 spots were taken.</dd></div>
+      <p class="claim">She keeps starting things from nothing</p>
+      <dl>
+        <div><dt>Gramhal, 2019 to 2025</dt><dd>A nonprofit she co-founded, where she attempted to build a data cooperative for farmers in Madhya Pradesh. Farmers shared over 250,000 crop price receipts, and 2,300 paid to subscribe. She raised over ₹20 crore for its work and led a team of 15.</dd></div>
+        <div><dt>Live From Loom, 2025 to 2026</dt><dd>She did it all herself, from finding the artists and hosting the shows to getting orders delivered. In six months, 17,000 people had joined her on Instagram.</dd></div>
+        <div><dt>Deviate Society, 2026</dt><dd>It began with a post on Substack. Two weeks later, all 250 spots were taken.</dd></div>
+        <div><dt>A farm, now</dt><dd>She is building it in Sausar, Madhya Pradesh.</dd></div>
       </dl>
+    </div></section>
+    <section><h3>Experience</h3><div>
+      <p class="claim">A pilot in 3 schools that led to a trial in 80</p>
+      <p>Before Gramhal, she worked in public health. As India country manager for a University of Chicago project on adolescent health, she tested an idea with 150 students first. The results brought in the funding to try it in 80 schools. She works the same way with handmade: start small, learn, then share.</p>
     </div></section>
     <section><h3>Travel</h3><div>
       <p class="claim">Over 20,000 kilometres by road, to see it first-hand</p>
