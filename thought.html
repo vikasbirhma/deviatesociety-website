@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>A thought · Deviate Society</title>
+<title>Deviate Society · A thought</title>
 <meta name="description" content="Deviate Society is being built in public. Read what Simeen and patrons are thinking about.">
 <!-- Link preview: what WhatsApp, Instagram and others show when this page is shared -->
 <meta property="og:type" content="website">
@@ -91,10 +91,11 @@ function removeButton(run) {
 }
 
 function drawThought() {
-  document.title = (t.title || t.body.slice(0, 60)) + ' · Deviate Society';
+  const name = t.title || short(t.body, 60);
+  document.title = 'Deviate Society · ' + name;
   const share = el('button', { type: 'button', className: 'lk q' }, 'Share');
   share.onclick = async () => {
-    if (navigator.share) return navigator.share({ title: document.title, url: location.href }).catch(() => {});
+    if (navigator.share) return navigator.share({ title: name + ' · Deviate Society', url: location.href }).catch(() => {});
     try { await navigator.clipboard.writeText(location.href); share.textContent = 'Link copied'; } catch { share.textContent = location.href; }
   };
   const acts = [];
