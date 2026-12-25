@@ -42,12 +42,13 @@ export const short = (s, n = 140) => { s = s.replace(/\s+/g, ' ').trim(); return
 // Ask for the first n by 'all' or 'simeen'; done means there are no more on the server.
 export function feed() {
   const all = []; let done = false, busy = Promise.resolve();
+  const views = sb.rpc('list_views').then(r => new Map((r.data || []).map(v => [v.id, v.views]))); // if it fails, the thoughts show without it
   const fill = async (who, n) => {
     const found = () => all.filter(t => who === 'all' || t.by_admin);
     let error = null;
     while (!done && !error && found().length < n) {
       const r = await sb.rpc('list_thoughts', { p_limit: 100, p_offset: all.length });
-      if (r.error) error = r.error; else { all.push(...r.data); done = r.data.length < 100; }
+      if (r.error) error = r.error; else { const seen = await views; all.push(...r.data.map(t => ({ ...t, views: seen.get(t.id) }))); done = r.data.length < 100; }
     }
     return { items: found(), done, error };
   };
@@ -58,9 +59,9 @@ export function feed() {
 export function tile(t, shape, signedIn) {
   const href = `./thought.html?id=${t.id}`, name = t.title || short(t.excerpt, 240);
   const facts = (...x) => x.filter(Boolean).join(' · '), row = shape === 'row';
-  const extra = [t.pinned && 'Pinned', t.minutes > 2 && `${t.minutes} min read`];
+  const extra = [t.views && plural(t.views, 'view'), t.pinned && 'Pinned', t.minutes > 2 && `${t.minutes} min read`];
   return el('li', { className: `tile ${shape}` },
-    el('p', { className: 'when' }, row ? day(t.published_at) : facts(t.author, day(t.published_at), ...extra)),
+    el('p', { className: 'when' }, row ? day(t.published_at) : facts(day(t.published_at), t.author, ...extra)),
     el('h3', { className: t.title ? '' : 'plain' }, el('a', { href }, name)),
     t.title && el('p', { className: 'bit' }, short(t.excerpt, 240)),
     el('div', { className: 'ft' }, row && el('span', {}, facts(t.author, ...extra)),

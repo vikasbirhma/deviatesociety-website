@@ -72,7 +72,7 @@ import { postBox, patronsOnly } from './post.js';
 const $ = id => document.getElementById(id);
 const id = Number(new URLSearchParams(location.search).get('id'));
 const HINT = 'Agree, disagree, or ask something back';
-let me = { role: null }, t, askLogin;
+let me = { role: null }, t, views, askLogin;
 
 const back = () => el('a', { className: 'lk', href: './all-thoughts.html' }, 'Back to all thoughts');
 const words = s => s.split(/\n\s*\n/).map(p => el('p', {}, linked(p)));
@@ -108,7 +108,7 @@ function drawThought() {
   if (t.mine || me.role === 'admin') acts.push(removeButton(async () => { const r = await sb.rpc('remove_thought', { p_id: id }); if (!r.error) location.href = './all-thoughts.html'; return r; }));
   $('thought').replaceChildren(...[back(),
     t.title ? el('h1', {}, t.title) : el('h1', { className: 'sr' }, `A thought from ${t.author}`),
-    el('p', { className: 'meta' }, [t.author, t.published_at ? day(t.published_at) : 'Draft', t.edited && 'edited'].filter(Boolean).join(' · '), t.published_at && ' · ', t.published_at && share),
+    el('p', { className: 'meta' }, [t.published_at ? day(t.published_at) : 'Draft', t.author, views && plural(views, 'view'), t.edited && 'edited'].filter(Boolean).join(' · '), t.published_at && ' · ', t.published_at && share),
     el('div', { className: 'words' }, words(t.body)),
     t.photo_path && el('img', { src: photoUrl(t.photo_path), alt: t.photo_alt || '' }),
     acts.length && el('div', { className: 'acts' }, acts)].filter(Boolean));
@@ -170,13 +170,13 @@ function drawComments() {
 }
 
 async function load() {
-  const { data, error } = Number.isSafeInteger(id) && id > 0 ? await sb.rpc('get_thought', { p_id: id }) : { data: null };
+  const [{ data, error }, seen] = Number.isSafeInteger(id) && id > 0 ? await Promise.all([sb.rpc('get_thought', { p_id: id }), sb.rpc('list_views', { p_id: id })]) : [{ data: null }];
   if (error || !data) {
     $('talk').hidden = true;
     $('thought').replaceChildren(back(), el('h1', {}, error ? 'This didn\'t load' : 'This thought isn\'t here'), el('p', { className: 'meta' }, error ? 'Please check your connection and refresh.' : 'It may have been removed, or the link may be incomplete.'));
     return;
   }
-  t = data; drawThought(); drawComments();
+  t = data; views = seen.data?.[0]?.views; drawThought(); drawComments();
 }
 
 // Something to read next: the thought before this one, or the newest if this is the oldest.
@@ -188,8 +188,25 @@ async function drawEnd() {
     next && el('p', { className: 'meta' }, `${next.author} · ${next.comments ? plural(next.comments, 'comment') : 'No comments yet'}`), own].filter(Boolean));
   $('end').hidden = !$('end').children.length;
 }
+
+// Adds 1 to this thought's views after 5 seconds on the page, once in each browser. Only the total is stored, not who read it.
+function countView() {
+  const KEY = 'ds-viewed', counted = () => JSON.parse(localStorage.getItem(KEY)) || [];
+  const count = async () => {
+    try {
+      if (counted().includes(id)) return;
+      const { error } = await sb.rpc('count_view', { p_id: id });
+      if (!error) localStorage.setItem(KEY, JSON.stringify([...counted(), id]));
+    } catch {} // this browser can't remember, so it isn't counted
+  };
+  let timer;
+  const wait = () => { clearTimeout(timer); if (!document.hidden) timer = setTimeout(count, 5000); }; // a tab in the background isn't being read
+  document.addEventListener('visibilitychange', wait);
+  wait();
+}
 me = await getMe();
 await load();
+if (t?.published_at && me.role !== 'admin') countView();
 if (t?.published_at) {
   // Arriving from "3 comments" or "Add a comment" in the list.
   if (location.hash === '#comment' && me.role) { $('box').scrollIntoView({ block: 'center' }); $('box').querySelector('textarea').focus({ preventScroll: true }); }
