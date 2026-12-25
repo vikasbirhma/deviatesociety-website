@@ -118,11 +118,8 @@ begin
     with payers as (  -- everyone who has paid, one row per email
       select p.id, p.is_admin from patrons p where exists (select 1 from commission_payments c where c.patron_id = p.id)
     ),
-    names as (  -- one row per patron, counted by the name on each payment, because some people paid for others with their own email
-      -- The same name under the same email counts once. Capitals and extra spaces make no difference.
-      select (min(c.payment_date) at time zone 'Asia/Kolkata')::date as joined_on
-      from commission_payments c join patrons p on p.id = c.patron_id
-      group by c.patron_id, lower(regexp_replace(trim(coalesce(nullif(trim(c.payer_name), ''), p.full_name)), '\s+', ' ', 'g'))
+    spots as (  -- one row per payment. Some patrons took more than one spot, so there are more spots than patrons.
+      select (payment_date at time zone 'Asia/Kolkata')::date as taken_on from commission_payments
     ),
     did as (  -- everything patrons have added. What the admins add is left out.
       select d.* from (
@@ -137,10 +134,9 @@ begin
       from generate_series(greatest(v_month - interval '11 months', timestamp '2026-12-01'), v_month, interval '1 month') m
     )
     select jsonb_build_object(
-      'patrons', (select count(*) from names),
-      -- Every day from the first payment to the last, by each patron's first payment, so the days add up to the patrons.
-      'patron_days', (select coalesce(jsonb_agg(jsonb_build_object('day', g::date, 'joined', (select count(*) from names where joined_on = g::date)) order by g), '[]'::jsonb)
-        from (select min(joined_on) as a, max(joined_on) as b from names) r, generate_series(r.a::timestamp, r.b::timestamp, interval '1 day') g),
+      -- Every day from the first payment to the last, so the days add up to the spots.
+      'spot_days', (select coalesce(jsonb_agg(jsonb_build_object('day', g::date, 'taken', (select count(*) from spots where taken_on = g::date)) order by g), '[]'::jsonb)
+        from (select min(taken_on) as a, max(taken_on) as b from spots) r, generate_series(r.a::timestamp, r.b::timestamp, interval '1 day') g),
       'emails', (select count(*) from payers),
       'waitlist', (select count(*) from waitlist),
       -- Since the start, each patron once.

@@ -30,6 +30,7 @@
 .nums .n{margin:10px 0 0;font:400 clamp(48px,6vw,76px)/1 var(--s);font-variant-numeric:tabular-nums}
 .nums .n small{font-size:.42em;color:var(--mute)}
 .nums .d{margin:10px 0 0;font-size:var(--t-text);color:var(--mute)}
+.pair{display:grid;grid-template-columns:1fr 1fr;margin-top:10px}.pair>div+div{border-left:1.5px dashed var(--k1);padding-left:clamp(18px,2vw,28px)}.pair .n{margin:0}.few{margin:18px 0 0}
 .by,.seen{margin-top:clamp(44px,7vh,68px)}.by:first-child,#shapes+.by{margin-top:0}
 .about{margin:6px 0 0;font-size:var(--t-lead);color:var(--mute);max-width:44em}.seen .about{margin-top:12px}.by .nums{margin-top:18px}
 .seen .side h2{font-size:var(--h-box)}.seen select{min-height:44px;padding:8px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--field);color:var(--ink);font:var(--t-text)/1.4 var(--f)}
@@ -113,14 +114,16 @@ function draw(d) {
   // A box with its months below the total, up to the latest twelve.
   const monthly = (li, count) => { li.append(rows(d.months.map(m => [month(m.month, 'long'), count(m)]))); return li; };
   const days = new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'long', year: 'numeric' });
-  const patrons = box('Patrons', d.patrons, `Unique names, using ${n(d.emails)} emails to log in`);
-  if (d.patron_days.length) {
-    const most = Math.max(...d.patron_days.map(p => p.joined)), date = p => new Date(p.day + 'T12:00:00+05:30');
-    patrons.append(el('p', { className: 'd when' }, `New patrons each day, ${days.formatRange(date(d.patron_days[0]), date(d.patron_days.at(-1)))}`),
-      el('ol', { className: 'days' }, d.patron_days.map(p => {
-        const bar = el('i', {}); bar.style.height = `${100 * p.joined / most}px`;
-        const li = el('li', { title: `${days.format(date(p))}: ${n(p.joined)}` }, el('b', {}, n(p.joined)), bar, el('span', {}, date(p).getDate()));
-        return li;
+  // Patrons are counted by email, spots by payment: some patrons also paid for their partner or family.
+  const count = (value, about) => el('div', {}, el('p', { className: 'n' }, n(value)), el('p', { className: 'd' }, about));
+  const patrons = el('li', {}, el('h3', {}, 'Daraz patrons'), el('div', { className: 'pair' }, count(d.emails, 'patrons'), count(d.money_in.payments, 'spots taken')),
+    d.money_in.payments > d.emails && el('p', { className: 'few' }, 'A few patrons took more than one spot, for their partner or family.'));
+  if (d.spot_days?.length) { // comes from the newest 14_dashboard.sql
+    const most = Math.max(...d.spot_days.map(p => p.taken)), date = p => new Date(p.day + 'T12:00:00+05:30');
+    patrons.append(el('p', { className: 'd when' }, `Spots taken each day, ${days.formatRange(date(d.spot_days[0]), date(d.spot_days.at(-1)))}`),
+      el('ol', { className: 'days' }, d.spot_days.map(p => {
+        const bar = el('i', {}); bar.style.height = `${100 * p.taken / most}px`;
+        return el('li', { title: `${days.format(date(p))}: ${n(p.taken)}` }, el('b', {}, n(p.taken)), bar, el('span', {}, date(p).getDate()));
       })));
   }
   const most = (o, names = {}) => Object.entries(o).sort((a, b) => b[1] - a[1]).map(([k, v]) => [names[k] || k, v]);
