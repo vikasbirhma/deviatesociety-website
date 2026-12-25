@@ -25,10 +25,12 @@
 <style>
 /* Only what this page adds to thinking.css and plain.css */
 .part{margin:0;font:400 var(--h-part)/1.15 var(--s)}
-.tries{display:grid;grid-template-columns:1fr 1fr;margin:clamp(20px,3vh,32px) 0 clamp(48px,9vh,88px)}
+.tries{display:grid;grid-template-columns:1fr 1fr;margin:clamp(20px,3vh,32px) 0 clamp(28px,5vh,48px)}
 .tries section{display:flex;flex-direction:column;align-items:flex-start;padding-right:clamp(20px,4vw,64px)}
 .tries section+section{padding:0 0 0 clamp(20px,4vw,64px);border-left:1.5px dashed var(--k1)}
 .tries p{margin:0 0 14px;max-width:34em;font-size:var(--t-lead);line-height:1.6}
+.tries .whatif{font:italic 400 var(--h-small)/1.25 var(--s);color:var(--k1)}
+.onpurpose{margin:0 0 clamp(48px,9vh,88px);padding-top:clamp(22px,3.4vh,32px);border-top:1.5px dashed var(--k1);font-size:var(--t-lead);line-height:1.6}.onpurpose a{white-space:nowrap;text-underline-offset:4px}
 .tries .when{margin:0;font-size:var(--t-text);color:var(--mute)}
 .tries h3{margin:4px 0 12px;font:400 var(--h-box)/1.1 var(--s)}
 .tries a{margin-top:auto;padding-block:10px;text-underline-offset:4px}
@@ -62,21 +64,22 @@
   </div>
   <script src="./menu.js?v=6"></script>
   <h1>About <em>Simeen</em></h1>
-  <p class="lede">Simeen Kaleem thinks like a field shaper. Her role in the handmade sector is to experiment with business models, and she is always on the lookout for new ways to build an artist-led economy.</p>
+  <p class="lede">In much of the handmade sector, brands decide what gets made and artists follow instructions. Simeen Kaleem runs small experiments to find business models where artists lead, and shares what she learns with the rest of the sector.</p>
 </section>
 <div class="seam" aria-hidden="true"><svg><rect width="100%" height="100%" fill="url(#kantha)"/></svg></div>
 
 <main class="low pad">
   <h2 class="part">Her experiments so far</h2>
   <div class="tries">
-    <section><p class="when">The first</p><h3>Live From Loom</h3><p>Simeen travelled to art clusters across India and sold artists' work through live online shows. Each show lasted an hour, and you could buy the pieces only during that hour, not before or after.</p><p>In one of those hours, artists received orders worth ₹70,000.</p><a href="https://simeenkaleem.substack.com/p/my-long-way-back-to-indias-handmade" target="_blank" rel="noopener">Read how she came to handmade</a></section>
-    <section><p class="when">Now</p><h3>Deviate Society</h3><p>Ordinary people pay upfront, before any designs exist, and the artists decide what to make.</p><p>The first commission, Daraz, filled all 250 spots in two weeks.</p><a href="./daraz.html">See the Daraz commission</a></section>
+    <section><p class="when">The first</p><h3>Live From Loom</h3><p class="whatif">What if artists sold live, from where they work?</p><p>Simeen travelled to art clusters across India and sold artists' work through live online shows. Each show lasted an hour, and you could buy the pieces only during that hour, not before or after.</p><p>In one of those hours, artists received orders worth ₹70,000.</p><a href="https://simeenkaleem.substack.com/p/my-long-way-back-to-indias-handmade" target="_blank" rel="noopener">Read how she came to handmade</a></section>
+    <section><p class="when">Now</p><h3>Deviate Society</h3><p class="whatif">What if artists were paid first, and free to decide?</p><p>Ordinary people pay upfront, before any designs exist, and the artists decide what to make.</p><p>The first commission, Daraz, filled all 250 spots in two weeks.</p><a href="./daraz.html">See the Daraz commission</a></section>
   </div>
+  <p class="onpurpose">She keeps each one small on purpose. The goal is not to become a big brand, but to try a model and pass on what it teaches. <a href="https://simeenkaleem.substack.com/p/the-uncommon-thing-250-commoners" target="_blank" rel="noopener">Read what Daraz taught her</a></p>
   <h2 class="part">What she brings to it</h2>
   <div class="plain">
     <section><h2>Business</h2><div><p>An MBA from the University of Oxford, on a full scholarship.</p></div></section>
     <section><h2>Social work</h2><div><p>A master's from the Tata Institute of Social Sciences, Mumbai. Together, the two help her design models where people, planet and profit meet.</p></div></section>
-    <section><h2>Building from scratch</h2><div><p>Before handmade, she co-founded Gramhal, a nonprofit where she attempted to build a data cooperative for farmers in Madhya Pradesh. <a href="https://skoll.org/?p=221036" target="_blank" rel="noopener">Read her Skoll profile</a></p></div></section>
+    <section><h2>Building from scratch</h2><div><p>Before handmade, she co-founded Gramhal, a nonprofit where she attempted to build a data cooperative for farmers in Madhya Pradesh. <a href="https://skoll.org/?p=221036" target="_blank" rel="noopener" style="white-space:nowrap">Read her Skoll profile</a></p></div></section>
     <section><h2>Time on the road</h2><div><p>Over 20,000 kilometres by road across India's art clusters, from Banaras to Kutch to Srikalahasti, to understand first-hand the challenges artists face.</p></div></section>
     <section><h2>Talk to her</h2><div><p>Write to <a href="mailto:simeen@deviatesociety.com">simeen@deviatesociety.com</a>, or follow her on <a href="https://simeenkaleem.substack.com/" target="_blank" rel="noopener">Substack</a> and <a href="https://www.instagram.com/simeenkaleem/" target="_blank" rel="noopener">Instagram</a>.</p></div></section>
   </div>
