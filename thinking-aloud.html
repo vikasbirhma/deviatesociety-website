@@ -20,7 +20,7 @@
 <link rel="apple-touch-icon" href="./icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="./thinking.css?v=8">
+<link rel="stylesheet" href="./thinking.css?v=9">
 <link rel="stylesheet" href="./menu.css?v=6">
 <script src="./visits.js?v=6"></script>
 <link rel="expect" blocking="render" href="#list">
@@ -59,8 +59,11 @@
 
 <main class="low pad">
   <p class="intro" id="lede">Patrons can start and contribute to all conversations. Non-patrons are welcome to read.</p>
-  <!-- Opens a pop-up from post.js: to write in for patrons, or a way to log in for visitors. -->
-  <section class="ask" id="ask"><h2>What's on your mind?</h2><button type="button" class="btn" id="post" disabled>Post your thought</button></section>
+  <!-- From post.js: patrons write straight in the box. For visitors, a press on it opens a way to log in. -->
+  <section class="ask" id="ask"><h2 id="askH">Ask, suggest, share an insight or tell a story</h2>
+    <button type="button" class="field">A question for the artists, an idea for us, or the story of something handmade in your home.</button>
+    <p class="msg" role="alert"></p>
+    <div class="acts"><p class="meta" hidden></p><button type="button" class="btn" disabled>Post</button></div></section>
   <div class="drafts" id="drafts" hidden><h2>Your drafts</h2><ul class="list" id="draftList"></ul></div>
   <div class="tabs" id="tabs" role="group" aria-label="Whose thoughts to show"><button type="button" aria-pressed="true" data-who="all">Everyone</button><button type="button" aria-pressed="false" data-who="simeen">Simeen</button></div>
   <ul class="tiles" id="list"><script>shapes('tiles')</script></ul>
@@ -83,7 +86,7 @@
 </footer>
 <script type="module">
 import { sb, getMe, el, day, plural, short, feed, tile, tabs } from './thinking.js';
-import { postBox, patronsOnly, askBox } from './post.js';
+import { askBox } from './post.js?v=2';
 const $ = id => document.getElementById(id), get = feed();
 const SHOWN = 5; // two big ones, then three small
 let who = 'all', signedIn = false;
@@ -100,13 +103,13 @@ tabs($('tabs'), who, w => { who = w; show(); });
 show();
 
 // Shown straight away to anyone who logged in on this device, and taken away again if they turn out to be signed out.
-function openAsk(name, open) { askBox(name, open); $('foot').hidden = $('lede').hidden = true; }
+function openAsk(me) { askBox(me); $('foot').hidden = $('lede').hidden = true; }
 try { const n = localStorage.getItem('ds-name'); if (n && localStorage.getItem('sb-akekeyjspwqulnjrsopk-auth-token')) openAsk(n); } catch {}
 const me = await getMe();
 if (me.role) {
-  openAsk(me.name, postBox(me));
+  openAsk(me);
   signedIn = true; show();
-} else { askBox('', patronsOnly()); $('foot').hidden = $('lede').hidden = false; }
+} else { askBox(null); $('foot').hidden = $('lede').hidden = false; }
 if (me.role === 'admin') {
   const { data } = await sb.rpc('my_drafts');
   if (data?.length) {

@@ -20,7 +20,7 @@
 <link rel="apple-touch-icon" href="./icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="./thinking.css?v=8">
+<link rel="stylesheet" href="./thinking.css?v=9">
 <link rel="stylesheet" href="./menu.css?v=6">
 <script src="./visits.js?v=6"></script>
 <link rel="expect" blocking="render" href="#months">
@@ -38,8 +38,11 @@
   <div class="tabs" id="tabs" role="group" aria-label="Whose thoughts to show"><button type="button" data-who="all">Everyone</button><button type="button" data-who="simeen">Simeen</button></div>
 </section>
 <main class="low pad">
-  <!-- Opens a pop-up from post.js: to write in for patrons, or a way to log in for visitors. -->
-  <section class="ask" id="ask"><h2>What's on your mind?</h2><button type="button" class="btn" id="post" disabled>Post your thought</button></section>
+  <!-- From post.js: patrons write straight in the box. For visitors, a press on it opens a way to log in. -->
+  <section class="ask" id="ask"><h2 id="askH">Ask, suggest, share an insight or tell a story</h2>
+    <button type="button" class="field">A question for the artists, an idea for us, or the story of something handmade in your home.</button>
+    <p class="msg" role="alert"></p>
+    <div class="acts"><p class="meta" hidden></p><button type="button" class="btn" disabled>Post</button></div></section>
   <div id="months"><script>shapes('rows')</script></div>
   <p class="none" id="none" role="status"><span class="sr">Loading…</span></p>
   <button type="button" class="btn more" id="older" hidden>Show older thoughts</button>
@@ -60,7 +63,7 @@
 </footer>
 <script type="module">
 import { getMe, el, feed, tile, tabs } from './thinking.js';
-import { postBox, patronsOnly, askBox } from './post.js';
+import { askBox } from './post.js?v=2';
 const $ = id => document.getElementById(id), PAGE = 20, get = feed();
 let who = new URLSearchParams(location.search).get('who') === 'simeen' ? 'simeen' : 'all', limit = PAGE, signedIn = false;
 const month = t => t.pinned ? 'Pinned' : new Date(t.published_at).toLocaleDateString('en-IN', { timeZone: 'Asia/Kolkata', month: 'long', year: 'numeric' });
@@ -89,7 +92,7 @@ const patron = yes => { $('foot').hidden = yes; };
 patron(!!known); if (known) askBox(known);
 const me = await getMe();
 patron(!!me.role);
-askBox(me.role ? me.name : '', me.role ? postBox(me) : patronsOnly());
+askBox(me.role ? me : null);
 if (me.role) { signedIn = true; show(); }
 </script>
 </body>
