@@ -38,7 +38,7 @@ fieldset.social{margin:0;padding:0;border:0;display:grid;grid-template-columns:r
 .pic input{position:absolute;width:1px;height:1px;opacity:0}.pic input:focus-visible+label{outline:3px solid var(--accent);outline-offset:3px}
 .pic label{display:inline-flex}
 .write #why{min-height:150px;font-size:var(--t-text)}
-/* participate */
+/* participate.html, called "Get involved" on the site */
 .tall .btn{margin-top:28px}
 @media(min-width:761px){.tall{padding-bottom:clamp(48px,8.5vh,96px)}}
 .tell{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px clamp(32px,5vw,72px);align-items:start}
