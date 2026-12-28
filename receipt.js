@@ -1,7 +1,7 @@
 // Makes the PDF receipt for one payment, in the patron's own browser. Laid out like the receipt Razorpay emails after a payment.
 // The PDF library and the fonts load only when someone asks for a receipt.
 const COMPANY = {
-  name: 'H3i Technologies Private Limited', gstin: '07AAFCH4801E1ZZ', cin: 'U74999DL2020PTC371242', email: 'support@h3itech.com',
+  name: 'H3i Technologies Private Limited', gstin: '07AAFCH4801E1ZZ', cin: 'U74999DL2020PTC371242', email: 'simeen@deviatesociety.com',
   address: 'Second Floor, 44, Backery Portion, Regal Building, Sansad Marg, Central Delhi, Delhi, India - 110001',
 };
 const LIBRARY = 'https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js';
