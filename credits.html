@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="./thinking.css?v=9">
-<link rel="stylesheet" href="./patrons.css?v=7">
+<link rel="stylesheet" href="./patrons.css?v=8">
 <link rel="stylesheet" href="./menu.css?v=6">
 <link rel="expect" blocking="render" href="#page">
 <script src="./loading.js?v=6" data-patrons></script>
@@ -51,9 +51,23 @@
 <script type="module">
 import { sb, el } from './thinking.js';
 import { enter, ready, fail, rupees } from './patrons.js';
+import { downloadReceipt } from './receipt.js';
 const $ = id => document.getElementById(id);
 const when = d => new Date(d).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' });
 await enter();
+const { data: { session } } = await sb.auth.getSession();
+// The button under each payment. It says so if the receipt couldn't be made.
+function receipt(p) {
+  const said = el('span', { className: 'oops', role: 'status' });
+  const button = el('button', { type: 'button', className: 'lk', ariaLabel: `Download receipt for payment ${p.payment_id}` }, 'Download receipt');
+  button.onclick = async () => {
+    button.disabled = true; said.textContent = '';
+    try { await downloadReceipt(p, session.user.email); }
+    catch (e) { console.error(e); said.textContent = "That didn't work. Please try again."; }
+    button.disabled = false;
+  };
+  return el('div', { className: 'rc' }, button, said);
+}
 // Row-level security returns only this patron's own payments.
 const { data: pays, error } = await sb.from('commission_payments').select('commission_name,payment_id,amount_inr,payment_date,payer_name,payer_phone').order('payment_date');
 if (error) fail();
@@ -65,7 +79,7 @@ else {
     ? 'This is yours to spend on your Daraz pieces when pre-orders open. If they cost more, you pay only the difference. If they cost less, the balance stays here.'
     : 'This is yours to spend on your Daraz piece when pre-orders open. If it costs more, you pay only the difference. If it costs less, the balance stays here.';
   $('pays').replaceChildren(...pays.map(p => el('li', {}, el('span', { className: 't' }, `${p.commission_name} commission`), el('span', { className: 'a' }, rupees(p.amount_inr)), el('span', { className: 'd' }, when(p.payment_date)),
-    el('dl', {}, [['Name', p.payer_name], ['Phone', p.payer_phone], ['Payment ID', p.payment_id]].filter(x => x[1]).map(([k, v]) => el('div', {}, el('dt', {}, k), el('dd', {}, v)))))));
+    el('dl', {}, [['Name', p.payer_name], ['Phone', p.payer_phone], ['Payment ID', p.payment_id]].filter(x => x[1]).map(([k, v]) => el('div', {}, el('dt', {}, k), el('dd', {}, v)))), receipt(p))));
   ready();
 }
 </script>
