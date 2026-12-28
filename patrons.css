@@ -85,6 +85,7 @@ fieldset.social{margin:0;padding:0;border:0;display:grid;grid-template-columns:r
 .pay .t{font-weight:600}.pay .a{font:400 var(--h-small)/1 var(--s);font-variant-numeric:tabular-nums;grid-row:span 2;align-self:center}.pay .d{font-size:var(--t-note);color:var(--mute)}
 .pay dl{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 28px;margin:10px 0 0;padding-top:10px;border-top:1.5px dashed var(--rule);font-size:var(--t-note)}
 .pay dt{color:var(--mute);display:inline}.pay dd{display:inline;margin:0 0 0 6px;word-break:break-all}
+.pay .rc{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:0 16px;margin-bottom:-8px}.pay .oops{color:var(--mute);font-size:var(--t-note)}
 .help{margin:24px 0 0;color:var(--mute);max-width:40em}.help b{color:var(--ink);font-weight:600}.help a{color:var(--ink);text-underline-offset:4px;overflow-wrap:anywhere}
 @media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.head{padding-top:14px}.under .btn{max-width:100%}}
