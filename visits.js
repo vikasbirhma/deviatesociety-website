@@ -1,4 +1,4 @@
-// Counts visits with Umami (cloud.umami.is). Only the pages anyone can read load this file: home, daraz, thinking-aloud, all-thoughts, thought, waitlist.
+// Counts visits with Umami (cloud.umami.is). Only the pages anyone can read load this file: home, about, daraz, thinking-aloud, all-thoughts, thought, waitlist.
 // Never add it to weekly-updates.html (its address holds a personal key), account.html, write.html or the patrons' pages. Update privacy.html if what is sent changes.
 {
   const WEBSITE = '9db4a1d6-e41a-43c8-b4b2-20f673e0765c'; // the website ID from Umami. Leave it empty to stop counting.
